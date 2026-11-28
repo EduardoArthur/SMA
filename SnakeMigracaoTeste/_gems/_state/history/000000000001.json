@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "sequence": 1,
+  "timestamp": "2026-11-28T05:59:59.399Z",
+  "phase": "diagnosis",
+  "type": "initialized",
+  "actor": "installer",
+  "state": {
+    "phase": "diagnosis",
+    "attempts": [],
+    "approval": null
+  }
+}

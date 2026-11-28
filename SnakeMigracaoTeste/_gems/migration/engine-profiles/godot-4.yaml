@@ -1,0 +1,40 @@
+schema_version: '1.0'
+engine:
+  id: godot-4
+  name: Godot 4
+  vendor: Godot Foundation
+  version_range: 4.0+
+  documentation_url: https://docs.godotengine.org/en/stable/
+paradigms:
+  primary_languages:
+    - gdscript
+    - csharp
+  secondary_languages:
+    - cpp
+  has_visual_scripting: false
+  has_ecs: false
+  has_gas: false
+  rendering:
+    - forward-plus
+    - mobile
+    - compatibility
+capabilities:
+  supports_platforms:
+    - pc
+    - console
+    - mobile
+    - web
+  multiplayer:
+    - high-level-multiplayer-api
+    - enet
+    - websocket
+  animation_systems:
+    - animation-player
+    - animation-tree
+    - skeleton2d-animation
+  physics:
+    - godot-physics
+    - jolt-physics
+  audio:
+    - audiostreamplayer
+    - audio-bus-system

@@ -1,0 +1,13 @@
+project:
+  name: SnakeMigracaoTeste
+target_engine: unreal-5
+runtime:
+  entry: C:\Users\Edu\IdeaProjects\GEMS\bin\gems.js
+settings:
+  output_folder: _gems-output
+  communication_language: en
+  ide: codex
+modules:
+  installed:
+    - core
+    - migration

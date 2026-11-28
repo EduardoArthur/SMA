@@ -1,0 +1,41 @@
+schema_version: '1.0'
+engine:
+  id: unity-6
+  name: Unity 6
+  vendor: Unity Technologies
+  version_range: 6.0+
+  documentation_url: https://docs.unity3d.com/6000.0/
+paradigms:
+  primary_languages:
+    - csharp
+  secondary_languages:
+    - hlsl
+  has_visual_scripting: true
+  has_ecs: true
+  has_gas: false
+  rendering:
+    - urp
+    - hdrp
+    - built-in
+capabilities:
+  supports_platforms:
+    - pc
+    - console
+    - mobile
+    - vr
+    - web
+  multiplayer:
+    - netcode-for-gameobjects
+    - netcode-for-entities
+    - mirror
+  animation_systems:
+    - mecanim
+    - animation-rigging
+    - timeline
+  physics:
+    - physx
+    - physx-2d
+  audio:
+    - unity-audio
+    - fmod-integration
+    - wwise-integration

@@ -1,0 +1,40 @@
+schema_version: '1.0'
+engine:
+  id: unreal-5
+  name: Unreal Engine 5
+  vendor: Epic Games
+  version_range: 5.0+
+  documentation_url: https://docs.unrealengine.com/5.0/en-US/
+paradigms:
+  primary_languages:
+    - cpp
+    - blueprint
+  secondary_languages:
+    - python
+  has_visual_scripting: true
+  has_ecs: false
+  has_gas: true
+  rendering:
+    - deferred
+    - nanite
+    - lumen
+capabilities:
+  supports_platforms:
+    - pc
+    - console
+    - mobile
+    - vr
+  multiplayer:
+    - listen-server
+    - dedicated-server
+    - client-hosted-p2p
+  animation_systems:
+    - animation-blueprint
+    - control-rig
+    - motion-matching
+  physics:
+    - chaos
+  audio:
+    - metasounds
+    - wwise-integration
+    - fmod-integration
