@@ -1,6 +1,6 @@
 gems_version: 0.4.1-beta.2
 installed_at: '2026-11-28T05:59:59.422Z'
-updated_at: '2026-11-28T05:59:59.422Z'
+updated_at: '2026-11-29T22:47:59.886Z'
 installation:
   method: gems install
   node_version: v26.13.0
@@ -46,6 +46,7 @@ artifacts:
   - _gems/migration/engine-profiles/unreal-5.yaml
   - _gems/migration/module.yaml
   - _gems/migration/templates/diagnosis.json
+  - _gems/migration/templates/godot-to-unreal.md
   - _gems/migration/templates/implementation.json
   - _gems/migration/templates/plan.json
   - _gems/migration/templates/setup.json

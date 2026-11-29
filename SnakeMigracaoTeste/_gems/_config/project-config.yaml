@@ -7,6 +7,7 @@ settings:
   output_folder: _gems-output
   communication_language: en
   ide: codex
+  validation_profile: standard
 modules:
   installed:
     - core

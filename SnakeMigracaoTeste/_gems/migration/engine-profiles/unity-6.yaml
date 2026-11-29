@@ -39,3 +39,24 @@ capabilities:
     - unity-audio
     - fmod-integration
     - wwise-integration
+migration_guidance:
+  source_diagnosis:
+    - >-
+      Trace scene and prefab components, serialized references and overrides, ScriptableObjects, input settings, and
+      project packages before treating C# code as the complete behavior.
+  target_planning:
+    - >-
+      Set responsibilities across components, reusable prefabs, and serialized data. Identify editor configuration
+      changes and how lifecycle, input, and physics behavior will be checked against the source.
+  target_implementation:
+    - >-
+      Preserve asset references and metadata required by the destination. Verify scene and prefab bindings alongside
+      script compilation, and record editor-only changes as explicit steps.
+  target_verification:
+    - >-
+      Use the planned test context and capture the loaded scene, prefab or variant, input mode, and observed behavior.
+      Verify that the candidate exercises the intended serialized configuration.
+  consult_when:
+    - >-
+      Success depends on serialization, prefab overrides, asset import or packaging, or update-order assumptions across
+      components.
