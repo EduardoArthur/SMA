@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "sequence": 4,
+  "timestamp": "2026-11-29T15:46:56.123Z",
+  "phase": "planning",
+  "type": "phase-advanced",
+  "actor": "GEMS Orchestrator",
+  "next": "implementation",
+  "state": {
+    "phase": "implementation",
+    "attempts": [],
+    "approval": {
+      "revision": "r1",
+      "digest": "aabb38c7f8654d454073ea8f59515dc67381af0e5782999319a317bde912120e",
+      "actor": "EduardoArthur"
+    },
+    "diagnosis": {
+      "setup": "472b88a8022435fd8124bbbcb7d40d6b29f7878b503085af83d841926e423476",
+      "diagnosis": "09b7fa275a5bc168ea6b2c6a408c8e83270d86abeb0ec730fbb8e16d4abddcab",
+      "source_revision": "git-tree:fe66cec70c587551a305f39356346684114a0471"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 26.11.2.261114 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon RX 7600
+
+WARNING: 2D MSAA is not yet supported for GLES3.
+   at: render_target_set_msaa (drivers/gles3/storage/texture_storage.cpp:3210)
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+{"details":{"driver":"WASAPI","rate":48000.0},"event":"recording start","wall_elapsed":0.000021}
+{"details":{"cutoff_hz":800.0,"enabled":true},"event":"title low-pass","wall_elapsed":0.185538}
+{"details":{"arguments":[]},"event":"run_started","wall_elapsed":1.711968}
+{"details":{"arguments":[2]},"event":"state_changed","wall_elapsed":1.714627}
+{"details":{"cutoff_hz":800.0,"enabled":false},"event":"playing low-pass","wall_elapsed":1.717985}
+{"details":{"arguments":[3]},"event":"state_changed","wall_elapsed":2.383461}
+{"details":{"cutoff_hz":800.0,"enabled":true},"event":"paused low-pass","wall_elapsed":2.385418}
+{"details":{"arguments":[2]},"event":"state_changed","wall_elapsed":3.0483}
+{"details":{"music":0.0,"sfx":0.8},"event":"mixer","wall_elapsed":3.051116}
+{"details":{"arguments":["(10, 7)",0]},"event":"fruit_eaten","wall_elapsed":3.328282}
+{"details":{"arguments":["(20, 7)"]},"event":"near_miss","wall_elapsed":4.211399}
+{"details":{"arguments":[10]},"event":"milestone_reached","wall_elapsed":4.885236}
+{"details":{"arguments":[15.0]},"event":"speed_changed","wall_elapsed":5.542472}
+{"details":{"pitch":1.08000004291534},"event":"speed pitch","wall_elapsed":6.219093}
+{"details":{"arguments":["wall"]},"event":"died","wall_elapsed":6.220131}
+{"details":{"music":0.8,"sfx":0.8},"event":"mixer","wall_elapsed":7.444845}
+{"details":{"arguments":[5]},"event":"state_changed","wall_elapsed":7.446429}
+{"details":{"stream":"res://assets/audio/music/jingle_game_over.wav"},"event":"ordinary jingle","wall_elapsed":7.448312}
+{"details":{"arguments":[]},"event":"run_started","wall_elapsed":8.60925}
+{"details":{"music":0.8,"sfx":0.0},"event":"mixer","wall_elapsed":8.610822}
+{"details":{"arguments":["(10, 7)",0]},"event":"fruit_eaten","wall_elapsed":8.611452}
+{"details":{"music":0.0,"sfx":0.0},"event":"mixer","wall_elapsed":9.284727}
+{"details":{"arguments":["(10, 7)",1]},"event":"fruit_eaten","wall_elapsed":9.285631}
+{"details":{"music":0.8,"sfx":0.8},"event":"mixer","wall_elapsed":9.966972}
+{"details":{"arguments":["wall"]},"event":"died","wall_elapsed":9.968205}
+{"details":{"arguments":[10]},"event":"new_best","wall_elapsed":11.192883}
+{"details":{"arguments":[5]},"event":"state_changed","wall_elapsed":11.194285}
+{"details":{"stream":"res://assets/audio/music/jingle_new_best.wav"},"event":"new best jingle","wall_elapsed":11.197578}
+{"details":{"arguments":[]},"event":"run_started","wall_elapsed":12.357208}
+{"details":{"arguments":[20]},"event":"new_best","wall_elapsed":12.358323}
+{"details":{"arguments":[]},"event":"board_cleared","wall_elapsed":12.359712}
+{"details":{"arguments":[5]},"event":"state_changed","wall_elapsed":12.360797}
+{"details":{"stream":"res://assets/audio/music/jingle_perfect.wav"},"event":"perfect jingle","wall_elapsed":12.362544}
+{"details":{"save_error":0,"wave_seconds":13.536},"event":"recording complete","wall_elapsed":13.586972}

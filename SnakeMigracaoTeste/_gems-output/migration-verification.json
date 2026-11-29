@@ -1,0 +1,174 @@
+{
+  "kind": "verification",
+  "plan_revision": "r1",
+  "attempt_id": "919d813e-455e-45fd-ac62-f05ee0fb2ffb",
+  "candidate_revision": "sha256:af84d6b4b41ca1438d40b9e0b25cb374a02798c04b8f863a5de20b702da7943f",
+  "source_revision": "git-tree:fe66cec70c587551a305f39356346684114a0471",
+  "environment": {
+    "platform": "Windows x64 on AMD Radeon RX 7600. Godot 4.7.2 stable official ed1daf0bf using GL Compatibility and WASAPI. Unreal 5.8.4 build CL 58902052. Archive tested in Win64 Development with Direct3D 12 SM6 and WASAPI. Instrumented Unreal viewport and mixer probes used Direct3D 11. Native automation used NullRHI.",
+    "source": "Archived the approved Git subtree into a disposable project and re-imported the assets. Source SaveData used a verified per-process temporary APPDATA. The sibling working copy has a local game.tscn UID/unique-ID diff, which is outside the approved snapshot.",
+    "target": "Verified the archive against all 48 byte lengths and SHA-256 hashes. The fixed-frame, viewport and mixer probes added test-only code to a temporary copy whose candidate files were hash-checked before instrumentation. The mixer recorder added AudioMixer to the test build only. The packaged sessions ran the approved archived executable. The first steering and save session used Development slomo 0.04 to allow enough time for scripted observation and manual turns. The relaunch was at normal speed.",
+    "review": "The separate GEMS Equivalence Verifier independently checked source identity, package integrity, criterion coverage, paired static screenshots and waveform measurements."
+  },
+  "results": [
+    {
+      "criterion_id": "model-rules",
+      "outcome": "passed",
+      "expected": "Exact discrete model outcomes, with speed disagreement no greater than 0.001 moves/s.",
+      "method": "Ran the imported Godot snapshot with --headless -s res://tests/test_snake_model.gd and Unreal Editor-Cmd with Automation RunTests SnakeMigration. The supplemental Godot probe exercised all four milestone threshold lengths.",
+      "notes": "All 49 original assertions passed and the Unreal Rules suite succeeded. Both observed length 3 after reset, correct grid/direction choices and collision/near-miss behavior, 10 points per fruit and speed 7 to 15 in 0.5 moves/s steps every three fruit. Milestone flags at 10, 25, 50 and 100 matched. The six native Unreal tests ran without failures, skipped tests or warnings.",
+      "evidence": [
+        "evidence/verification-r1-919d813e/godot-rules.stdout.txt",
+        "evidence/verification-r1-919d813e/godot-fixtures.stdout.txt",
+        "evidence/verification-r1-919d813e/unreal-verification.log",
+        "evidence/verification-r1-919d813e/unreal-automation/index.json"
+      ]
+    },
+    {
+      "criterion_id": "fruit-randomness",
+      "outcome": "passed",
+      "expected": "Two identical ten-pair traces within each engine, legal unoccupied fruit cells, three cosmetic types and no fruit on a full board.",
+      "method": "Reset two seed-42 model instances in each engine and recorded ten cell/type tuples, checking bounds, occupancy and type for every sample. Ran original growth and last-free-cell fixtures in both engines.",
+      "notes": "The two ten-pair traces matched within each engine. Tuples differ between Godot and Unreal as allowed by r1. Growth respawned on a free cell. The last fruit ended the full-board fixture with no fruit in both engines.",
+      "evidence": [
+        "evidence/verification-r1-919d813e/godot-fixtures.stdout.txt",
+        "evidence/verification-r1-919d813e/godot-rules.stdout.txt",
+        "evidence/verification-r1-919d813e/unreal-stepped.log",
+        "evidence/verification-r1-919d813e/unreal-stepped-automation/index.json",
+        "evidence/verification-r1-919d813e/unreal-automation/index.json",
+        "evidence/verification-r1-919d813e/godot-verification.gd",
+        "evidence/verification-r1-919d813e/unreal-stepped-driver.cpp"
+      ]
+    },
+    {
+      "criterion_id": "game-flow",
+      "outcome": "passed",
+      "expected": "Exact state order and queue outcomes, with timing within one supplied frame of 1/60 s or less.",
+      "method": "Stepped the original Godot scene and hash-checked Unreal controller copy at 1/64 s. Replayed Up, Left, Up, pause/resume, collision, both retry boundaries, lag cap and a final-free-cell fixture. Separately played and retried in the packaged Windows executable.",
+      "notes": "Both engines were Ready at frame 63 and Playing at 64. Turns moved to (10,6), (9,6), (8,6), with the third input dropped. P preserved the body and Escape resumed. Wall death preserved the last grid. Dying still held at 76 frames and Game Over followed at 77. Retry failed at 31 frames and succeeded at 32. A 2 s lag spike moved only two cells, with one remaining interval. The clear fixture went directly to perfect Game Over. Packaged input reached Playing, Paused, Game Over and Ready on retry.",
+      "evidence": [
+        "evidence/verification-r1-919d813e/godot-fixtures.stdout.txt",
+        "evidence/verification-r1-919d813e/unreal-stepped.log",
+        "evidence/verification-r1-919d813e/unreal-stepped-automation/index.json",
+        "evidence/verification-r1-919d813e/packaged-mouse-ready.jpg",
+        "evidence/verification-r1-919d813e/packaged-focus-pause.jpg",
+        "evidence/verification-r1-919d813e/packaged-new-best.jpg",
+        "evidence/verification-r1-919d813e/packaged-retry-best-retained.jpg",
+        "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/packaged-playing.jpg",
+        "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/packaged-game-over.jpg",
+        "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/packaged-retry.jpg"
+      ]
+    },
+    {
+      "criterion_id": "desktop-input-layout",
+      "outcome": "passed",
+      "expected": "Desktop controls, modal Settings, focus/orientation pause, ongoing play under same-orientation resize, fixed active grid and fresh portrait 15 x 20. Both approved resolutions fit the candidate board and controls.",
+      "method": "Dispatched matching keyboard/mouse actions through the engine viewport in windowed Godot and the scratch-only Unreal layout probe, captured native-size screens, and separately used physical Windows inputs and switched focus in the archived candidate.",
+      "notes": "Arrows, WASD, mouse start and retry, pause and resume, Title and Pause Settings and blocking of underlying input were observed. Godot and Unreal stayed in Playing during 1152 x 648 landscape resize, then paused and retained the 20 x 15 active grid on portrait crossing. Unreal's live window manager clamped that resize to 720 x 1080; a separate forced 720 x 1280 launch rendered a fresh 15 x 20 run with controls in frame. Godot recorded 720 x 1280 during the live crossing and a fresh portrait run. Godot's focus notification and the packaged process's actual focus loss both paused play.",
+      "evidence": [
+        "evidence/verification-r1-919d813e/godot-landscape.stdout.txt",
+        "evidence/verification-r1-919d813e/godot-portrait.stdout.txt",
+        "evidence/verification-r1-919d813e/unreal-resize-retry/layout.log",
+        "evidence/verification-r1-919d813e/unreal-resize-retry/resized-portrait-paused.png",
+        "evidence/verification-r1-919d813e/unreal-portrait/layout-with-local-cache.log",
+        "evidence/verification-r1-919d813e/unreal-landscape/title.png",
+        "evidence/verification-r1-919d813e/unreal-portrait/settings.png",
+        "evidence/verification-r1-919d813e/packaged-focus-pause.jpg",
+        "evidence/verification-r1-919d813e/board-geometry.json",
+        "evidence/verification-r1-919d813e/unreal-layout-driver.cpp"
+      ]
+    },
+    {
+      "criterion_id": "local-save",
+      "outcome": "passed",
+      "expected": "Fresh defaults best 0, 0.8/0.8 volume, shake on. Best 10 and 0.35/0.65 volume, shake off, persist over process exit. Equal or lower score never replaces best.",
+      "method": "Used guarded isolated profiles. Changed actual Godot sliders through their callbacks, scored 10 with the source fixture and used two new Godot processes to verify data and visible controls. Used the packaged Unreal menu to change the three settings, played to 10 and replayed to 0, and restarted the archived process. Read the four tagged properties and compared the saved file SHA-256 across process restart.",
+      "notes": "Both started with the approved defaults and restored Best 10 and shake off. Godot returned 0.35/0.65. Unreal stored 0.349999994/0.649999976, within the 0.001 tolerance. The Unreal save hash was identical. The source score-10 tie and the target score-0 retry kept Best 10 without a new-best result. The native Unreal Persistence fixture also passed its score-10 tie.",
+      "evidence": [
+        "evidence/verification-r1-919d813e/godot-save-first.stdout.txt",
+        "evidence/verification-r1-919d813e/godot-save-reload-window.stdout.txt",
+        "evidence/verification-r1-919d813e/godot-save-reload-window-settings.png",
+        "evidence/verification-r1-919d813e/godot-verification-save.cfg",
+        "evidence/verification-r1-919d813e/packaged-fresh-settings.jpg",
+        "evidence/verification-r1-919d813e/packaged-adjusted-settings.jpg",
+        "evidence/verification-r1-919d813e/packaged-new-best.jpg",
+        "evidence/verification-r1-919d813e/packaged-lower-score.jpg",
+        "evidence/verification-r1-919d813e/packaged-restart-best.jpg",
+        "evidence/verification-r1-919d813e/packaged-restart-settings.jpg",
+        "evidence/verification-r1-919d813e/packaged-save-fields.json",
+        "evidence/verification-r1-919d813e/packaged-verification.sav",
+        "evidence/verification-r1-919d813e/packaged-save-first.log",
+        "evidence/verification-r1-919d813e/packaged-save-reload.log",
+        "evidence/verification-r1-919d813e/unreal-automation/index.json"
+      ]
+    },
+    {
+      "criterion_id": "visual-feedback",
+      "outcome": "inconclusive",
+      "expected": "Board center within 5% of viewport size, cells square within 2%, no clipped candidate controls or board, and per-effect onset within 0.10 s in paired captures at 60 fps or faster.",
+      "method": "Compared paired native-size Title, Playing, Paused, Settings and Game Over screenshots. Sampled the alternating lawn pixels to calculate cell dimensions, board centers and colors. Reviewed how each engine binds the model events to visible effects.",
+      "notes": "Static checks passed. Landscape centers and colors matched exactly with 39 px square cells. Portrait centers differed by 0.5 px in each axis, with square cells in both. The candidate uses slightly smaller portrait cells and fits the full hedge and controls. The source clips the outside hedge tips. Source faint-face art includes circling stars, while the candidate uses faint eyes without the stars. The independent reviewer found the overlays, score hierarchy and core visual roles recognizable. Evidence lacks synchronized paired playback for the full checklist of interpolation, panic, chomp/+10, near miss, speed, milestone, death, perfect and shake on/off, so onset tolerance is unverified.",
+      "evidence": [
+        "evidence/verification-r1-919d813e/board-geometry.json",
+        "evidence/verification-r1-919d813e/godot-landscape-title.png",
+        "evidence/verification-r1-919d813e/godot-landscape-playing.png",
+        "evidence/verification-r1-919d813e/godot-landscape-paused.png",
+        "evidence/verification-r1-919d813e/godot-landscape-settings.png",
+        "evidence/verification-r1-919d813e/godot-landscape-game-over.png",
+        "evidence/verification-r1-919d813e/unreal-landscape/title.png",
+        "evidence/verification-r1-919d813e/unreal-landscape/playing.png",
+        "evidence/verification-r1-919d813e/unreal-landscape/paused.png",
+        "evidence/verification-r1-919d813e/unreal-landscape/settings.png",
+        "evidence/verification-r1-919d813e/unreal-landscape/game-over.png",
+        "evidence/verification-r1-919d813e/godot-portrait-playing.png",
+        "evidence/verification-r1-919d813e/unreal-portrait/playing.png",
+        "evidence/verification-r1-919d813e/godot-portrait-settings.png",
+        "evidence/verification-r1-919d813e/unreal-portrait/settings.png",
+        "evidence/verification-r1-919d813e/packaged-new-best.jpg"
+      ]
+    },
+    {
+      "criterion_id": "audio-feedback",
+      "outcome": "inconclusive",
+      "expected": "Identical cue order and priorities, independent mutes, music pitch <= 1.08, and event-to-rendered-onset differences within 0.08 s.",
+      "method": "Recorded the Godot Master bus and Unreal mixer in two windowed WASAPI sessions, replaying source event families and ordinary, new-best and perfect outcomes. Matched cues to checked-in PCM sources, inspected isolated mute spans and compared monotonic event marks and engine cue dispatch.",
+      "notes": "Both logged an 800 Hz low-pass on Title/Pause and the 1.08 pitch cap. Both contained a music-only interval and exact digital silence when both channels were muted. The source selected the same three outcome jingles as the matching Unreal WAV segments. The fresh Unreal recording identified chomp, pop, gasp, milestone, bonk and slide and all three jingles. Slide followed bonk by 0.14925 s in both recordings. Unreal logged pop, bonk and slide dispatch at 0.049, 0.299 and 0.449 s. The source pop and speed template correlations were weak. The Unreal WAV lasted 12.203 s against 12.583 s of wall time, and the WAV-to-event offset varied through identifiable cues. The recordings cannot establish the agreed absolute onset tolerance.",
+      "evidence": [
+        "evidence/verification-r1-919d813e/godot-mixer-driver.gd",
+        "evidence/verification-r1-919d813e/godot-mixer.stdout.txt",
+        "evidence/verification-r1-919d813e/godot-mixer-capture.wav",
+        "evidence/verification-r1-919d813e/unreal-audio-driver.cpp",
+        "evidence/verification-r1-919d813e/unreal-mixer.log",
+        "evidence/verification-r1-919d813e/unreal-mixer-capture.wav",
+        "evidence/verification-r1-919d813e/compare-audio.cjs",
+        "evidence/verification-r1-919d813e/audio-waveform-comparison.json",
+        "evidence/verification-r1-919d813e/unreal-automation/index.json"
+      ]
+    },
+    {
+      "criterion_id": "win64-standalone",
+      "outcome": "passed",
+      "expected": "A clean standalone Win64 Development archive with a playable board, cooked startup map and audio, and persistent settings.",
+      "method": "Reviewed the successful clean BuildCookRun after the file-cook retry, confirmed IoStore entries for Entry and all 14 SoundWaves, and independently rehashed 48 archived files. Played two runs in the exact archived executable and reopened the same isolated profile.",
+      "notes": "Build, cook, stage, Pak and archive completed with exit 0. The standalone process loaded /Engine/Maps/Entry with SnakeGameMode and a hardware audio device. Mouse and keyboard play, cue dispatch, Game Over, retry and settings persistence were observed. The normal-speed relaunch retained Best 10 and adjusted settings.",
+      "evidence": [
+        "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/build-cook-run-file-cook.log",
+        "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/archive-container.csv",
+        "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/archive-manifest.json",
+        "evidence/verification-r1-919d813e/archive-integrity.json",
+        "evidence/verification-r1-919d813e/packaged-save-first.log",
+        "evidence/verification-r1-919d813e/packaged-save-reload.log",
+        "evidence/verification-r1-919d813e/packaged-new-best.jpg",
+        "evidence/verification-r1-919d813e/packaged-restart-settings.jpg"
+      ]
+    }
+  ],
+  "remaining_required_criteria": [
+    "visual-feedback",
+    "audio-feedback"
+  ],
+  "follow_up": [
+    "Capture both renderers against the same marked stimulus timeline at 60 fps or above and verify every effect against the 0.10 s bound.",
+    "Record both audio outputs against a shared event/sample clock or a simultaneous calibration marker and repeat the 0.08 s onset checks."
+  ]
+}

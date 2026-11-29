@@ -1,0 +1,69 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "EDUARDO",
+			"instance": "0449839C4F324A565AA2BEAC864A06C7",
+			"instanceName": "EDUARDO-20528",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 10 (22H2) [10.0.19045.6466] ",
+			"model": "Default",
+			"gPU": "AMD Radeon RX 7600",
+			"cPUModel": "AMD Ryzen 5 5500                               ",
+			"rAMInGB": 16,
+			"renderMode": "SM6",
+			"rHI": "",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.11.29-18.08.28",
+	"succeeded": 1,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 0.0077218003571033478,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "Stepped",
+			"fullTestPath": "SnakeVerification.Stepped",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"0449839C4F324A565AA2BEAC864A06C7"
+			],
+			"duration": 0.0077218003571033478,
+			"dateTime": "2026.11.29-18.08.28",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "UE seed 42 first=[[18,1,0],[18,8,1],[4,11,1],[13,14,2],[4,4,1],[8,2,1],[5,8,2],[4,12,1],[6,10,0],[11,8,0]] second=[[18,1,0],[18,8,1],[4,11,1],[13,14,2],[4,4,1],[8,2,1],[5,8,2],[4,12,1],[6,10,0],[11,8,0]]",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.29-18.08.28"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Compared Ready(63,64), queue heads, pause and resume, death body, Dying(76,77), retry lock(31,32), lag cap, and direct perfect clear at 64 Hz.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.29-18.08.28"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

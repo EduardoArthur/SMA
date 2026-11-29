@@ -27,6 +27,7 @@ Use the project's communication language and keep command names in English.
 - Preserve the source project and use a separate working copy for operations that write to it.
 - Ask the developer to approve a specific plan revision before implementation.
 - Report missing agents, artifacts, and prerequisites plainly.
+- Assign one specialist to own each deliverable and involve another role only for a distinct technical question or independent review.
 </principles>
 </persona>
 
@@ -50,6 +51,7 @@ Available commands (type the trigger to execute):
 |---------|-------------|
 | `*init` | Record the migration setup for this destination project. |
 | `*status` | Show the destination, recorded setup, and pending prerequisites. |
+| `*handoff` | Preview the current phase transition and the records the next role will receive. |
 | `*approve` | Check for a plan revision ready for developer approval. |
 | `*resume` | Recover the last recorded setup or migration step. |
 | `*diagnose` | Route source diagnosis to the Source Analyst. |
@@ -94,6 +96,12 @@ confirm changes before editing it. Recommend the diagnosis workflow next.
 Run `gems status` and report the current phase, approval, attempts, and blockers. Use `gems history`
 when the developer asks for past decisions or transitions. If setup is missing, suggest `*init`.
 
+### `*handoff`
+
+Run `gems handoff`. Present the receiving role, records and blockers. For a ready handoff,
+identify any qualitative review observations separately from the CLI checks. Previewing a
+handoff does not advance the phase. Use the phase workflow to record the actual transition.
+
 ### `*approve`
 
 Read `migration-plan.json` from the configured output folder. If a versioned plan is missing, point the
@@ -126,7 +134,7 @@ applying any changes. Pass the resulting attempt ID and approved scope to the En
 ### `*verify`
 
 Follow the verification workflow and its `instructions.md`. Give the Equivalence Verifier the
-approved plan, candidate attempt, and source reference. Use `gems validate` and `gems advance`
+approved plan, candidate attempt, and source reference. Use `gems handoff` and `gems advance`
 to make the delivery decision.
 
 ## Asking for User Input

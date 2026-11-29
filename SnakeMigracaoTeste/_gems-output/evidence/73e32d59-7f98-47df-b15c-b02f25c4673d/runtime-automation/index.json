@@ -1,0 +1,74 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "EDUARDO",
+			"instance": "EB1401CE4605A663B01C8CB00F1B6163",
+			"instanceName": "EDUARDO-1612",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 10 (22H2) [10.0.19045.6466] ",
+			"model": "Default",
+			"gPU": "AMD Radeon RX 7600",
+			"cPUModel": "AMD Ryzen 5 5500                               ",
+			"rAMInGB": 16,
+			"renderMode": "SM6",
+			"rHI": "",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.11.29-16.08.15",
+	"succeeded": 3,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 0.035048004239797592,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "Desktop",
+			"fullTestPath": "SnakeMigration.Runtime.Desktop",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"EB1401CE4605A663B01C8CB00F1B6163"
+			],
+			"duration": 0.0075365006923675537,
+			"dateTime": "2026.11.29-16.08.15",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Persistence",
+			"fullTestPath": "SnakeMigration.Runtime.Persistence",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"EB1401CE4605A663B01C8CB00F1B6163"
+			],
+			"duration": 0.019545800983905792,
+			"dateTime": "2026.11.29-16.08.15",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Reference",
+			"fullTestPath": "SnakeMigration.Runtime.Reference",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"EB1401CE4605A663B01C8CB00F1B6163"
+			],
+			"duration": 0.0079657025635242462,
+			"dateTime": "2026.11.29-16.08.15",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

@@ -1,0 +1,402 @@
+{
+  "schema_version": 1,
+  "sequence": 15,
+  "timestamp": "2026-11-29T17:13:19.136Z",
+  "phase": "implementation",
+  "type": "phase-advanced",
+  "actor": "GEMS Orchestrator",
+  "next": "verification",
+  "candidate": {
+    "attempt_id": "919d813e-455e-45fd-ac62-f05ee0fb2ffb",
+    "revision": "sha256:af84d6b4b41ca1438d40b9e0b25cb374a02798c04b8f863a5de20b702da7943f"
+  },
+  "state": {
+    "phase": "verification",
+    "attempts": [
+      {
+        "id": "60f2eaae-e626-4cb5-9721-287b8b8cdfbf",
+        "status": "passed",
+        "unit_id": "rules",
+        "actor": "GEMS Orchestrator",
+        "plan_revision": "r1",
+        "plan_digest": "aabb38c7f8654d454073ea8f59515dc67381af0e5782999319a317bde912120e",
+        "dependencies": {},
+        "before": {
+          "Source/SnakeMigracaoTeste/SnakeModel.h": null,
+          "Source/SnakeMigracaoTeste/SnakeModel.cpp": null,
+          "Source/SnakeMigracaoTeste/Tests/SnakeRulesTests.cpp": null
+        },
+        "candidate_revision": "sha256:7572af8c7d84846fd71c8470db0568418f38539fbcc13df99ad1b1e080a2959a",
+        "files": {
+          "Source/SnakeMigracaoTeste/SnakeModel.h": "0245cbabb67bf133b56e74d34c1f64dc874a24c5a5587e8f33d4f5b434b3ec51",
+          "Source/SnakeMigracaoTeste/SnakeModel.cpp": "f78027031517b56bb36039b5fe849921ecdcdcb64207c38d1788585dc57f6768",
+          "Source/SnakeMigracaoTeste/Tests/SnakeRulesTests.cpp": "4db409a32979d9c6b4d097947b7209a6125820db3c17f6bd157dd2bb84e35823"
+        },
+        "result": {
+          "path": "attempts/60f2eaae-e626-4cb5-9721-287b8b8cdfbf.json",
+          "digest": "01db3000d85d3a3189bb20d326a4b1cf38774a026f4f25e4d493a33945e87eec"
+        },
+        "evidence": [
+          {
+            "path": "evidence/60f2eaae-e626-4cb5-9721-287b8b8cdfbf/editor-build.log",
+            "digest": "907348304d2ac187d5de27cf6a38c5a931420fec0634b904010bf7f8feed5192"
+          },
+          {
+            "path": "evidence/60f2eaae-e626-4cb5-9721-287b8b8cdfbf/rules-automation/index.json",
+            "digest": "6a14b2d8f2202dec539bdc178d6d4db083656b7cd8f29f060120142f02f9caa7"
+          },
+          {
+            "path": "evidence/60f2eaae-e626-4cb5-9721-287b8b8cdfbf/rules-automation.log",
+            "digest": "16832963b72397d0dab07a956232c6d5234db52d275cc4f18292ec0f247dc804"
+          }
+        ]
+      },
+      {
+        "id": "73e32d59-7f98-47df-b15c-b02f25c4673d",
+        "status": "passed",
+        "unit_id": "desktop-runtime",
+        "actor": "GEMS Orchestrator",
+        "plan_revision": "r1",
+        "plan_digest": "aabb38c7f8654d454073ea8f59515dc67381af0e5782999319a317bde912120e",
+        "dependencies": {
+          "rules": "60f2eaae-e626-4cb5-9721-287b8b8cdfbf"
+        },
+        "before": {
+          "Config/DefaultEngine.ini": "d4787a01afb69dc1393ba25305b7950412eed3f86cde715cb89c9f55318ba7e7",
+          "Source/SnakeMigracaoTeste/SnakeGameMode.h": null,
+          "Source/SnakeMigracaoTeste/SnakeGameMode.cpp": null,
+          "Source/SnakeMigracaoTeste/SnakePlayerController.h": null,
+          "Source/SnakeMigracaoTeste/SnakePlayerController.cpp": null,
+          "Source/SnakeMigracaoTeste/SnakeRunController.h": null,
+          "Source/SnakeMigracaoTeste/SnakeRunController.cpp": null,
+          "Source/SnakeMigracaoTeste/SnakeSaveGame.h": null,
+          "Source/SnakeMigracaoTeste/SnakeSaveGame.cpp": null,
+          "Source/SnakeMigracaoTeste/Tests/SnakeRuntimeTests.cpp": null
+        },
+        "candidate_revision": "sha256:a136c294d52a689615baa914e4ecabf430cf5431a69c917eb2b396c17086eb6d",
+        "files": {
+          "Config/DefaultEngine.ini": "c867704e3bf932b05829b40faf58984203605af882165dda74f26f05e4f4c2a4",
+          "Source/SnakeMigracaoTeste/SnakeGameMode.h": "ec30cf163b7b6583cd2522251072e87f43498e38fea4e91247757f2c47e8f9db",
+          "Source/SnakeMigracaoTeste/SnakeGameMode.cpp": "4207aba6d1552676650154cdba29f76bd91dcc1ebbf6629f430574c4a9390e31",
+          "Source/SnakeMigracaoTeste/SnakePlayerController.h": "bf16bec1bb1d041b3679c84833a08967baaac29619054508544143957b4adf2e",
+          "Source/SnakeMigracaoTeste/SnakePlayerController.cpp": "7586a50d8ed9dc26bd9fec0cabe07a8844cbe5109dc8312bf5ab0a71204f95dd",
+          "Source/SnakeMigracaoTeste/SnakeRunController.h": "106f28ff63b49a51b427446fbbb5cc9fe1bd091eec1a7bacf843527c1f4619de",
+          "Source/SnakeMigracaoTeste/SnakeRunController.cpp": "f79ad5f0427b10122c67a40863aef13cf74344a73c3216e6bdf560961121dfcd",
+          "Source/SnakeMigracaoTeste/SnakeSaveGame.h": "9a86f5546dce88d2a9446cb8aca2adc74301f5b303f8df31ceaae9869e97bb0c",
+          "Source/SnakeMigracaoTeste/SnakeSaveGame.cpp": "af6557cd6db25a879edce5aa8c51519cf533cab510e5b17d10e200b7fe5d864e",
+          "Source/SnakeMigracaoTeste/Tests/SnakeRuntimeTests.cpp": "8d904d5bf425519de025236a7cbf36eaa28ab9e640333ab034c27029090661be"
+        },
+        "result": {
+          "path": "attempts/73e32d59-7f98-47df-b15c-b02f25c4673d.json",
+          "digest": "262b8fe7d0df45b3fdd213081a650f4b455651eda0e1263deada2d393770c50c"
+        },
+        "evidence": [
+          {
+            "path": "evidence/73e32d59-7f98-47df-b15c-b02f25c4673d/editor-build.log",
+            "digest": "f41d26e699e07389eb9384343d87ee1441dfe8a31fc85a27db96c1ae42612a5c"
+          },
+          {
+            "path": "evidence/73e32d59-7f98-47df-b15c-b02f25c4673d/runtime-automation/index.json",
+            "digest": "610d1a29404c50f714bced23cdfa5c76f0a26ffcff4baf5669d4712201e1ae34"
+          },
+          {
+            "path": "evidence/73e32d59-7f98-47df-b15c-b02f25c4673d/runtime-automation.log",
+            "digest": "b40a00d85de0a158ee6ff89063dade3b301a231738d1fbda1e8c6571364007cd"
+          },
+          {
+            "path": "evidence/73e32d59-7f98-47df-b15c-b02f25c4673d/startup-smoke.log",
+            "digest": "6c61b05aa86b7340e8f05ec34ce22f4375e5b29be18373c6d9c7b61d02f195ce"
+          }
+        ]
+      },
+      {
+        "id": "326e3f0b-8b1a-4476-9646-fba85b7e9af4",
+        "status": "passed",
+        "unit_id": "presentation",
+        "actor": "GEMS Orchestrator",
+        "plan_revision": "r1",
+        "plan_digest": "aabb38c7f8654d454073ea8f59515dc67381af0e5782999319a317bde912120e",
+        "dependencies": {
+          "desktop-runtime": "73e32d59-7f98-47df-b15c-b02f25c4673d"
+        },
+        "before": {
+          "Source/SnakeMigracaoTeste/SnakeMigracaoTeste.Build.cs": "072353af8aa76dac9b4a6509bfaa749e26ab977c5c3a3d56c89df7502cd75e7e",
+          "Source/SnakeMigracaoTeste/SnakePlayerController.h": "bf16bec1bb1d041b3679c84833a08967baaac29619054508544143957b4adf2e",
+          "Source/SnakeMigracaoTeste/SnakePlayerController.cpp": "7586a50d8ed9dc26bd9fec0cabe07a8844cbe5109dc8312bf5ab0a71204f95dd",
+          "Source/SnakeMigracaoTeste/SnakeGameWidget.h": null,
+          "Source/SnakeMigracaoTeste/SnakeGameWidget.cpp": null,
+          "Source/SnakeMigracaoTeste/SnakeBoardWidget.h": null,
+          "Source/SnakeMigracaoTeste/SnakeBoardWidget.cpp": null
+        },
+        "candidate_revision": "sha256:347e37df1377464b579c44800ff4747c2f8e340f2700d117709dcfe9a472ba57",
+        "files": {
+          "Source/SnakeMigracaoTeste/SnakeMigracaoTeste.Build.cs": "19a1294d2774a9408ef195e2ce679845ddc2d50eb63104621203564d2bc6a21a",
+          "Source/SnakeMigracaoTeste/SnakePlayerController.h": "4a7d27ede483eef8f7d7340574cdd29bbc6d730d682cb0411db1114544bf7e52",
+          "Source/SnakeMigracaoTeste/SnakePlayerController.cpp": "912f5ae265198e97194eded7ec54070413269d3fe6251b0b351a5c502b2e33d5",
+          "Source/SnakeMigracaoTeste/SnakeGameWidget.h": "81f371e395043748ccfb7aea9af3d76d5d57423ef0cf11f54bd88b36ac63b39b",
+          "Source/SnakeMigracaoTeste/SnakeGameWidget.cpp": "91543d99a2a20ae429d27d5184054487797e0e3154bb0b17b457efe4ea54c814",
+          "Source/SnakeMigracaoTeste/SnakeBoardWidget.h": "50dde886d052c78edcad9703e37ebe23df878de0bd441b3646f88083665b5898",
+          "Source/SnakeMigracaoTeste/SnakeBoardWidget.cpp": "87d301d334fd70b77b31177b120eaf4cdd5f3e2b4278978831b9e41232329d44"
+        },
+        "result": {
+          "path": "attempts/326e3f0b-8b1a-4476-9646-fba85b7e9af4.json",
+          "digest": "6be7f3815cb3cb8a33e6ab31dbc6978b66071763a74f030ec04d70c558e3356e"
+        },
+        "evidence": [
+          {
+            "path": "evidence/326e3f0b-8b1a-4476-9646-fba85b7e9af4/editor-build.log",
+            "digest": "130a7690d4a809ede1917069b38a6cfcaaeea111ca69a1ee9efb80da5ae572dd"
+          },
+          {
+            "path": "evidence/326e3f0b-8b1a-4476-9646-fba85b7e9af4/layout-smoke-driver.cpp",
+            "digest": "58e67f61ac0653bddf38f49bd503b3967f22c9e67264d56a39688c2c81c9531e"
+          },
+          {
+            "path": "evidence/326e3f0b-8b1a-4476-9646-fba85b7e9af4/final-1280x720/layout-smoke.log",
+            "digest": "169756187fa6256b9ff2f1fcf6d217ef057fab2786c50e64910b7e586f2a559c"
+          },
+          {
+            "path": "evidence/326e3f0b-8b1a-4476-9646-fba85b7e9af4/final-1280x720/title.png",
+            "digest": "c6346380cee94626c1d3c61eca0deab8657358f2be106c1c4017c31abebd46e2"
+          },
+          {
+            "path": "evidence/326e3f0b-8b1a-4476-9646-fba85b7e9af4/final-1280x720/paused.png",
+            "digest": "3e747630e97bbb77a0a717487b0af7659f9460b7c1240fefb0e6bc3009f93d01"
+          },
+          {
+            "path": "evidence/326e3f0b-8b1a-4476-9646-fba85b7e9af4/final-1280x720/settings.png",
+            "digest": "a5c2e97c43962a55876802b47c5c27b12fc672ffa6998a1c09a7ef80e0c50eba"
+          },
+          {
+            "path": "evidence/326e3f0b-8b1a-4476-9646-fba85b7e9af4/final-720x1280/layout-smoke.log",
+            "digest": "c48147f725e8dcfd9f7de68050ab2d5bd138fbb04e48d89b955c804146edb402"
+          },
+          {
+            "path": "evidence/326e3f0b-8b1a-4476-9646-fba85b7e9af4/final-720x1280/title.png",
+            "digest": "cd85765e425ddf24d9071366ce9959d34660f455ad31349f1539ebb04943795c"
+          },
+          {
+            "path": "evidence/326e3f0b-8b1a-4476-9646-fba85b7e9af4/final-720x1280/paused.png",
+            "digest": "1dca9cdbd045db17c44d46142c86dbd467736e54cfc42a0ee06c08205cd91aa1"
+          },
+          {
+            "path": "evidence/326e3f0b-8b1a-4476-9646-fba85b7e9af4/final-720x1280/settings.png",
+            "digest": "d438f619502c06fe9db59fc8b42a6e3187a60fc1536b76ac8dbbb2dc5d9cacc6"
+          }
+        ]
+      },
+      {
+        "id": "bd0fc4bc-bca9-40c7-bbd3-6d4608f88492",
+        "status": "passed",
+        "unit_id": "audio",
+        "actor": "GEMS Orchestrator",
+        "plan_revision": "r1",
+        "plan_digest": "aabb38c7f8654d454073ea8f59515dc67381af0e5782999319a317bde912120e",
+        "dependencies": {
+          "presentation": "326e3f0b-8b1a-4476-9646-fba85b7e9af4"
+        },
+        "before": {
+          "Config/DefaultGame.ini": "0e1ae2850866fea4092d5fc3fb6fab26444c5d3d709888ef551b7fbff2d880a8",
+          "Source/SnakeMigracaoTeste/SnakePlayerController.h": "4a7d27ede483eef8f7d7340574cdd29bbc6d730d682cb0411db1114544bf7e52",
+          "Source/SnakeMigracaoTeste/SnakePlayerController.cpp": "912f5ae265198e97194eded7ec54070413269d3fe6251b0b351a5c502b2e33d5",
+          "Source/SnakeMigracaoTeste/SnakeAudioDirector.h": null,
+          "Source/SnakeMigracaoTeste/SnakeAudioDirector.cpp": null,
+          "Source/SnakeMigracaoTeste/Tests/SnakeAudioTests.cpp": null,
+          "Content/Snake/Audio/music_garden_loop.uasset": null,
+          "Content/Snake/Audio/jingle_game_over.uasset": null,
+          "Content/Snake/Audio/jingle_new_best.uasset": null,
+          "Content/Snake/Audio/jingle_perfect.uasset": null,
+          "Content/Snake/Audio/sfx_bonk.uasset": null,
+          "Content/Snake/Audio/sfx_chomp_a.uasset": null,
+          "Content/Snake/Audio/sfx_chomp_b.uasset": null,
+          "Content/Snake/Audio/sfx_chomp_c.uasset": null,
+          "Content/Snake/Audio/sfx_gasp.uasset": null,
+          "Content/Snake/Audio/sfx_milestone.uasset": null,
+          "Content/Snake/Audio/sfx_pop.uasset": null,
+          "Content/Snake/Audio/sfx_slide_down.uasset": null,
+          "Content/Snake/Audio/sfx_speed_up.uasset": null,
+          "Content/Snake/Audio/sfx_ui_click.uasset": null
+        },
+        "candidate_revision": "sha256:1195de56835dab9de1adc8b847bef62fffa55f0fa9f754146983e465f919c9e2",
+        "files": {
+          "Config/DefaultGame.ini": "a4599cbf0b2cdb5b2cb057c5e322f91c7521d954188d9f1056f95e77a8c0fc84",
+          "Source/SnakeMigracaoTeste/SnakePlayerController.h": "c61aaae18159aed80a686bbe665267b588d4b3399af353aac2fd4b2777d04d99",
+          "Source/SnakeMigracaoTeste/SnakePlayerController.cpp": "f053a669c2a97c475c0d02c3046cc0e45de0e1a3302b71c37520d048fcd398ae",
+          "Source/SnakeMigracaoTeste/SnakeAudioDirector.h": "a62d64e360a40e8ef02828f3b5c6310d845c9ef4c1309b29a44964d61408c2f1",
+          "Source/SnakeMigracaoTeste/SnakeAudioDirector.cpp": "8770b55455e0300b17dc7f9901f651c7b243a289b85e8bfd00f99385e71050bd",
+          "Source/SnakeMigracaoTeste/Tests/SnakeAudioTests.cpp": "043259969a28ca19ec85b757412b92e93627c8cf9b94147949fb499ddcb6bbd0",
+          "Content/Snake/Audio/music_garden_loop.uasset": "052911edd92f5fd798323590a298b2d2dc886c0481f1d4f2eb2968ca96360f43",
+          "Content/Snake/Audio/jingle_game_over.uasset": "607a18d694450e34c79a3d709e88af7aa168ff96ac33acdb5fe37bcd16b5f1d9",
+          "Content/Snake/Audio/jingle_new_best.uasset": "669828af2fed35a77f4e5847022ccbdddc2937022c043268928219e144a55bfa",
+          "Content/Snake/Audio/jingle_perfect.uasset": "3a9caf3ca09539af07b0d80d0d00e76f487a1cd1f32202004fb1d3c20cfe91ab",
+          "Content/Snake/Audio/sfx_bonk.uasset": "6f7a665f7f2c6aef65e610d3a0b287243190153325d7f5a27a8551a8a75134ab",
+          "Content/Snake/Audio/sfx_chomp_a.uasset": "3a703d7481a9b61519e2e1f9a4edb70f43fc84be142487ed088aa11067aa879b",
+          "Content/Snake/Audio/sfx_chomp_b.uasset": "a796de60653e59f6790e8041c5d8a40c4068946c506433da7ace76eb6f67ad35",
+          "Content/Snake/Audio/sfx_chomp_c.uasset": "0c05fe36150670843004b0d704543be38018c7b0c265b72e7b79469338af185b",
+          "Content/Snake/Audio/sfx_gasp.uasset": "6f7265144618ef367b7519dface9d08a1a8636550a7ad0c148f0846e116e85b5",
+          "Content/Snake/Audio/sfx_milestone.uasset": "15d39d3fa7e73bd5fee70bed44a74c09ad7187692c989aa44c5e758b6ce46afd",
+          "Content/Snake/Audio/sfx_pop.uasset": "d8747c45b43fd618cf6cfd6284c2bfc2dd34d69d5c3b340405bff09e463b410c",
+          "Content/Snake/Audio/sfx_slide_down.uasset": "f50415de778cd6f597b9f4dfbac5d19baa60115f9970e8232f9b40082beb28fe",
+          "Content/Snake/Audio/sfx_speed_up.uasset": "0d7ef7499069a5e7a96b1650f41809d2e81e9b4c77b652a4bf43059a97eb3f7d",
+          "Content/Snake/Audio/sfx_ui_click.uasset": "a326426159cef5438b7345df50497b9878314c3fe48f44ceaa5b99fa2695e457"
+        },
+        "result": {
+          "path": "attempts/bd0fc4bc-bca9-40c7-bbd3-6d4608f88492.json",
+          "digest": "ffdd1d247c0a936c02beeb4a4327ddaa39f3476bffa02e116a5d778b721708c2"
+        },
+        "evidence": [
+          {
+            "path": "evidence/bd0fc4bc-bca9-40c7-bbd3-6d4608f88492/editor-build.log",
+            "digest": "415009e9e8e46b9cbe8068dd96cf4bdeaa21257fbce9e2f2a07e79bcf157b932"
+          },
+          {
+            "path": "evidence/bd0fc4bc-bca9-40c7-bbd3-6d4608f88492/audio-import.log",
+            "digest": "b370f93ce11c2cb6862f084cbd4542ecb2f157d8f6786f5fb47703b0072e3fd3"
+          },
+          {
+            "path": "evidence/bd0fc4bc-bca9-40c7-bbd3-6d4608f88492/audio-automation.log",
+            "digest": "15219b1365bbfe976dd5ef146ad6fc6ae72f383e2b44cbc4becd28f9363a9f1e"
+          },
+          {
+            "path": "evidence/bd0fc4bc-bca9-40c7-bbd3-6d4608f88492/audio-automation/index.json",
+            "digest": "f2f710775337e7ce38c5775dcddfde140daac871ffc36126f00886c1b815fcca"
+          },
+          {
+            "path": "evidence/bd0fc4bc-bca9-40c7-bbd3-6d4608f88492/audio-smoke-driver.cpp",
+            "digest": "8557c9b1f01c0f9b631bc4ce9939b44004a439e29300bbf7f82e0d77950f6a08"
+          },
+          {
+            "path": "evidence/bd0fc4bc-bca9-40c7-bbd3-6d4608f88492/mixer-capture/audio-smoke.log",
+            "digest": "0177820cc7c5f695766ed4be71939a68df4227fdf63510c8918c5eae08c003e2"
+          },
+          {
+            "path": "evidence/bd0fc4bc-bca9-40c7-bbd3-6d4608f88492/mixer-capture/snake-audio-smoke.wav",
+            "digest": "30fc18e60d138f63a9d06d0f826416e9cb62072925fa2b2f13007dfe556af378"
+          },
+          {
+            "path": "evidence/bd0fc4bc-bca9-40c7-bbd3-6d4608f88492/mixer-capture/analyze-mixer.cjs",
+            "digest": "ec8830407a353f2584290d10506d9902d7d46be5b1bb7c5a9b005be3772c0985"
+          },
+          {
+            "path": "evidence/bd0fc4bc-bca9-40c7-bbd3-6d4608f88492/mixer-capture/mixer-analysis.json",
+            "digest": "aee3bf5f8897f95af18510eb7f07153a9e6ceeed50c2c2a2ed3031dec9276f42"
+          },
+          {
+            "path": "evidence/bd0fc4bc-bca9-40c7-bbd3-6d4608f88492/mixer-capture/match-cues.cjs",
+            "digest": "175b33cf674c51e12599645fd105271836e198c070f8ba9dc30e4242fb2b3fbd"
+          },
+          {
+            "path": "evidence/bd0fc4bc-bca9-40c7-bbd3-6d4608f88492/mixer-capture/cue-waveform-matches.json",
+            "digest": "72843d0d4a465e34e3c812f2300e2c441e70bc309625ddfdbaa307799af4cf21"
+          }
+        ]
+      },
+      {
+        "id": "919d813e-455e-45fd-ac62-f05ee0fb2ffb",
+        "status": "passed",
+        "unit_id": "windows-delivery",
+        "actor": "GEMS Orchestrator",
+        "plan_revision": "r1",
+        "plan_digest": "aabb38c7f8654d454073ea8f59515dc67381af0e5782999319a317bde912120e",
+        "dependencies": {
+          "audio": "bd0fc4bc-bca9-40c7-bbd3-6d4608f88492"
+        },
+        "before": {
+          "Config/DefaultGame.ini": "a4599cbf0b2cdb5b2cb057c5e322f91c7521d954188d9f1056f95e77a8c0fc84"
+        },
+        "candidate_revision": "sha256:af84d6b4b41ca1438d40b9e0b25cb374a02798c04b8f863a5de20b702da7943f",
+        "files": {
+          "Config/DefaultGame.ini": "a842051148a7d68a04e4836a2fd15b8ba4cdb38b7d424122f9f56ae3965933a4"
+        },
+        "result": {
+          "path": "attempts/919d813e-455e-45fd-ac62-f05ee0fb2ffb.json",
+          "digest": "146c092afaf15fe4fbca1427bdd030c7a4ea0a3b247f35e9dfcbe8b04ec24fe1"
+        },
+        "evidence": [
+          {
+            "path": "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/build-cook-run-file-cook.log",
+            "digest": "f29529838b88efc28b50c877b5b1e095747da0155024d1c2b13ed48a8759bcaa"
+          },
+          {
+            "path": "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/archive-container.log",
+            "digest": "e587047d113c19a6279354ffbf62054df364410eca4aec2da50a74719eed8785"
+          },
+          {
+            "path": "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/archive-container.csv",
+            "digest": "9ea21ab4681aacd8035bc1ca6204d4b93008f3810ad76d1ba5ee55df34ff17cd"
+          },
+          {
+            "path": "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/archive-manifest.json",
+            "digest": "185a3b04f7adc3ad803bd5f6044e2b7966a11bf389b8e7c923f9c57f22a2f14f"
+          },
+          {
+            "path": "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/build-cook-run.log",
+            "digest": "c310b387a709b0fe5238e81292c1d36b07320d9452db187ec7e2d4264a12b6c5"
+          },
+          {
+            "path": "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/packaged-first.log",
+            "digest": "8f78e349c159623801d7908f9b351ef5bc2a98beb043fa57becc0c775980e829"
+          },
+          {
+            "path": "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/packaged-relaunch.log",
+            "digest": "606cede8f7550ab67f29dfb1baa8a78a4b87401cf42b640b1cb6b72d3f58a428"
+          },
+          {
+            "path": "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/packaged-title.jpg",
+            "digest": "8478cd55088a06a3a608b332594d73dc4819885225403a64a5871394c6d9f429"
+          },
+          {
+            "path": "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/packaged-ready.jpg",
+            "digest": "6917c496e4a9df9734599f8b3ef3ed470c59a1ad0fd0a546b2e70695ad1bc993"
+          },
+          {
+            "path": "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/packaged-playing.jpg",
+            "digest": "ddd8b4644fadb80c99bfcfe0de97c8a9ab72275ca2a37e2da924af5ceeeb08b4"
+          },
+          {
+            "path": "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/packaged-paused.jpg",
+            "digest": "c3830613c95a204715aa33cfbdb82989124d225550ad12b0b734b339611e8d93"
+          },
+          {
+            "path": "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/packaged-settings-default.jpg",
+            "digest": "5f8551819abcccee8608d24694ee64eb825fe1f6c8e72a441d443ab2818be26c"
+          },
+          {
+            "path": "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/packaged-settings-changed.jpg",
+            "digest": "7f300a859db547ddb46d084a5013c8d84e7f048b25ed77d4998fd30d820c45cf"
+          },
+          {
+            "path": "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/packaged-game-over.jpg",
+            "digest": "c50781375ba38f874ac917ce5bbb749224794e2fe4359fbfbd378e61fd4da676"
+          },
+          {
+            "path": "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/packaged-retry.jpg",
+            "digest": "0fcc9c41a9c794b1518c7891235885fdc9e4a47c3dfdd8d9e16de5b71732a5fb"
+          },
+          {
+            "path": "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/packaged-relaunch-title.jpg",
+            "digest": "4dad0c3fc39d23a65651768148e5382af412af01b88568d6762c261d97b506b4"
+          },
+          {
+            "path": "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/packaged-reloaded-settings.jpg",
+            "digest": "4389e9babd68147a660d6957d9f338f33c26be416983a69038c28253a0e80568"
+          }
+        ]
+      }
+    ],
+    "approval": {
+      "revision": "r1",
+      "digest": "aabb38c7f8654d454073ea8f59515dc67381af0e5782999319a317bde912120e",
+      "actor": "EduardoArthur"
+    },
+    "diagnosis": {
+      "setup": "472b88a8022435fd8124bbbcb7d40d6b29f7878b503085af83d841926e423476",
+      "diagnosis": "09b7fa275a5bc168ea6b2c6a408c8e83270d86abeb0ec730fbb8e16d4abddcab",
+      "source_revision": "git-tree:fe66cec70c587551a305f39356346684114a0471"
+    },
+    "candidate": {
+      "attempt_id": "919d813e-455e-45fd-ac62-f05ee0fb2ffb",
+      "revision": "sha256:af84d6b4b41ca1438d40b9e0b25cb374a02798c04b8f863a5de20b702da7943f"
+    }
+  }
+}

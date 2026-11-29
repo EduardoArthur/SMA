@@ -1,0 +1,46 @@
+{
+  "kind": "implementation",
+  "attempt_id": "73e32d59-7f98-47df-b15c-b02f25c4673d",
+  "plan_revision": "r1",
+  "unit_id": "desktop-runtime",
+  "outcome": "passed",
+  "candidate_revision": "sha256:a136c294d52a689615baa914e4ecabf430cf5431a69c917eb2b396c17086eb6d",
+  "source_revision": "git-tree:fe66cec70c587551a305f39356346684114a0471",
+  "candidate_identity": "SHA-256 of JSON keyed by the ten sorted destination-relative paths with each raw file's SHA-256 as its value.",
+  "environment": "Unreal Engine 5.8.4 installed build on Windows x64, MSVC 14.44.35229, Windows SDK 10.0.22621.0. Automation used NullRHI and a scratch user directory. Windowed startup selected Direct3D 11 with its own scratch user directory.",
+  "changes": [
+    "Config/DefaultEngine.ini selects /Engine/Maps/Entry and the native Snake game mode for startup.",
+    "SnakeGameMode and SnakePlayerController connect the native runtime to Unreal startup, keyboard and mouse events, viewport sizes and foreground changes.",
+    "SnakeRunController implements the run states, fixed-step movement, turn buffering, modal input, game events, and best score handling.",
+    "SnakeSaveGame uses the SnakeDesktop slot to store the best score, independent sound levels and shake setting.",
+    "SnakeRuntimeTests covers source state scenarios, desktop input policy, viewport orientation, cooldown and isolated save round trips."
+  ],
+  "technical_checks": [
+    {
+      "id": "editor-build",
+      "procedure": "Ran Engine/Build/BatchFiles/Build.bat SnakeMigracaoTesteEditor Win64 Development -Project=<absolute-uproject> -WaitMutex -Log=<absolute-editor-build.log> -NoUBA -NoHotReload. The initial build compiled the unit. The final incremental build after refining foreground-loss behavior exited 0.",
+      "outcome": "passed",
+      "evidence": [
+        "evidence/73e32d59-7f98-47df-b15c-b02f25c4673d/editor-build.log"
+      ]
+    },
+    {
+      "id": "runtime-fixtures",
+      "procedure": "Ran UnrealEditor-Cmd.exe <absolute-uproject> -unattended -nullrhi -nosound -nosplash -nop4 -stdout -FullStdOutLogOutput -NoZenAutoLaunch -DDC=(Local) -LocalDataCachePath=<scratch>/DDC -UserDir=<scratch> -ExecCmds=\"Automation RunTests SnakeMigration.Runtime\" -TestExit=\"Automation Test Queue Empty\" -ReportExportPath=<absolute-report-directory> -AbsLog=<absolute-runtime-automation.log>. The Desktop, Persistence and Reference tests passed 52 assertions total. Unreal exited 0, with zero failed, skipped or warning-marked tests.",
+      "outcome": "passed",
+      "evidence": [
+        "evidence/73e32d59-7f98-47df-b15c-b02f25c4673d/runtime-automation/index.json",
+        "evidence/73e32d59-7f98-47df-b15c-b02f25c4673d/runtime-automation.log"
+      ]
+    },
+    {
+      "id": "startup-smoke",
+      "procedure": "Ran UnrealEditor.exe <absolute-uproject> -game -windowed -ResX=1280 -ResY=720 -log -unattended -nosplash -nop4 -NoZenAutoLaunch -DDC=(InstalledEnginePak,Local) -LocalDataCachePath=<scratch>/DDC -UserDir=<scratch> -ExecCmds=quit -AbsLog=<absolute-startup-smoke.log>. The engine selected a graphics adapter, loaded /Engine/Maps/Entry, selected SnakeGameMode, initialized the native controller in Title on a 20 by 15 grid, and exited 0 via the console quit command.",
+      "outcome": "passed",
+      "evidence": [
+        "evidence/73e32d59-7f98-47df-b15c-b02f25c4673d/startup-smoke.log"
+      ]
+    }
+  ],
+  "blockers": []
+}

@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+{"case":"isolated user profile","observation":{"actual":"c:/users/edu/appdata/local/temp/gems-verify-r1-919d813e/userprofile/godot/app_userdata/snake godot"},"ok":true}
+{"case":"source profile restores score and settings after process exit","observation":{"best":10,"music":0.35,"sfx":0.65,"shake":false},"ok":true}
+Godot verification mode save-reload errors=0

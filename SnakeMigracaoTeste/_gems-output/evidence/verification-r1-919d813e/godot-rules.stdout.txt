@@ -1,0 +1,68 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+reset
+  ok    starts with 3 segments
+  ok    head at the grid center
+  ok    landscape heads right
+  ok    body trails behind the head
+  ok    fruit spawned on a free cell
+  ok    portrait heads up
+  ok    portrait body trails below the head
+T1 reversal ignored
+  ok    turned is false
+  ok    still heading right
+  ok    moved forward instead
+T2 wall kills
+  ok    died
+  ok    cause is wall
+  ok    body did not move on death
+T3 moving into the leaving tail cell is safe
+  ok    not dead
+  ok    head is on the old tail cell
+  ok    length unchanged
+T4 tail cell kills when growing
+  ok    died
+  ok    cause is self
+T5 eat and grow
+  ok    ate
+  ok    length is 4
+  ok    tail stayed in place
+  ok    score is 10
+  ok    fruits_eaten is 1
+  ok    new fruit on a free cell
+T6 near-miss: turn away from a wall
+  ok    not dead
+  ok    turned
+  ok    near_miss is true
+  ok    near_miss_cell is the wall cell
+T6b near-miss: turn away from own body
+  ok    not dead
+  ok    near_miss is true
+  ok    near_miss_cell is the body cell
+T7 no near-miss in open space
+  ok    turned
+  ok    near_miss is false
+T8 eating while turning away from danger
+  ok    ate
+  ok    near_miss is false
+T9 board cleared
+  ok    ate the last fruit
+  ok    board_cleared is true
+  ok    no fruit left
+T10 speed ramp
+  ok    0 fruits -> 7.0
+  ok    2 fruits -> 7.0
+  ok    3 fruits -> 7.5
+  ok    6 fruits -> 8.0
+  ok    48 fruits -> 15.0 (cap)
+  ok    99 fruits -> 15.0 (cap)
+T11 seeded fruit sequence is repeatable
+  ok    same seed -> same 10 fruits
+milestone at length 10
+  ok    milestone is 10
+speed_changed on the 3rd fruit only
+  ok    2nd fruit: no speed change
+  ok    3rd fruit: speed changed
+  ok    now 7.5 moves/sec
+
+ALL PASSED (49 checks)

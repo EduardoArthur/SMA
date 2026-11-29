@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "sequence": 5,
+  "timestamp": "2026-11-29T15:47:41.803Z",
+  "phase": "implementation",
+  "type": "attempt-started",
+  "actor": "GEMS Orchestrator",
+  "attempt": {
+    "id": "60f2eaae-e626-4cb5-9721-287b8b8cdfbf",
+    "status": "started",
+    "unit_id": "rules",
+    "actor": "GEMS Orchestrator",
+    "plan_revision": "r1",
+    "plan_digest": "aabb38c7f8654d454073ea8f59515dc67381af0e5782999319a317bde912120e",
+    "dependencies": {},
+    "before": {
+      "Source/SnakeMigracaoTeste/SnakeModel.h": null,
+      "Source/SnakeMigracaoTeste/SnakeModel.cpp": null,
+      "Source/SnakeMigracaoTeste/Tests/SnakeRulesTests.cpp": null
+    }
+  },
+  "state": {
+    "phase": "implementation",
+    "attempts": [
+      {
+        "id": "60f2eaae-e626-4cb5-9721-287b8b8cdfbf",
+        "status": "started",
+        "unit_id": "rules",
+        "actor": "GEMS Orchestrator",
+        "plan_revision": "r1",
+        "plan_digest": "aabb38c7f8654d454073ea8f59515dc67381af0e5782999319a317bde912120e",
+        "dependencies": {},
+        "before": {
+          "Source/SnakeMigracaoTeste/SnakeModel.h": null,
+          "Source/SnakeMigracaoTeste/SnakeModel.cpp": null,
+          "Source/SnakeMigracaoTeste/Tests/SnakeRulesTests.cpp": null
+        }
+      }
+    ],
+    "approval": {
+      "revision": "r1",
+      "digest": "aabb38c7f8654d454073ea8f59515dc67381af0e5782999319a317bde912120e",
+      "actor": "EduardoArthur"
+    },
+    "diagnosis": {
+      "setup": "472b88a8022435fd8124bbbcb7d40d6b29f7878b503085af83d841926e423476",
+      "diagnosis": "09b7fa275a5bc168ea6b2c6a408c8e83270d86abeb0ec730fbb8e16d4abddcab",
+      "source_revision": "git-tree:fe66cec70c587551a305f39356346684114a0471"
+    }
+  }
+}

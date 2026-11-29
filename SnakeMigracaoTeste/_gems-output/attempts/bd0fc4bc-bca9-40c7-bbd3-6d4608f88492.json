@@ -1,0 +1,51 @@
+{
+  "kind": "implementation",
+  "attempt_id": "bd0fc4bc-bca9-40c7-bbd3-6d4608f88492",
+  "plan_revision": "r1",
+  "unit_id": "audio",
+  "outcome": "passed",
+  "candidate_revision": "sha256:1195de56835dab9de1adc8b847bef62fffa55f0fa9f754146983e465f919c9e2",
+  "source_revision": "git-tree:fe66cec70c587551a305f39356346684114a0471",
+  "candidate_identity": "SHA-256 of JSON keyed by the twenty sorted destination-relative paths with each raw file SHA-256 as its value.",
+  "environment": "Unreal Engine 5.8.4 installed build on Windows x64, MSVC 14.44.35229 and Windows SDK 10.0.22621.0. The windowed smoke used Direct3D 11 and a real Audio Mixer hardware endpoint.",
+  "changes": [
+    "Imported the 14 approved SoundWave assets and configured /Game/Snake/Audio for cooking.",
+    "Connected the controller to native music, jingle and SFX components, with independent volume controls and the source cue scheduling and voice priorities.",
+    "Added native Unreal asset and policy tests for all approved cues, perfect/new-best/ordinary precedence, and the 1.08× music pitch cap."
+  ],
+  "technical_checks": [
+    {
+      "id": "editor-build",
+      "procedure": "Ran Build.bat SnakeMigracaoTesteEditor Win64 Development -Project=<absolute-uproject> -WaitMutex -Log=<editor-build.log> -NoUBA -NoHotReload. The build exited 0.",
+      "outcome": "passed",
+      "evidence": [
+        "evidence/bd0fc4bc-bca9-40c7-bbd3-6d4608f88492/editor-build.log"
+      ]
+    },
+    {
+      "id": "audio-assets",
+      "procedure": "Archived assets/audio from the accepted source Git subtree into a writable temporary copy. Used UnrealEditor-Cmd.exe -run=ImportAssets -importsettings=<manifest> -dest=/Game/Snake/Audio -nosourcecontrol -unattended -nullrhi -nosound. Import autodetected the WAV factory, saved exactly fourteen assets, and exited 0. Ran SnakeMigration.Audio using UnrealEditor-Cmd with NullRHI, a scratch user directory and an exported automation report. Assets and Policy both passed with zero skipped tests or test warnings.",
+      "outcome": "passed",
+      "evidence": [
+        "evidence/bd0fc4bc-bca9-40c7-bbd3-6d4608f88492/audio-import.log",
+        "evidence/bd0fc4bc-bca9-40c7-bbd3-6d4608f88492/audio-automation.log",
+        "evidence/bd0fc4bc-bca9-40c7-bbd3-6d4608f88492/audio-automation/index.json"
+      ]
+    },
+    {
+      "id": "audio-smoke",
+      "procedure": "Built the mixer-recording driver in a temporary copy with the twenty approved audio files byte-identical to the workspace. Added AudioMixer only to that copy for recording. Ran UnrealEditor.exe <probe-uproject> -game -windowed -ForceRes -ResX=1280 -ResY=720 -unattended -nosplash -nop4 -NoZenAutoLaunch -DDC=(InstalledEnginePak,Local) -UserDir=<scratch> -ini:Engine:[Audio]:UnfocusedVolumeMultiplier=1.0 -LogCmds=\"LogSnakeAudio VeryVerbose\" -ExecCmds=\"Snake.AudioSmoke <capture-dir>\". Recorded 41.77 seconds of stereo 48 kHz master PCM through the real hardware-backed mixer. The probe exercised the Settings volume setters, injected deterministic fruit events, and started a real run ending in a wall collision and Game Over. Waveform analysis verified the looping music and independent mutes, with exact digital silence for the both-muted fruit interval. Source-wave matching identified all four rendered chomp, pop, bonk and slide cues. The recorded pop followed the chomp by 41 ms and the slide followed the bonk by 171 ms. Verification used the mixer recording and waveform analysis.",
+      "outcome": "passed",
+      "evidence": [
+        "evidence/bd0fc4bc-bca9-40c7-bbd3-6d4608f88492/audio-smoke-driver.cpp",
+        "evidence/bd0fc4bc-bca9-40c7-bbd3-6d4608f88492/mixer-capture/audio-smoke.log",
+        "evidence/bd0fc4bc-bca9-40c7-bbd3-6d4608f88492/mixer-capture/snake-audio-smoke.wav",
+        "evidence/bd0fc4bc-bca9-40c7-bbd3-6d4608f88492/mixer-capture/analyze-mixer.cjs",
+        "evidence/bd0fc4bc-bca9-40c7-bbd3-6d4608f88492/mixer-capture/mixer-analysis.json",
+        "evidence/bd0fc4bc-bca9-40c7-bbd3-6d4608f88492/mixer-capture/match-cues.cjs",
+        "evidence/bd0fc4bc-bca9-40c7-bbd3-6d4608f88492/mixer-capture/cue-waveform-matches.json"
+      ]
+    }
+  ],
+  "blockers": []
+}

@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "sequence": 6,
+  "timestamp": "2026-11-29T15:55:38.285Z",
+  "phase": "implementation",
+  "type": "attempt-finished",
+  "actor": "GEMS Orchestrator",
+  "attempt": {
+    "id": "60f2eaae-e626-4cb5-9721-287b8b8cdfbf",
+    "status": "passed",
+    "unit_id": "rules",
+    "actor": "GEMS Orchestrator",
+    "plan_revision": "r1",
+    "plan_digest": "aabb38c7f8654d454073ea8f59515dc67381af0e5782999319a317bde912120e",
+    "dependencies": {},
+    "before": {
+      "Source/SnakeMigracaoTeste/SnakeModel.h": null,
+      "Source/SnakeMigracaoTeste/SnakeModel.cpp": null,
+      "Source/SnakeMigracaoTeste/Tests/SnakeRulesTests.cpp": null
+    },
+    "candidate_revision": "sha256:7572af8c7d84846fd71c8470db0568418f38539fbcc13df99ad1b1e080a2959a",
+    "files": {
+      "Source/SnakeMigracaoTeste/SnakeModel.h": "0245cbabb67bf133b56e74d34c1f64dc874a24c5a5587e8f33d4f5b434b3ec51",
+      "Source/SnakeMigracaoTeste/SnakeModel.cpp": "f78027031517b56bb36039b5fe849921ecdcdcb64207c38d1788585dc57f6768",
+      "Source/SnakeMigracaoTeste/Tests/SnakeRulesTests.cpp": "4db409a32979d9c6b4d097947b7209a6125820db3c17f6bd157dd2bb84e35823"
+    },
+    "result": {
+      "path": "attempts/60f2eaae-e626-4cb5-9721-287b8b8cdfbf.json",
+      "digest": "01db3000d85d3a3189bb20d326a4b1cf38774a026f4f25e4d493a33945e87eec"
+    },
+    "evidence": [
+      {
+        "path": "evidence/60f2eaae-e626-4cb5-9721-287b8b8cdfbf/editor-build.log",
+        "digest": "907348304d2ac187d5de27cf6a38c5a931420fec0634b904010bf7f8feed5192"
+      },
+      {
+        "path": "evidence/60f2eaae-e626-4cb5-9721-287b8b8cdfbf/rules-automation/index.json",
+        "digest": "6a14b2d8f2202dec539bdc178d6d4db083656b7cd8f29f060120142f02f9caa7"
+      },
+      {
+        "path": "evidence/60f2eaae-e626-4cb5-9721-287b8b8cdfbf/rules-automation.log",
+        "digest": "16832963b72397d0dab07a956232c6d5234db52d275cc4f18292ec0f247dc804"
+      }
+    ]
+  },
+  "state": {
+    "phase": "implementation",
+    "attempts": [
+      {
+        "id": "60f2eaae-e626-4cb5-9721-287b8b8cdfbf",
+        "status": "passed",
+        "unit_id": "rules",
+        "actor": "GEMS Orchestrator",
+        "plan_revision": "r1",
+        "plan_digest": "aabb38c7f8654d454073ea8f59515dc67381af0e5782999319a317bde912120e",
+        "dependencies": {},
+        "before": {
+          "Source/SnakeMigracaoTeste/SnakeModel.h": null,
+          "Source/SnakeMigracaoTeste/SnakeModel.cpp": null,
+          "Source/SnakeMigracaoTeste/Tests/SnakeRulesTests.cpp": null
+        },
+        "candidate_revision": "sha256:7572af8c7d84846fd71c8470db0568418f38539fbcc13df99ad1b1e080a2959a",
+        "files": {
+          "Source/SnakeMigracaoTeste/SnakeModel.h": "0245cbabb67bf133b56e74d34c1f64dc874a24c5a5587e8f33d4f5b434b3ec51",
+          "Source/SnakeMigracaoTeste/SnakeModel.cpp": "f78027031517b56bb36039b5fe849921ecdcdcb64207c38d1788585dc57f6768",
+          "Source/SnakeMigracaoTeste/Tests/SnakeRulesTests.cpp": "4db409a32979d9c6b4d097947b7209a6125820db3c17f6bd157dd2bb84e35823"
+        },
+        "result": {
+          "path": "attempts/60f2eaae-e626-4cb5-9721-287b8b8cdfbf.json",
+          "digest": "01db3000d85d3a3189bb20d326a4b1cf38774a026f4f25e4d493a33945e87eec"
+        },
+        "evidence": [
+          {
+            "path": "evidence/60f2eaae-e626-4cb5-9721-287b8b8cdfbf/editor-build.log",
+            "digest": "907348304d2ac187d5de27cf6a38c5a931420fec0634b904010bf7f8feed5192"
+          },
+          {
+            "path": "evidence/60f2eaae-e626-4cb5-9721-287b8b8cdfbf/rules-automation/index.json",
+            "digest": "6a14b2d8f2202dec539bdc178d6d4db083656b7cd8f29f060120142f02f9caa7"
+          },
+          {
+            "path": "evidence/60f2eaae-e626-4cb5-9721-287b8b8cdfbf/rules-automation.log",
+            "digest": "16832963b72397d0dab07a956232c6d5234db52d275cc4f18292ec0f247dc804"
+          }
+        ]
+      }
+    ],
+    "approval": {
+      "revision": "r1",
+      "digest": "aabb38c7f8654d454073ea8f59515dc67381af0e5782999319a317bde912120e",
+      "actor": "EduardoArthur"
+    },
+    "diagnosis": {
+      "setup": "472b88a8022435fd8124bbbcb7d40d6b29f7878b503085af83d841926e423476",
+      "diagnosis": "09b7fa275a5bc168ea6b2c6a408c8e83270d86abeb0ec730fbb8e16d4abddcab",
+      "source_revision": "git-tree:fe66cec70c587551a305f39356346684114a0471"
+    }
+  }
+}

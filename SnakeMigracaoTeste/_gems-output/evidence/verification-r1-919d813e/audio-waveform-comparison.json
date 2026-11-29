@@ -1,0 +1,217 @@
+{
+  "godot": {
+    "sampleRate": 48000,
+    "channels": 2,
+    "chomp": {
+      "key": "sfx/sfx_chomp_c",
+      "score": 0.9785919046602325,
+      "start": 3.32925,
+      "pitch": 0.992,
+      "gain": 0.48879859491451094
+    },
+    "pop": {
+      "key": "sfx/sfx_pop",
+      "score": 0.1772302750924205,
+      "start": 3.392,
+      "pitch": 0.971,
+      "gain": 0.0070872391343863705
+    },
+    "bonk": {
+      "key": "sfx/sfx_bonk",
+      "score": 0.9047476361152292,
+      "start": 6.5295,
+      "pitch": 1,
+      "gain": 0.49497293412762744
+    },
+    "slide": {
+      "key": "sfx/sfx_slide_down",
+      "score": 0.9710694637702805,
+      "start": 6.67875,
+      "pitch": 1,
+      "gain": 0.34760561723655614
+    },
+    "other_matches": [
+      {
+        "key": "sfx/sfx_gasp",
+        "score": 0.8658430512793612,
+        "start": 4.2255,
+        "pitch": 1.024,
+        "gain": 0.3536617874076497
+      },
+      {
+        "key": "sfx/sfx_milestone",
+        "score": 0.8597809052867784,
+        "start": 4.905,
+        "pitch": 1,
+        "gain": 0.3375470131967067
+      },
+      {
+        "key": "sfx/sfx_speed_up",
+        "score": 0.32496969829458505,
+        "start": 5.55875,
+        "pitch": 1.017,
+        "gain": 0.06442051633252935
+      },
+      {
+        "key": "music/jingle_game_over",
+        "score": 0.9615324402107472,
+        "start": 7.4575,
+        "pitch": 1,
+        "gain": 0.2423941032806021
+      },
+      {
+        "key": "music/jingle_new_best",
+        "score": 0.8753604554929072,
+        "start": 11.209,
+        "pitch": 1,
+        "gain": 0.22829675186214318
+      },
+      {
+        "key": "music/jingle_perfect",
+        "score": 0.3502847907019479,
+        "start": 12.364,
+        "pitch": 1,
+        "gain": 0.12470103813991498
+      }
+    ],
+    "music_only_rms": 0.03278168344068367,
+    "both_muted_rms": 0,
+    "pop_after_chomp": 0.06274999999999986,
+    "slide_after_bonk": 0.14925000000000033
+  },
+  "unreal": {
+    "pop_after_chomp": 0.04075000000000273,
+    "slide_after_bonk": 0.170499999999997,
+    "prior_matches_passed": true
+  },
+  "differences": {
+    "pop_after_chomp": 0.021999999999997133,
+    "slide_after_bonk": 0.02124999999999666
+  },
+  "observation": "Waveform matches use cue-to-cue differences. Neither recording aligns its sample clock to the gameplay event clock closely enough for an absolute event-to-onset result.",
+  "fresh_unreal": {
+    "sampleRate": 48000,
+    "channels": 2,
+    "waveSeconds": 12.202666666666667,
+    "wallSeconds": 12.582635,
+    "matches": [
+      {
+        "event": "fruit_eaten",
+        "key": "sfx/sfx_chomp_a",
+        "score": 0.9327587548030364,
+        "start": 2.741,
+        "pitch": 0.932,
+        "gain": 0.176201192659594,
+        "wallMark": 2.598241,
+        "waveformStartMinusWallMark": 0.1427590000000003
+      },
+      {
+        "event": "fruit_eaten",
+        "key": "sfx/sfx_pop",
+        "score": 0.9232959867254946,
+        "start": 2.77975,
+        "pitch": 0.961,
+        "gain": 0.04506208166689995,
+        "wallMark": 2.598241,
+        "waveformStartMinusWallMark": 0.18150900000000014
+      },
+      {
+        "event": "died",
+        "key": "sfx/sfx_bonk",
+        "score": 0.9248864512307864,
+        "start": 5.3995,
+        "pitch": 1,
+        "gain": 0.17910695420212777,
+        "wallMark": 5.231631,
+        "waveformStartMinusWallMark": 0.1678689999999996
+      },
+      {
+        "event": "died",
+        "key": "sfx/sfx_slide_down",
+        "score": 0.821143351629021,
+        "start": 5.54875,
+        "pitch": 1,
+        "gain": 0.10394811897464945,
+        "wallMark": 5.231631,
+        "waveformStartMinusWallMark": 0.31711899999999993
+      },
+      {
+        "event": "near_miss",
+        "key": "sfx/sfx_gasp",
+        "score": 0.8604105428841442,
+        "start": 3.41025,
+        "pitch": 1.048,
+        "gain": 0.12247878840414068,
+        "wallMark": 3.264923,
+        "waveformStartMinusWallMark": 0.14532699999999998
+      },
+      {
+        "event": "milestone_reached",
+        "key": "sfx/sfx_milestone",
+        "score": 0.9728548693947536,
+        "start": 4.0555,
+        "pitch": 1,
+        "gain": 0.1406742891494279,
+        "wallMark": 3.915038,
+        "waveformStartMinusWallMark": 0.1404620000000003
+      },
+      {
+        "event": "speed_changed",
+        "key": "sfx/sfx_speed_up",
+        "score": 0.22431413105835948,
+        "start": 4.80075,
+        "pitch": 0.966,
+        "gain": 0.006117036224265527,
+        "wallMark": 4.581498,
+        "waveformStartMinusWallMark": 0.219252
+      },
+      {
+        "event": "ordinary_jingle",
+        "key": "music/jingle_game_over",
+        "score": 0.9676073214493268,
+        "start": 6.4205,
+        "pitch": 1,
+        "gain": 0.0864822810084224,
+        "wallMark": 6.44867,
+        "waveformStartMinusWallMark": -0.02817000000000025
+      },
+      {
+        "event": "new_best_jingle",
+        "key": "music/jingle_new_best",
+        "score": 0.9832723871227819,
+        "start": 9.967,
+        "pitch": 1,
+        "gain": 0.0876048033235589,
+        "wallMark": 10.149363,
+        "waveformStartMinusWallMark": -0.18236299999999872
+      },
+      {
+        "event": "perfect_jingle",
+        "key": "music/jingle_perfect",
+        "score": 0.9605191771911641,
+        "start": 11.183,
+        "pitch": 1,
+        "gain": 0.08627021335272789,
+        "wallMark": 11.316261,
+        "waveformStartMinusWallMark": -0.13326100000000096
+      }
+    ],
+    "pop_after_chomp": 0.03874999999999984,
+    "slide_after_bonk": 0.14925000000000033,
+    "music_only_sample_window": [
+      7.62,
+      7.96
+    ],
+    "music_only_rms": 0.014117929154879858,
+    "both_muted_sample_window": [
+      8.12,
+      8.42
+    ],
+    "both_muted_rms": 0
+  },
+  "reliability": {
+    "supported_match": "A correlation of at least 0.8 identifies a cue in isolation or after subtracting a matched overlapping cue.",
+    "clock": "The fresh Unreal recording duration and wall duration differ by about 0.38 s. The residual between waveform time and wall time changes across independently identified cues. A constant correction cannot support the plan's 0.08 s absolute event-to-onset tolerance.",
+    "use": "Weak correlations are retained as estimates and are excluded from conclusions. Relative offsets between well-identified cues within one recording remain useful."
+  }
+}

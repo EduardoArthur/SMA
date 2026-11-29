@@ -1,0 +1,132 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "EDUARDO",
+			"instance": "9ED01B5B40AAE0D6DA3645BCAB810B97",
+			"instanceName": "EDUARDO-16300",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 10 (22H2) [10.0.19045.6466] ",
+			"model": "Default",
+			"gPU": "AMD Radeon RX 7600",
+			"cPUModel": "AMD Ryzen 5 5500                               ",
+			"rAMInGB": 16,
+			"renderMode": "SM6",
+			"rHI": "",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.11.29-17.56.04",
+	"succeeded": 6,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 0.059592403471469879,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "Assets",
+			"fullTestPath": "SnakeMigration.Audio.Assets",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"9ED01B5B40AAE0D6DA3645BCAB810B97"
+			],
+			"duration": 0.011432401835918427,
+			"dateTime": "2026.11.29-17.56.04",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Policy",
+			"fullTestPath": "SnakeMigration.Audio.Policy",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"9ED01B5B40AAE0D6DA3645BCAB810B97"
+			],
+			"duration": 0.0068292021751403809,
+			"dateTime": "2026.11.29-17.56.04",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Desktop",
+			"fullTestPath": "SnakeMigration.Runtime.Desktop",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"9ED01B5B40AAE0D6DA3645BCAB810B97"
+			],
+			"duration": 0.008338097482919693,
+			"dateTime": "2026.11.29-17.56.04",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Persistence",
+			"fullTestPath": "SnakeMigration.Runtime.Persistence",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"9ED01B5B40AAE0D6DA3645BCAB810B97"
+			],
+			"duration": 0.016525700688362122,
+			"dateTime": "2026.11.29-17.56.04",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Reference",
+			"fullTestPath": "SnakeMigration.Runtime.Reference",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"9ED01B5B40AAE0D6DA3645BCAB810B97"
+			],
+			"duration": 0.0083471015095710754,
+			"dateTime": "2026.11.29-17.56.04",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Rules",
+			"fullTestPath": "SnakeMigration.Rules",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"9ED01B5B40AAE0D6DA3645BCAB810B97"
+			],
+			"duration": 0.0081198997795581818,
+			"dateTime": "2026.11.29-17.56.04",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Executed the 49 Godot reference assertions and the length 25, 50 and 100 milestone assertions.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.29-17.56.04"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

@@ -1,0 +1,59 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "EDUARDO",
+			"instance": "796A92D34E35BDCF752602B75609A47A",
+			"instanceName": "EDUARDO-13688",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 10 (22H2) [10.0.19045.6466] ",
+			"model": "Default",
+			"gPU": "AMD Radeon RX 7600",
+			"cPUModel": "AMD Ryzen 5 5500                               ",
+			"rAMInGB": 16,
+			"renderMode": "SM6",
+			"rHI": "",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.11.29-16.45.30",
+	"succeeded": 2,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 0.024169899523258209,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "Assets",
+			"fullTestPath": "SnakeMigration.Audio.Assets",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"796A92D34E35BDCF752602B75609A47A"
+			],
+			"duration": 0.022567600011825562,
+			"dateTime": "2026.11.29-16.45.30",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Policy",
+			"fullTestPath": "SnakeMigration.Audio.Policy",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"796A92D34E35BDCF752602B75609A47A"
+			],
+			"duration": 0.0016022995114326477,
+			"dateTime": "2026.11.29-16.45.30",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

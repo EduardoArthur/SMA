@@ -1,0 +1,130 @@
+[
+  {
+    "orientation": "landscape",
+    "godot": {
+      "file": "godot-landscape-playing.png",
+      "width": 1280,
+      "height": 720,
+      "x": {
+        "from": 250,
+        "to": 1030,
+        "cell": 39,
+        "colors": [
+          "#93CF66",
+          "#A6DB78"
+        ]
+      },
+      "y": {
+        "from": 99,
+        "to": 684,
+        "cell": 39,
+        "colors": [
+          "#93CF66",
+          "#A6DB78"
+        ]
+      },
+      "centerX": 640,
+      "centerY": 391.5,
+      "borderPixels": [
+        "fffff4d6",
+        "fffff4d6"
+      ]
+    },
+    "unreal": {
+      "file": "unreal-landscape/playing.png",
+      "width": 1280,
+      "height": 720,
+      "x": {
+        "from": 250,
+        "to": 1030,
+        "cell": 39,
+        "colors": [
+          "#93CF66",
+          "#A6DB78"
+        ]
+      },
+      "y": {
+        "from": 99,
+        "to": 684,
+        "cell": 39,
+        "colors": [
+          "#93CF66",
+          "#A6DB78"
+        ]
+      },
+      "centerX": 640,
+      "centerY": 391.5,
+      "borderPixels": [
+        "fffff4d6",
+        "fffff4d6"
+      ]
+    },
+    "centerDeltaX": 0,
+    "centerDeltaY": 0.0,
+    "unrealCellAspectError": 0
+  },
+  {
+    "orientation": "portrait",
+    "godot": {
+      "file": "godot-portrait-playing.png",
+      "width": 720,
+      "height": 1280,
+      "x": {
+        "from": 31,
+        "to": 689,
+        "cell": 44,
+        "colors": [
+          "#93CF66",
+          "#A6DB78"
+        ]
+      },
+      "y": {
+        "from": 219,
+        "to": 1097,
+        "cell": 44,
+        "colors": [
+          "#93CF66",
+          "#A6DB78"
+        ]
+      },
+      "centerX": 360,
+      "centerY": 658,
+      "borderPixels": [
+        "ff6b3a12",
+        "ff6b3a12"
+      ]
+    },
+    "unreal": {
+      "file": "unreal-portrait/playing.png",
+      "width": 720,
+      "height": 1280,
+      "x": {
+        "from": 43,
+        "to": 676,
+        "cell": 42,
+        "colors": [
+          "#93CF66",
+          "#A6DB78"
+        ]
+      },
+      "y": {
+        "from": 236,
+        "to": 1079,
+        "cell": 42,
+        "colors": [
+          "#93CF66",
+          "#A6DB78"
+        ]
+      },
+      "centerX": 359.5,
+      "centerY": 657.5,
+      "borderPixels": [
+        "fffff4d6",
+        "fffff4d6"
+      ]
+    },
+    "centerDeltaX": 0.0006944444444444445,
+    "centerDeltaY": 0.000390625,
+    "unrealCellAspectError": 0
+  }
+]

@@ -1,0 +1,5 @@
+LogStreaming: Display: AsyncLoading2 - Created: Async Loading Thread: false, Async Post Load: false, Multithreaded: false
+LogPakFile: Display: ProjectDir: ../../../Engine/Programs/UnrealPak/
+LogIoStore: Display: Using command line for crypto configuration
+LogIoStore: Display: Listing container 'C:\Users\Edu\IdeaProjects\SMA\SnakeMigracaoTeste\Saved\Win64Delivery\r1-919d813e\Archive\SnakeMigracaoTeste\Content\Paks\SnakeMigracaoTeste-Windows.utoc'
+LogPakFile: Display: UnrealPak executed in 0.021692 seconds

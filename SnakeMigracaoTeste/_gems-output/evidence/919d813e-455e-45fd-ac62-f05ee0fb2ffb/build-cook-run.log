@@ -1,0 +1,266 @@
+Running AutomationTool...
+Using bundled DotNet SDK version: 10.0 win-x64
+Starting AutomationTool...
+Parsing command line: BuildCookRun -project=C:\Users\Edu\IdeaProjects\SMA\SnakeMigracaoTeste\SnakeMigracaoTeste.uproject -platform=Win64 -clientconfig=Development -build -cook -stage -pak -archive -archivedirectory=C:\Users\Edu\IdeaProjects\SMA\SnakeMigracaoTeste\Saved\Win64Delivery\r1-919d813e\Archive -stagingdirectory=C:\Users\Edu\IdeaProjects\SMA\SnakeMigracaoTeste\Saved\Win64Delivery\r1-919d813e\Stage -nop4 -unattended -AdditionalCookerOptions="-NoZenAutoLaunch -DDC=(InstalledEnginePak,Local) -LocalDataCachePath=C:\Users\Edu\AppData\Local\Temp\gems-runtime-smoke-4ff570d6fe02466ab5c787be986c06bd\DDC -UserDir=C:\Users\Edu\IdeaProjects\SMA\SnakeMigracaoTeste\Saved\Win64Delivery\r1-919d813e\CookProfile -nosound" -ubtargs="-NoUBA -NoHotReload"
+Initializing script modules...
+Total script module initialization time: 0.70 s.
+Using C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Current\Bin\MSBuild.exe
+Executing commands...
+Setting up ProjectParams for C:\Users\Edu\IdeaProjects\SMA\SnakeMigracaoTeste\SnakeMigracaoTeste.uproject
+********** BUILD COMMAND STARTED **********
+Running: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\ThirdParty\DotNet\10.0\win-x64\dotnet.exe "C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" -Target="SnakeMigracaoTesteEditor Win64 Development -Project=C:\Users\Edu\IdeaProjects\SMA\SnakeMigracaoTeste\SnakeMigracaoTeste.uproject" -Target="SnakeMigracaoTeste Win64 Development -Project=C:\Users\Edu\IdeaProjects\SMA\SnakeMigracaoTeste\SnakeMigracaoTeste.uproject  -remoteini=\"C:\Users\Edu\IdeaProjects\SMA\SnakeMigracaoTeste\"  -NoUBA -NoHotReload " -log="C:\Users\Edu\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\UBA-SnakeMigracaoTesteEditor-Win64-Development.txt"
+Log file: C:\Users\Edu\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\UBA-SnakeMigracaoTesteEditor-Win64-Development.txt
+Determining max actions to execute in parallel (6 physical cores, 12 logical cores)
+  Executing up to 6 processes, one per physical core
+  Requested 1.5 GB memory per action, 7.14 GB available: limiting max parallel actions to 4
+Using 'git status' to determine working set for adaptive non-unity build (C:\Users\Edu\IdeaProjects\SMA).
+Creating makefile for SnakeMigracaoTeste (no existing makefile)
+UbaSessionServer - Disable remote execution (remote sessions will finish current processes)
+Invalidating makefile for SnakeMigracaoTesteEditor (DefaultGame.ini modified)
+UHT compiled-in object format Default
+Building SnakeMigracaoTeste and SnakeMigracaoTesteEditor...
+===== Toolchain Information =====
+SnakeMigracaoTeste Win64 Development:
+  Using ISPC compiler (C:\Program Files\Epic Games\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+    Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2)
+  Using Visual Studio 14.44.35229 toolchain (C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207) and Windows 10.0.22621.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+  [Adaptive Build] Excluded from SnakeMigracaoTeste unity file: SnakeAudioDirector.cpp, SnakeBoardWidget.cpp, SnakeGameMode.cpp, SnakeGameWidget.cpp, SnakeModel.cpp, SnakePlayerController.cpp, SnakeRunController.cpp, SnakeSaveGame.cpp, SnakeAudioTests.cpp, SnakeRulesTests.cpp, SnakeRuntimeTests.cpp
+SnakeMigracaoTesteEditor Win64 Development:
+  Using ISPC compiler (C:\Program Files\Epic Games\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+    Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2)
+  Using Visual Studio 14.44.35229 toolchain (C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207) and Windows 10.0.22621.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+  [Adaptive Build] Excluded from SnakeMigracaoTeste unity file: SnakeAudioDirector.cpp, SnakeBoardWidget.cpp, SnakeGameMode.cpp, SnakeGameWidget.cpp, SnakeModel.cpp, SnakePlayerController.cpp, SnakeRunController.cpp, SnakeSaveGame.cpp, SnakeAudioTests.cpp, SnakeRulesTests.cpp, SnakeRuntimeTests.cpp
+===== End Toolchain Information =====
+Using Unreal Build Accelerator local executor to run 23 action(s)
+  CPU 6 physical cores, 12 logical cores
+  Memory 15.87 GB physical, 15.09 GB/23.55 GB committed
+  UBA Storage capacity 40 GB
+** For SnakeMigracaoTeste-Win64-Development **
+[1/23] Copy SnakeMigracaoTeste-Default.rc2 [NoUba]
+[2/23] Copy D3D12Core.dll [NoUba]
+[3/23] Copy d3d12SDKLayers.dll [NoUba]
+[4/23] Copy tbb12.dll [NoUba]
+[5/23] Copy tbbmalloc.dll [NoUba]
+[6/23] Copy DirectML.dll [NoUba]
+[7/23] Compile Resource [x64] SnakeMigracaoTeste-Default.rc2 [NoUba]
+[8/23] Compile [x64] SharedPCH.Engine.Project.ValApi.ValExpApi.Cpp20.cpp [NoUba]
+[9/23] Compile [x64] SnakeAudioTests.cpp [NoUba]
+[10/23] Compile [x64] Module.SnakeMigracaoTeste.gen.cpp [NoUba]
+[11/23] Compile [x64] SnakeAudioDirector.cpp [NoUba]
+[12/23] Compile [x64] SnakeBoardWidget.cpp [NoUba]
+[13/23] Compile [x64] SnakeGameMode.cpp [NoUba]
+[14/23] Compile [x64] SnakeGameWidget.cpp [NoUba]
+[15/23] Compile [x64] SnakeMigracaoTeste.cpp [NoUba]
+[16/23] Compile [x64] SnakeModel.cpp [NoUba]
+[17/23] Compile [x64] SnakePlayerController.cpp [NoUba]
+[18/23] Compile [x64] SnakeRunController.cpp [NoUba]
+[19/23] Compile [x64] SnakeRulesTests.cpp [NoUba]
+[20/23] Compile [x64] SnakeRuntimeTests.cpp [NoUba]
+[21/23] Compile [x64] SnakeSaveGame.cpp [NoUba]
+[22/23] Link [x64] SnakeMigracaoTeste.exe [NoUba]
+   Criando biblioteca C:\Users\Edu\IdeaProjects\SMA\SnakeMigracaoTeste\Binaries\Win64\SnakeMigracaoTeste.lib e objeto C:\Users\Edu\IdeaProjects\SMA\SnakeMigracaoTeste\Binaries\Win64\SnakeMigracaoTeste.exp
+[23/23] WriteMetadata SnakeMigracaoTeste.target [NoUba]
+
+Total time in Unreal Build Accelerator local executor: 85.00 seconds
+Output binary: C:\Users\Edu\IdeaProjects\SMA\SnakeMigracaoTeste\Binaries\Win64\SnakeMigracaoTeste.exe
+Output binary: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe
+
+Result: Succeeded
+Total execution time: 91.08 seconds
+Trace written to file C:\Users\Edu\AppData\Local\UnrealBuildTool\Trace.uba with size 12.8kb
+Took 91,35s to run dotnet.exe, ExitCode=0
+No build products were made
+Build command time: 91.37 s
+********** BUILD COMMAND COMPLETED **********
+********** COOK COMMAND STARTED **********
+Running UnrealEditor Cook for project C:\Users\Edu\IdeaProjects\SMA\SnakeMigracaoTeste\SnakeMigracaoTeste.uproject
+Commandlet log file is C:\Program Files\Epic Games\UE_5.8\Engine\Programs\AutomationTool\Saved\Cook-2026.11.29-13.58.07.txt
+Running: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor-Cmd.exe "C:\Users\Edu\IdeaProjects\SMA\SnakeMigracaoTeste\SnakeMigracaoTeste.uproject" -run=Cook  -TargetPlatform=Windows  -unversioned -NoZenAutoLaunch -DDC=(InstalledEnginePak,Local) -LocalDataCachePath=C:\Users\Edu\AppData\Local\Temp\gems-runtime-smoke-4ff570d6fe02466ab5c787be986c06bd\DDC -UserDir=C:\Users\Edu\IdeaProjects\SMA\SnakeMigracaoTeste\Saved\Win64Delivery\r1-919d813e\CookProfile -nosound -fileopenlog -abslog="C:\Program Files\Epic Games\UE_5.8\Engine\Programs\AutomationTool\Saved\Cook-2026.11.29-13.58.07.txt" -stdout -CrashForUAT -unattended -NoLogTimes
+LogInit: Display: Running engine for game: SnakeMigracaoTeste
+LogCore: Display: Requested channels: 'cpu,gpu,frame,log,bookmark,screenshot,region'
+LogTrace: Display: Control listening on port 1985
+LogCsvProfiler: Display: Metadata set : platform="Windows"
+LogCsvProfiler: Display: Metadata set : config="Development"
+LogCsvProfiler: Display: Metadata set : buildversion="++UE5+Release-5.8-CL-58902052"
+LogCsvProfiler: Display: Metadata set : engineversion="5.8.4-58902052+++UE5+Release-5.8"
+LogCsvProfiler: Display: Metadata set : enginereleaseversion="5.8.4"
+LogCsvProfiler: Display: Metadata set : os="Windows 10 (22H2) [10.0.19045.6466] "
+LogCsvProfiler: Display: Metadata set : cpu="AuthenticAMD|AMD Ryzen 5 5500"
+LogCsvProfiler: Display: Metadata set : pgoenabled="0"
+LogCsvProfiler: Display: Metadata set : pgoprofilingenabled="0"
+LogCsvProfiler: Display: Metadata set : ltoenabled="0"
+LogCsvProfiler: Display: Metadata set : asan="0"
+LogCsvProfiler: Display: Metadata set : mergedmodules="0"
+LogCsvProfiler: Display: Metadata set : compacttset="0"
+LogCsvProfiler: Display: Metadata set : commandline="" C:\Users\Edu\IdeaProjects\SMA\SnakeMigracaoTeste\SnakeMigracaoTeste.uproject -run=Cook -TargetPlatform=Windows -unversioned -NoZenAutoLaunch -DDC=(InstalledEnginePak,Local) -LocalDataCachePath=C:\Users\Edu\AppData\Local\Temp\gems-runtime-smoke-4ff570d6fe02466ab5c787be986c06bd\DDC -UserDir=C:\Users\Edu\IdeaProjects\SMA\SnakeMigracaoTeste\Saved\Win64Delivery\r1-919d813e\CookProfile -nosound -fileopenlog -abslog="C:\Program Files\Epic Games\UE_5.8\Engine\Programs\AutomationTool\Saved\Cook-2026.11.29-13.58.07.txt" -stdout -CrashForUAT -unattended -NoLogTimes""
+LogCsvProfiler: Display: Metadata set : loginid="e80ece334e44f4a35aa0398af3fa2ca9"
+LogCsvProfiler: Display: Metadata set : llm="0"
+LogCsvProfiler: Display: Metadata set : zenstreaming="0"
+LogCsvProfiler: Display: Metadata set : systemresolution.resx="1280"
+LogCsvProfiler: Display: Metadata set : systemresolution.resy="720"
+LogConfig: Display: Loading VulkanPC ini files took 0.06 seconds
+LogConfig: Display: Loading Mac ini files took 0.06 seconds
+LogAudio: Display: Audio Device Manager not initializing due to all audio being disabled. If this is not intentional, please check command line arguments for "-nosound".
+LogAssetRegistry: Display: FindShardedCacheFiles: 0 via .ref, 0 via migration fallback, 0 total
+LogConfig: Display: Loading Unix ini files took 0.07 seconds
+LogAssetRegistry: Display: No AssetDiscovery cache present at C:/Users/Edu/IdeaProjects/SMA/SnakeMigracaoTeste/Saved/Win64Delivery/r1-919d813e/CookProfile/Intermediate/CachedAssetRegistryDiscovery.bin. AssetRegistry discovery of files will be uncached.
+LogConfig: Display: Loading Windows ini files took 0.08 seconds
+LogConfig: Display: Loading IOS ini files took 0.08 seconds
+LogConfig: Display: Loading Android ini files took 0.08 seconds
+LogConfig: Display: Loading TVOS ini files took 0.08 seconds
+LogConfig: Display: Loading Linux ini files took 0.09 seconds
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" -Mode=ValidatePlatforms -OutputSDKs  -AllPlatforms  -project="C:/Users/Edu/IdeaProjects/SMA/SnakeMigracaoTeste/SnakeMigracaoTeste.uproject" -log="C:/Users/Edu/IdeaProjects/SMA/SnakeMigracaoTeste/Saved/Win64Delivery/r1-919d813e/CookProfile/Saved/Logs/AutoSDKInfo.txt" -verbose -timestamps
+LogConfig: Display: Loading VisionOS ini files took 0.05 seconds
+Log file: C:\Users\Edu\IdeaProjects\SMA\SnakeMigracaoTeste\Saved\Win64Delivery\r1-919d813e\CookProfile\Saved\Logs\AutoSDKInfo.txt
+##PlatformValidate: Win64 VALID 10.0.22621.0
+##PlatformValidate: Mac INVALID 26.1.1
+##PlatformValidate: IOS INVALID 26.1.1
+##PlatformValidate: Android INVALID r27c
+##PlatformValidate: Linux INVALID v26_clang-20.1.8-rockylinux8
+##PlatformValidate: LinuxArm64 INVALID <UNKNOWN>
+##PlatformValidate: TVOS INVALID 26.1.1
+##PlatformValidate: VisionOS INVALID <UNKNOWN>
+Unable to find required SDK version 'MainVersion' for platform LinuxArm64. Check your SDK.json files
+Unable to find required SDK version 'MainVersion' for platform VisionOS. Check your SDK.json files
+Trace written to file C:\Users\Edu\AppData\Local\UnrealBuildTool\Trace.uba with size 313b
+RenderDocPlugin: Display: RenderDoc plugin will not be loaded. Use '-AttachRenderDoc' on the cmd line or enable 'renderdoc.AutoAttach' in the plugin settings.
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Log is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.CSV is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Horde is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Log is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.CSV is disabled for this application
+LogAnalytics: Display: Provider StudioTelemetry.Provider.Horde is disabled for this application
+LogAsyncCompilation: Display: MemorySharingInfo: UsedMemory=295MiB, MaxMemoryAvailable=24115MiB
+LogStreaming: Display: AsyncLoading2 - Created: Async Loading Thread: false, Async Post Load: false, Multithreaded: false
+LogHAL: Display: Platform has ~ 16 GB [17041387520 / 17179869184 / 16], which maps to Larger [LargestMinGB=32, LargerMinGB=12, DefaultMinGB=8, SmallerMinGB=6, SmallestMinGB=0)
+LogCsvProfiler: Display: Metadata set : extradevelopmentmemorymb="0"
+LogObj: Display: Attempting to load config data for Default__DownlinkBandwidthManagerConfig before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+LogTextureFormatASTC: Display: ASTCEnc version 5.0.1 library loaded
+LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatASTC
+LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatDXT
+LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatETC2
+LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatIntelISPCTexComp
+LogTextureFormatOodle: Display: Oodle Texture TFO init; latest sdk version = 2.9.16
+LogTextureFormatOodle: Display: Oodle Texture loading DLL: oo2tex_win64_2.9.16.dll
+LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatOodle
+LogTextureFormatManager: Display: Loaded Base TextureFormat: TextureFormatUncompressed
+LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Android'
+LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'IOS'
+LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Linux'
+LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'Mac'
+LogTargetPlatformManager: Display: Failed to SetupSDK for platform 'TVOS'
+LogTargetPlatformManager: Display: Loaded TargetPlatform 'Windows'
+LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsEditor'
+LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsServer'
+LogTargetPlatformManager: Display: Loaded TargetPlatform 'WindowsClient'
+LogTargetPlatformManager: Display: Building Assets For Windows
+LogAudioDebug: Display: Lib vorbis DLL was dynamically loaded.
+LogObj: Display: Attempting to load config data for Default__SlateThemeManager before the Class has been constructed/registered/linked (likely during module loading or early startup). This will result in the load silently failing and should be fixed.
+LogCsvProfiler: Display: Metadata set : verbatimrhiname="Null"
+LogCsvProfiler: Display: Metadata set : rhiname="Null"
+LogCsvProfiler: Display: Metadata set : rhifeaturelevel="SM6"
+LogCsvProfiler: Display: Metadata set : shaderplatform="PCD3D_SM6"
+LogCsvProfiler: Display: Metadata set : gpu=""
+LogCsvProfiler: Display: Metadata set : gpudriver=""
+LogDerivedDataCache: Display: ../../../Engine/DerivedDataCache/Compressed.ddp: Opened pak cache for reading. (1666 MiB)
+LogDerivedDataCache: Display: C:/Users/Edu/AppData/Local/Temp/gems-runtime-smoke-4ff570d6fe02466ab5c787be986c06bd/DDC: Performance: Latency=0.05ms. RandomReadSpeed=14.76MBs, RandomWriteSpeed=128.35MBs. Assigned SpeedClass 'Local'
+LogUbaHorde: Display: UBA/Horde Configuration [Uba.Provider.Horde]: Not Enabled
+LogShaderCompilers: Display: No distributed shader compiler controller found
+LogShaderCompilers: Display: Using 9 local workers for shader compilation
+LogShaderCompilers: Display: Compiling shader autogen file: C:/Users/Edu/IdeaProjects/SMA/SnakeMigracaoTeste/Saved/Win64Delivery/r1-919d813e/CookProfile/Intermediate/ShaderAutogen/PCD3D_SM6/AutogenShaderHeaders.ush
+LogShaderCompilers: Display: Failed to delete old shader autogen file: C:/Users/Edu/IdeaProjects/SMA/SnakeMigracaoTeste/Saved/Win64Delivery/r1-919d813e/CookProfile/Intermediate/ShaderAutogen/PCD3D_SM6/AutogenShaderHeaders.ush
+LogShaderCompilers: Display: Shader autogen file written: C:/Users/Edu/IdeaProjects/SMA/SnakeMigracaoTeste/Saved/Win64Delivery/r1-919d813e/CookProfile/Intermediate/ShaderAutogen/PCD3D_SM6/AutogenShaderHeaders.ush
+LogEditorDomain: Display: EditorDomain is Disabled
+LogAssetRegistry: Display: AssetDataGatherer spent 0.000s loading caches from C:/Users/Edu/IdeaProjects/SMA/SnakeMigracaoTeste/Saved/Win64Delivery/r1-919d813e/CookProfile/Intermediate/CachedAssetRegistry.
+LogDeviceProfileManager: Display: Deviceprofile LinuxArm64Editor not found.
+LogDeviceProfileManager: Display: Deviceprofile LinuxArm64 not found.
+LogCsvProfiler: Display: Metadata set : deviceprofile="WindowsEditor"
+LogStreaming: Display: FlushAsyncLoading(1): 1 QueuedPackages, 0 AsyncPackages
+LogTextureEncodingSettings: Display: Texture Encode Speed: Final (cook).
+LogTextureEncodingSettings: Display: Oodle Texture Encode Speed settings: Fast: RDO Off Lambda=0, Effort=Normal Final: RDO Off Lambda=0, Effort=Normal
+LogTextureEncodingSettings: Display: Shared linear texture encoding: Disabled
+LogMeshReduction: Display: Using QuadricMeshReduction for automatic static mesh reduction
+LogMeshReduction: Display: Using SkeletalMeshReduction for automatic skeletal mesh reduction
+LogMeshReduction: Display: Using ProxyLODMeshReduction for automatic mesh merging
+LogMeshReduction: Display: No distributed automatic mesh merging module available
+LogShaderCompilers: Display: Compiling shader autogen file: C:/Users/Edu/IdeaProjects/SMA/SnakeMigracaoTeste/Saved/Win64Delivery/r1-919d813e/CookProfile/Intermediate/ShaderAutogen/PCD3D_SM5/AutogenShaderHeaders.ush
+LogShaderCompilers: Display: Failed to delete old shader autogen file: C:/Users/Edu/IdeaProjects/SMA/SnakeMigracaoTeste/Saved/Win64Delivery/r1-919d813e/CookProfile/Intermediate/ShaderAutogen/PCD3D_SM5/AutogenShaderHeaders.ush
+LogShaderCompilers: Display: Shader autogen file written: C:/Users/Edu/IdeaProjects/SMA/SnakeMigracaoTeste/Saved/Win64Delivery/r1-919d813e/CookProfile/Intermediate/ShaderAutogen/PCD3D_SM5/AutogenShaderHeaders.ush
+LogVirtualization: Display: VirtualizationSystem name found in ini file: None
+LogVirtualization: Display: FNullVirtualizationSystem mounted, virtualization will be disabled
+LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize started...
+LogWorldPartition: Display: FWorldPartitionClassDescRegistry::Initialize took 20.222 ms
+LogMetaSound: Display: MetaSound Page Target Initialized to 'Default'
+LogAudio: Display: Registering Engine Module Parameter Interfaces...
+LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+LogAudioCaptureCore: Display: No Audio Capture implementations found. Audio input will be silent.
+LogCsvProfiler: Display: Metadata set : largeworldcoordinates="1"
+LogCsvProfiler: Display: Metadata set : raytracing="0"
+LogCook: Display: CookProcessCount=1. CookMultiprocess is disabled and the cooker is running as a single process.
+LogCook: Display: CookSettings for Memory:
+	MemoryMaxUsedVirtual 0MiB
+	MemoryMaxUsedPhysical 0MiB
+	MemoryMinFreeVirtual 2048MiB
+	MemoryMinFreePhysical 2048MiB
+	MemoryTriggerGCAtPressureLevel None
+	SoftGCMemoryUseTrigger disabled
+	SoftGCTimeBudgetTrigger enabled (0.05 budget, 30s min period)
+LogCook: Display: SkipOnlyEditorOnly is enabled, unsolicited packages will not be cooked unless they are referenced from the cooked version of the instigator package.
+LogCook: Display: ---- Pre Content Initialisation: End ----
+LogCook: Display: ---- Post Content Initialisation: Start ----
+LogEditorDomain: Display: Cycle detected in parents of class /Script/RigVMDeveloper.RigVMUnitNode. Allow flags for editordomain and incremental cooking will be invalid.
+LogZenServiceInstance: Display: Launching zen utility 'C:/Program Files/Epic Games/UE_5.8/Engine/Binaries/Win64/zen.exe service status'.
+LogEditorDomain: Display: Failed to connect to ZenServer; EditorDomain oplog is unavailable.
+LogCook: Display: Waiting for Asset Registry
+LogAssetRegistry: Display: Starting OnFilesLoaded.Broadcast
+LogAssetRegistry: Display: Completed OnFilesLoaded.Broadcast: 0.044s
+LogAssetRegistry: Display: Asset registry cache written as 118.6 MiB to C:/Users/Edu/IdeaProjects/SMA/SnakeMigracaoTeste/Saved/Win64Delivery/r1-919d813e/CookProfile/Intermediate/CachedAssetRegistry/CachedAssetRegistry_*.ref
+LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PostWrite): 1 .ref files found, 1 referenced binaries
+LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 1 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 0 orphans locked (kept)
+LogAssetRegistry: Display: CleanupOrphanedCacheFiles (PostWrite): 1 .ref files found, 1 referenced binaries
+LogAssetRegistry: Display: CleanupOrphanedCacheFiles: 1 total binaries, 1 referenced (kept), 0 old-style pre-migration (kept), 0 orphans deleted, 0 orphans locked (kept)
+LogCook: Display: INCREMENTAL COOK DEPENDENCIES: Enabled. Incremental Cook Dependencies are enabled in Editor.ini:[CookSettings]:LegacyIterative=false.
+LogZenStore: Display: Establishing oplog 'SnakeMigracaoTeste.08aaff2a/Windows'
+LogZenStore: Warning: Zen project 'SnakeMigracaoTeste.08aaff2a' creation FAILED: Failed: Could not connect to server (7) Url: /prj/SnakeMigracaoTeste.08aaff2a
+LogStorageServerPlatformFile: Display: Found 'C:/Users/Edu/IdeaProjects/SMA/SnakeMigracaoTeste/Saved/Cooked/Windows/ue.projectstore'
+LogStorageServerPlatformFile: Display: Using connection settings from ue.projectstore: HostAddrs='[::1]+192.168.0.3+172.28.192.1' and HostPort='8558'
+LogStorageServerPlatformFile: Display: Found 'C:/Users/Edu/IdeaProjects/SMA/SnakeMigracaoTeste/Saved/Cooked/Windows/ue.projectstore'
+LogStorageServerPlatformFile: Display: Using password authentication from ue.projectstore
+LogStorageServerPlatformFile: Display: Using settings from ue.projectstore: ServerProject='SnakeMigracaoTeste.08aaff2a' and ServerPlatform='Windows'
+LogStorageServerConnection: Display: Creating zen store connection to [::1]:8558 ("::1").
+LogStorageServerConnection: Display: Send to storage server failed (peer likely closed the connection): GET /prj/SnakeMigracaoTeste.08aaff2a/oplog/Windows
+LogStorageServerConnection: Display: Send to storage server failed (peer likely closed the connection): GET /prj/SnakeMigracaoTeste.08aaff2a/oplog/Windows
+LogStorageServerConnection: Display: Send to storage server failed (peer likely closed the connection): GET /prj/SnakeMigracaoTeste.08aaff2a/oplog/Windows
+LogStorageServerConnection: Display: Send to storage server failed (peer likely closed the connection): GET /prj/SnakeMigracaoTeste.08aaff2a/oplog/Windows
+LogStorageServerConnection: Display: Send to storage server failed (peer likely closed the connection): GET /prj/SnakeMigracaoTeste.08aaff2a/oplog/Windows
+LogStorageServerConnection: Display: Send to storage server failed (peer likely closed the connection): GET /prj/SnakeMigracaoTeste.08aaff2a/oplog/Windows
+LogStorageServerConnection: Display: Send to storage server failed (peer likely closed the connection): GET /prj/SnakeMigracaoTeste.08aaff2a/oplog/Windows
+LogStorageServerConnection: Display: Send to storage server failed (peer likely closed the connection): GET /prj/SnakeMigracaoTeste.08aaff2a/oplog/Windows
+LogStorageServerConnection: Display: Send to storage server failed (peer likely closed the connection): GET /prj/SnakeMigracaoTeste.08aaff2a/oplog/Windows
+LogStorageServerConnection: Display: Send to storage server failed (peer likely closed the connection): GET /prj/SnakeMigracaoTeste.08aaff2a/oplog/Windows
+LogStorageServerConnection: Display: Creating zen store connection to 192.168.0.3:8558 ("192.168.0.3").
+LogStorageServerConnection: Display: Send to storage server failed (peer likely closed the connection): GET /prj/SnakeMigracaoTeste.08aaff2a/oplog/Windows
+LogStorageServerConnection: Display: Send to storage server failed (peer likely closed the connection): GET /prj/SnakeMigracaoTeste.08aaff2a/oplog/Windows
+LogStorageServerConnection: Display: Send to storage server failed (peer likely closed the connection): GET /prj/SnakeMigracaoTeste.08aaff2a/oplog/Windows
+LogStorageServerConnection: Display: Send to storage server failed (peer likely closed the connection): GET /prj/SnakeMigracaoTeste.08aaff2a/oplog/Windows
+LogStorageServerConnection: Display: Send to storage server failed (peer likely closed the connection): GET /prj/SnakeMigracaoTeste.08aaff2a/oplog/Windows
+LogStorageServerConnection: Display: Send to storage server failed (peer likely closed the connection): GET /prj/SnakeMigracaoTeste.08aaff2a/oplog/Windows
+LogStorageServerConnection: Display: Send to storage server failed (peer likely closed the connection): GET /prj/SnakeMigracaoTeste.08aaff2a/oplog/Windows
+LogStorageServerConnection: Display: Send to storage server failed (peer likely closed the connection): GET /prj/SnakeMigracaoTeste.08aaff2a/oplog/Windows
+LogStorageServerConnection: Display: Send to storage server failed (peer likely closed the connection): GET /prj/SnakeMigracaoTeste.08aaff2a/oplog/Windows
+LogStorageServerConnection: Display: Send to storage server failed (peer likely closed the connection): GET /prj/SnakeMigracaoTeste.08aaff2a/oplog/Windows
+LogStorageServerConnection: Display: Creating zen store connection to 172.28.192.1:8558 ("172.28.192.1").
+LogStorageServerConnection: Display: Send to storage server failed (peer likely closed the connection): GET /prj/SnakeMigracaoTeste.08aaff2a/oplog/Windows
+LogStorageServerConnection: Display: Send to storage server failed (peer likely closed the connection): GET /prj/SnakeMigracaoTeste.08aaff2a/oplog/Windows
+LogStorageServerConnection: Display: Send to storage server failed (peer likely closed the connection): GET /prj/SnakeMigracaoTeste.08aaff2a/oplog/Windows
+LogStorageServerConnection: Display: Send to storage server failed (peer likely closed the connection): GET /prj/SnakeMigracaoTeste.08aaff2a/oplog/Windows
+LogStorageServerConnection: Display: Send to storage server failed (peer likely closed the connection): GET /prj/SnakeMigracaoTeste.08aaff2a/oplog/Windows
+LogStorageServerConnection: Display: Send to storage server failed (peer likely closed the connection): GET /prj/SnakeMigracaoTeste.08aaff2a/oplog/Windows
+LogStorageServerConnection: Display: Send to storage server failed (peer likely closed the connection): GET /prj/SnakeMigracaoTeste.08aaff2a/oplog/Windows
+LogStorageServerConnection: Display: Send to storage server failed (peer likely closed the connection): GET /prj/SnakeMigracaoTeste.08aaff2a/oplog/Windows
+Took 104,09s to run UnrealEditor-Cmd.exe, ExitCode=-1
+Cook failed.
+(see C:\Users\Edu\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\Log.txt for full exception trace)
+AutomationTool executed for 0h 3m 18s
+AutomationTool exiting with ExitCode=25 (Error_UnknownCookFailure)
+BUILD FAILED

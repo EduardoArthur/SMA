@@ -1,0 +1,57 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "EDUARDO",
+			"instance": "0E35ED22476EAD83B8E606BEFD3D46EB",
+			"instanceName": "EDUARDO-20720",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 10 (22H2) [10.0.19045.6466] ",
+			"model": "Default",
+			"gPU": "AMD Radeon RX 7600",
+			"cPUModel": "AMD Ryzen 5 5500                               ",
+			"rAMInGB": 16,
+			"renderMode": "SM6",
+			"rHI": "",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.11.29-15.55.08",
+	"succeeded": 1,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 0.0071757994592189789,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "Rules",
+			"fullTestPath": "SnakeMigration.Rules",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"0E35ED22476EAD83B8E606BEFD3D46EB"
+			],
+			"duration": 0.0071757994592189789,
+			"dateTime": "2026.11.29-15.55.08",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Executed the 49 Godot reference assertions and the length 25, 50 and 100 milestone assertions.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.11.29-15.55.08"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

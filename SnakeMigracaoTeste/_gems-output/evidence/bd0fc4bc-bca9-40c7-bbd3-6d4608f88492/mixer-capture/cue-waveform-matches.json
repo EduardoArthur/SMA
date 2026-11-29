@@ -1,0 +1,31 @@
+{
+  "analysis_sample_rate_hz": 4000,
+  "chomp_source": "sfx_chomp_c",
+  "chomp": {
+    "score": 0.9305676609324361,
+    "start": 32.687,
+    "pitch": 0.9840000000000001,
+    "gain": 0.16840285741891745
+  },
+  "pop": {
+    "score": 0.9120127561153701,
+    "start": 32.72775,
+    "pitch": 0.9950000000000001,
+    "gain": 0.04398727608241204
+  },
+  "bonk": {
+    "score": 0.9847067856367526,
+    "start": 38.65825,
+    "pitch": 1,
+    "gain": 0.17745328440147595
+  },
+  "slide": {
+    "score": 0.8560396873737005,
+    "start": 38.82875,
+    "pitch": 1,
+    "gain": 0.108388218253315
+  },
+  "rendered_pop_after_chomp_seconds": 0.04075000000000273,
+  "rendered_slide_after_bonk_seconds": 0.170499999999997,
+  "passes": true
+}

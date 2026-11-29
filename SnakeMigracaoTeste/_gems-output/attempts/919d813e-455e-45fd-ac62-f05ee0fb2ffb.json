@@ -1,0 +1,67 @@
+{
+  "kind": "implementation",
+  "attempt_id": "919d813e-455e-45fd-ac62-f05ee0fb2ffb",
+  "plan_revision": "r1",
+  "unit_id": "windows-delivery",
+  "outcome": "passed",
+  "candidate_revision": "sha256:af84d6b4b41ca1438d40b9e0b25cb374a02798c04b8f863a5de20b702da7943f",
+  "source_revision": "git-tree:fe66cec70c587551a305f39356346684114a0471",
+  "candidate_identity": "SHA-256 of the JSON object mapping the approved destination-relative path Config/DefaultGame.ini to that file's raw SHA-256. The archive manifest records SHA-256 for all 48 archived files.",
+  "environment": "Unreal Engine 5.8.4 installed build on Windows x64, MSVC 14.44.35229, Windows SDK 10.0.22621.0. Both archived launches used Direct3D 12 SM6 and a hardware-backed WASAPI Audio Mixer.",
+  "changes": [
+    "Explicitly included /Engine/Maps/Entry in the cook.",
+    "Configured the project to write cooked output to files after the cooker could not connect to local Zen. Retained the existing /Game/Snake/Audio cook entry."
+  ],
+  "archive": {
+    "root": "Saved/Win64Delivery/r1-919d813e/Archive",
+    "launcher": "SnakeMigracaoTeste.exe",
+    "runtime": "SnakeMigracaoTeste/Binaries/Win64/SnakeMigracaoTeste.exe",
+    "launcher_sha256": "0c24535eee8def2e5c72299b622b10a29a66c3770904902edd8fc97e6945cda7",
+    "runtime_sha256": "a495baaaf285dd9dd8137827be46fad84f9c89a2479f7dd077f5b8ac3cfa6a73",
+    "file_count": 48,
+    "bytes": 1060388337
+  },
+  "smoke_save": {
+    "slot": "Saved/SaveGames/SnakeDesktop.sav",
+    "profile": "C:/Users/Edu/AppData/Local/Temp/gems-win64-smoke-919d813e/Profile",
+    "bytes": 2020,
+    "sha256_after_first_run_and_relaunch": "6881e8aa9e6a689e00ada8e78ac8f9200c0caf5e6ef1f967be8af4da13bdae39",
+    "initial_settings_click_gain": 0.253,
+    "changed_settings_click_gain": 0.111,
+    "relaunch_settings_click_gain": 0.111
+  },
+  "technical_checks": [
+    {
+      "id": "win64-package",
+      "procedure": "Ran Unreal AutomationTool BuildCookRun for Win64 Development with -build -cook -stage -pak -archive -nop4 -unattended. The first executable build completed, then the cook stalled on local Zen connectivity. Switched the project to a file-based cook, passed -SkipZenStore, and reran with fresh cook, staging and archive directories under Saved/Win64Delivery/r1-919d813e. The retry completed all four steps and exited 0. Verified the launcher, game executable, Pak and IoStore data, then used UnrealPak -ListContainer to find /Engine/Maps/Entry and all fourteen Snake SoundWave packages inside the archived container.",
+      "outcome": "passed",
+      "evidence": [
+        "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/build-cook-run-file-cook.log",
+        "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/archive-container.log",
+        "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/archive-container.csv",
+        "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/archive-manifest.json",
+        "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/build-cook-run.log"
+      ]
+    },
+    {
+      "id": "packed-title-smoke",
+      "procedure": "Launched the root SnakeMigracaoTeste.exe in the archive twice without an editor, windowed at 1280x720, with a fixed isolated -UserDir, and logged both runs. The first launch used the Development slomo 0.20 command to allow time for the pause input between captures. Pressed Enter from Title and Right from Ready, then P to pause. Opened Settings with O, moved Sound effects from 80% to about 35%, and pressed Escape to close Settings and save. Resumed with P, let the snake hit a wall, confirmed Game Over, and pressed Enter to retry. Closed the game through its window control, confirmed the save file, and relaunched the same archive at normal speed with the same -UserDir. Opened Settings and observed the same slider position before changing any setting. The settings cue gain was 0.253 initially and 0.111 both after the change and on the fresh process. The save hash matched before and after relaunch. Both processes exited through the window close control.",
+      "outcome": "passed",
+      "evidence": [
+        "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/packaged-first.log",
+        "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/packaged-relaunch.log",
+        "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/packaged-title.jpg",
+        "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/packaged-ready.jpg",
+        "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/packaged-playing.jpg",
+        "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/packaged-paused.jpg",
+        "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/packaged-settings-default.jpg",
+        "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/packaged-settings-changed.jpg",
+        "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/packaged-game-over.jpg",
+        "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/packaged-retry.jpg",
+        "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/packaged-relaunch-title.jpg",
+        "evidence/919d813e-455e-45fd-ac62-f05ee0fb2ffb/packaged-reloaded-settings.jpg"
+      ]
+    }
+  ],
+  "blockers": []
+}

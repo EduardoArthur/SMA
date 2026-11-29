@@ -1,0 +1,95 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+[   0% ] first_scan_filesystem | Started Inicialização do Projeto (5 steps)
+[   0% ] first_scan_filesystem | Escaneando estrutura de arquivos...
+[  16% ] first_scan_filesystem | Carregando nomes de classe globais...
+[  33% ] first_scan_filesystem | Verificando GDExtensions...
+[  50% ] first_scan_filesystem | Criando scripts autoload...
+[  66% ] first_scan_filesystem | Inicializando plugins...
+[  83% ] first_scan_filesystem | Iniciando escaneamento de arquivos...
+[ DONE ] first_scan_filesystem
+
+[   0% ] update_scripts_classes | Started Registrando classes globais... (17 steps)
+[   0% ] update_scripts_classes | 
+[   5% ] update_scripts_classes | 
+[  11% ] update_scripts_classes | 
+[  16% ] update_scripts_classes | GameConfig
+[  22% ] update_scripts_classes | Palette
+[  27% ] update_scripts_classes | Game
+[  33% ] update_scripts_classes | 
+[  38% ] update_scripts_classes | SnakeModel
+[  44% ] update_scripts_classes | StepResult
+[  50% ] update_scripts_classes | 
+[  55% ] update_scripts_classes | Fonts
+[  61% ] update_scripts_classes | 
+[  66% ] update_scripts_classes | 
+[  72% ] update_scripts_classes | Juice
+[  77% ] update_scripts_classes | BoardView
+[  83% ] update_scripts_classes | FruitView
+[  88% ] update_scripts_classes | SnakeView
+[ DONE ] update_scripts_classes
+
+[   0% ] _update_scan_actions | Started Escaneando ações... (15 steps)
+[   0% ] _update_scan_actions | jingle_game_over.wav
+[   6% ] _update_scan_actions | jingle_new_best.wav
+[  12% ] _update_scan_actions | jingle_perfect.wav
+[  18% ] _update_scan_actions | music_garden_loop.wav
+[  25% ] _update_scan_actions | sfx_bonk.wav
+[  31% ] _update_scan_actions | sfx_chomp_a.wav
+[  37% ] _update_scan_actions | sfx_chomp_b.wav
+[  43% ] _update_scan_actions | sfx_chomp_c.wav
+[  50% ] _update_scan_actions | sfx_gasp.wav
+[  56% ] _update_scan_actions | sfx_milestone.wav
+[  62% ] _update_scan_actions | sfx_pop.wav
+[  68% ] _update_scan_actions | sfx_slide_down.wav
+[  75% ] _update_scan_actions | sfx_speed_up.wav
+[  81% ] _update_scan_actions | sfx_ui_click.wav
+[  87% ] _update_scan_actions | icon.svg
+[ DONE ] _update_scan_actions
+
+[   0% ] reimport | Started (Re)Importando Recursos (15 steps)
+[   0% ] reimport | Preparando arquivos para reimportação...
+[   6% ] reimport | Preparando arquivos para reimportação...
+[  12% ] reimport | Preparando arquivos para reimportação...
+[  18% ] reimport | Preparando arquivos para reimportação...
+[  25% ] reimport | Preparando arquivos para reimportação...
+[  31% ] reimport | Preparando arquivos para reimportação...
+[  37% ] reimport | Preparando arquivos para reimportação...
+[  43% ] reimport | Preparando arquivos para reimportação...
+[  50% ] reimport | Preparando arquivos para reimportação...
+[  56% ] reimport | Preparando arquivos para reimportação...
+[  62% ] reimport | Preparando arquivos para reimportação...
+[  68% ] reimport | Preparando arquivos para reimportação...
+[  75% ] reimport | Preparando arquivos para reimportação...
+[  81% ] reimport | Preparando arquivos para reimportação...
+[  87% ] reimport | Preparando arquivos para reimportação...
+[   0% ] reimport | Executando operações pré-reimportação...
+[   0% ] reimport | icon.svg
+[   6% ] reimport | icon.svg
+[  12% ] reimport | jingle_game_over.wav
+[  18% ] reimport | jingle_new_best.wav
+[  25% ] reimport | jingle_perfect.wav
+[  31% ] reimport | music_garden_loop.wav
+[  37% ] reimport | sfx_bonk.wav
+[  43% ] reimport | sfx_chomp_a.wav
+[  50% ] reimport | sfx_chomp_b.wav
+[  56% ] reimport | sfx_chomp_c.wav
+[  62% ] reimport | sfx_gasp.wav
+[  68% ] reimport | sfx_milestone.wav
+[  75% ] reimport | sfx_pop.wav
+[  81% ] reimport | sfx_slide_down.wav
+[  87% ] reimport | sfx_speed_up.wav
+[  93% ] reimport | Finalizando Importação de Recursos...
+[ DONE ] reimport
+
+[   0% ] reimport | Started (Re)Importando Recursos (15 steps)
+[   0% ] reimport | Executando operações pós-reimportação...
+[ DONE ] reimport
+
+[   0% ] loading_editor_layout | Started Carregando editor (5 steps)
+[   0% ] loading_editor_layout | Carregando layout do editor...
+[  16% ] loading_editor_layout | Carregando abas...
+[ DONE ] loading_editor_layout
+

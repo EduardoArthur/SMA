@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+{"case":"isolated user profile","observation":{"actual":"c:/users/edu/appdata/local/temp/gems-verify-r1-919d813e/userprofile/godot/app_userdata/snake godot"},"ok":true}
+{"case":"fresh source profile","observation":{"best":0,"music":0.8,"sfx":0.8,"shake":true},"ok":true}
+{"case":"O opens title Settings","observation":{},"ok":true}
+{"case":"closing Settings stores adjusted values","observation":{"best":0,"music":0.35,"sfx":0.65,"shake":false},"ok":true}
+{"case":"source score 10 is new best","observation":{"best":10,"music":0.35,"sfx":0.65,"shake":false},"ok":true}
+{"case":"equal score 10 is not a new best","observation":{"best":10,"music":0.35,"sfx":0.65,"shake":false},"ok":true}
+Godot verification mode save-first errors=0

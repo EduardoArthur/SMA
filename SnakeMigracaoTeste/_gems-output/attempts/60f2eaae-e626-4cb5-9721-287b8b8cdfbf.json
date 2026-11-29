@@ -1,0 +1,36 @@
+{
+  "kind": "implementation",
+  "attempt_id": "60f2eaae-e626-4cb5-9721-287b8b8cdfbf",
+  "plan_revision": "r1",
+  "unit_id": "rules",
+  "outcome": "passed",
+  "candidate_revision": "sha256:7572af8c7d84846fd71c8470db0568418f38539fbcc13df99ad1b1e080a2959a",
+  "source_revision": "git-tree:fe66cec70c587551a305f39356346684114a0471",
+  "candidate_identity": "SHA-256 of JSON containing the three destination-relative paths in sorted order and their SHA-256 file digests.",
+  "environment": "Unreal Engine 5.8.4 installed build, Windows x64, Visual Studio 2022 MSVC 14.44.35229 and Windows SDK 10.0.22621.0.",
+  "changes": [
+    "Source/SnakeMigracaoTeste/SnakeModel.h defines the native grid state and step results with read-only access for runtime consumers.",
+    "Source/SnakeMigracaoTeste/SnakeModel.cpp implements movement, collisions, near misses, fruit, score, speed, milestones, and board completion.",
+    "Source/SnakeMigracaoTeste/Tests/SnakeRulesTests.cpp ports 49 Godot reference assertions and checks milestone flags at lengths 25, 50 and 100."
+  ],
+  "technical_checks": [
+    {
+      "id": "editor-build",
+      "procedure": "Ran Build.bat SnakeMigracaoTesteEditor Win64 Development -Project=<absolute-uproject> -WaitMutex -Log=<absolute-editor-build.log> -NoUBA -NoHotReload. The tools needed access to their standard local trace/cache directories. Corrected the test include path after the first compilers ran, and the final build exited 0.",
+      "outcome": "passed",
+      "evidence": [
+        "evidence/60f2eaae-e626-4cb5-9721-287b8b8cdfbf/editor-build.log"
+      ]
+    },
+    {
+      "id": "rules-fixtures",
+      "procedure": "Ran UnrealEditor-Cmd.exe <absolute-uproject> -unattended -nullrhi -nosound -nosplash -nop4 -stdout -FullStdOutLogOutput -NoZenAutoLaunch -DDC=(Local) -LocalDataCachePath=<scratch>/DDC -UserDir=<scratch> -ExecCmds=\"Automation RunTests SnakeMigration.Rules\" -TestExit=\"Automation Test Queue Empty\" -ReportExportPath=<absolute-report-directory> -AbsLog=<absolute-rules-automation.log>. The process exited 0. The report contains one passing test, no skipped or failed tests and no test warnings, covering 52 assertions.",
+      "outcome": "passed",
+      "evidence": [
+        "evidence/60f2eaae-e626-4cb5-9721-287b8b8cdfbf/rules-automation/index.json",
+        "evidence/60f2eaae-e626-4cb5-9721-287b8b8cdfbf/rules-automation.log"
+      ]
+    }
+  ],
+  "blockers": []
+}

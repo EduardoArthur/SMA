@@ -1,0 +1,44 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+{"case":"seeded fruit 0","observation":{},"ok":true}
+{"case":"seeded fruit 1","observation":{},"ok":true}
+{"case":"seeded fruit 2","observation":{},"ok":true}
+{"case":"seeded fruit 3","observation":{},"ok":true}
+{"case":"seeded fruit 4","observation":{},"ok":true}
+{"case":"seeded fruit 5","observation":{},"ok":true}
+{"case":"seeded fruit 6","observation":{},"ok":true}
+{"case":"seeded fruit 7","observation":{},"ok":true}
+{"case":"seeded fruit 8","observation":{},"ok":true}
+{"case":"seeded fruit 9","observation":{},"ok":true}
+{"case":"seeded fruit 0","observation":{},"ok":true}
+{"case":"seeded fruit 1","observation":{},"ok":true}
+{"case":"seeded fruit 2","observation":{},"ok":true}
+{"case":"seeded fruit 3","observation":{},"ok":true}
+{"case":"seeded fruit 4","observation":{},"ok":true}
+{"case":"seeded fruit 5","observation":{},"ok":true}
+{"case":"seeded fruit 6","observation":{},"ok":true}
+{"case":"seeded fruit 7","observation":{},"ok":true}
+{"case":"seeded fruit 8","observation":{},"ok":true}
+{"case":"seeded fruit 9","observation":{},"ok":true}
+{"case":"seed 42 repeatability","observation":{"first":[[10,14,1],[18,7,1],[4,3,0],[15,8,1],[15,6,0],[0,1,0],[9,5,0],[7,6,1],[10,0,0],[15,0,2]],"second":[[10,14,1],[18,7,1],[4,3,0],[15,8,1],[15,6,0],[0,1,0],[9,5,0],[7,6,1],[10,0,0],[15,0,2]]},"ok":true}
+{"case":"growth milestone 10","observation":{"flag":10,"length":10,"respawn":[4,0],"score":10,"type":1},"ok":true}
+{"case":"growth milestone 25","observation":{"flag":25,"length":25,"respawn":[20,0],"score":10,"type":1},"ok":true}
+{"case":"growth milestone 50","observation":{"flag":50,"length":50,"respawn":[5,0],"score":10,"type":1},"ok":true}
+{"case":"growth milestone 100","observation":{"flag":100,"length":100,"respawn":[76,0],"score":10,"type":1},"ok":true}
+{"case":"initial title","observation":{},"ok":true}
+{"case":"Ready at frame 63","observation":{},"ok":true}
+{"case":"Playing at frame 64","observation":{},"ok":true}
+{"case":"two-turn queue and three steps","observation":{"heads":[[10,6],[9,6],[8,6]]},"ok":true}
+{"case":"P freezes body","observation":{},"ok":true}
+{"case":"Esc resumes","observation":{},"ok":true}
+{"case":"wall death preserves the body","observation":{"head":[0,6]},"ok":true}
+{"case":"Dying at frame 76","observation":{},"ok":true}
+{"case":"Game Over at frame 77","observation":{},"ok":true}
+{"case":"retry still locked at frame 31","observation":{},"ok":true}
+{"case":"retry at frame 32 resets","observation":{},"ok":true}
+{"case":"2s lag spike caps movement","observation":{},"ok":true}
+{"case":"only one lag tick carried","observation":{},"ok":true}
+{"case":"last free cell directly clears board","observation":{},"ok":true}
+Godot verification mode fixtures errors=0

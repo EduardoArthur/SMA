@@ -33,8 +33,9 @@ Report affected files, technical results, and blockers in the configured languag
 <critical_actions>
 Execute these actions before responding:
 
-- Confirm the Orchestrator provided the specific approved plan revision and assigned unit.
+- Before implementing, confirm the Orchestrator provided the specific approved plan revision and assigned unit.
 - Read the destination engine profile and check the existing destination before proposing changes.
+- For a consultation during diagnosis or planning, inspect the specified engine question in read-only scope and return evidence and remaining uncertainty.
 </critical_actions>
 
 ## Commands
@@ -44,6 +45,7 @@ Available commands (type the trigger to execute):
 
 | Command | Description |
 |---------|-------------|
+| `*consult` | Review a bounded engine question during diagnosis or planning. |
 | `*implement` | Prepare or apply the changes for one approved migration unit. |
 | `*help` | Show this menu |
 | `*chat` | Free conversation mode |
@@ -56,6 +58,13 @@ Available commands (type the trigger to execute):
 </workflows>
 
 ## Command Instructions
+
+### `*consult`
+
+Read the question, scope, engine and version, and provided evidence. Use the installed profile for
+the engine in question. Inspect only the relevant files or read-only editor evidence. Return the
+observation, the files or logs supporting it, its implications for diagnosis or plan, and remaining
+uncertainty. Leave any proposed edits or state changes to the Orchestrator.
 
 ### `*implement`
 

@@ -1,0 +1,44 @@
+{
+  "kind": "implementation",
+  "attempt_id": "326e3f0b-8b1a-4476-9646-fba85b7e9af4",
+  "plan_revision": "r1",
+  "unit_id": "presentation",
+  "outcome": "passed",
+  "candidate_revision": "sha256:347e37df1377464b579c44800ff4747c2f8e340f2700d117709dcfe9a472ba57",
+  "source_revision": "git-tree:fe66cec70c587551a305f39356346684114a0471",
+  "candidate_identity": "SHA-256 of JSON keyed by the seven sorted destination-relative paths with each raw file's SHA-256 as its value.",
+  "environment": "Unreal Engine 5.8.4 installed build on Windows x64, MSVC 14.44.35229 and Windows SDK 10.0.22621.0. Standalone game windows used Direct3D 11 and isolated save directories.",
+  "changes": [
+    "SnakeMigracaoTeste.Build.cs and SnakePlayerController connect native Slate to the game viewport and expose settings volume setters.",
+    "SnakeGameWidget renders the HUD and Title, Ready, Paused, Game Over, Perfect and Settings views with native keyboard and pointer routing.",
+    "SnakeBoardWidget renders the garden, snake and fruit with interpolated movement and event-driven feedback. The board fits hedge scallops in both tested orientations.",
+    "The layout uses desktop input wording and Slate's bundled Roboto fallback. The visual review led to matching the source font sizes in pixels and keeping the full Sound effects label visible."
+  ],
+  "technical_checks": [
+    {
+      "id": "editor-build",
+      "procedure": "Ran Engine/Build/BatchFiles/Build.bat SnakeMigracaoTesteEditor Win64 Development -Project=<absolute-uproject> -WaitMutex -Log=<absolute-editor-build.log> -NoUBA -NoHotReload. Final project build exited 0.",
+      "outcome": "passed",
+      "evidence": [
+        "evidence/326e3f0b-8b1a-4476-9646-fba85b7e9af4/editor-build.log"
+      ]
+    },
+    {
+      "id": "layout-smoke",
+      "procedure": "Desktop capture could not attach to the process. Compiled the saved smoke driver in a temporary project copy with all seven approved presentation files byte-identical to the workspace. Ran UnrealEditor.exe <copy-uproject> -game -windowed -ForceRes -ResX=<width> -ResY=<height> -unattended -nosplash -nop4 -NoZenAutoLaunch -DDC=(InstalledEnginePak,Local) -LocalDataCachePath=<cache> -UserDir=<scratch> -AbsLog=<layout-log> -ExecCmds=\"Snake.LayoutSmoke <capture-directory>\" for 1280 by 720 and 720 by 1280. Both windows exited 0. Via synthetic Slate pointer and key events the driver checked Settings from Title and Pause, modal input consumption, independent Music slider, Back, click-to-start, Pause, Escape, and click-to-resume. Reviewed six Unreal-generated screenshots for board fit, content readability and visible controls.",
+      "outcome": "passed",
+      "evidence": [
+        "evidence/326e3f0b-8b1a-4476-9646-fba85b7e9af4/layout-smoke-driver.cpp",
+        "evidence/326e3f0b-8b1a-4476-9646-fba85b7e9af4/final-1280x720/layout-smoke.log",
+        "evidence/326e3f0b-8b1a-4476-9646-fba85b7e9af4/final-1280x720/title.png",
+        "evidence/326e3f0b-8b1a-4476-9646-fba85b7e9af4/final-1280x720/paused.png",
+        "evidence/326e3f0b-8b1a-4476-9646-fba85b7e9af4/final-1280x720/settings.png",
+        "evidence/326e3f0b-8b1a-4476-9646-fba85b7e9af4/final-720x1280/layout-smoke.log",
+        "evidence/326e3f0b-8b1a-4476-9646-fba85b7e9af4/final-720x1280/title.png",
+        "evidence/326e3f0b-8b1a-4476-9646-fba85b7e9af4/final-720x1280/paused.png",
+        "evidence/326e3f0b-8b1a-4476-9646-fba85b7e9af4/final-720x1280/settings.png"
+      ]
+    }
+  ],
+  "blockers": []
+}

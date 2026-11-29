@@ -1,0 +1,26 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 26.11.2.261114 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon RX 7600
+
+WARNING: 2D MSAA is not yet supported for GLES3.
+   at: render_target_set_msaa (drivers/gles3/storage/texture_storage.cpp:3210)
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+{"case":"screenshot title","observation":{"board_origin":[250.0,99.0],"cell":39.0,"grid":[20,15],"height":720,"logical_viewport":[1280.0,720.0],"state":0,"width":1280},"ok":true}
+{"case":"modal title Settings opens","observation":{},"ok":true}
+{"case":"outside click does not start from Settings","observation":{},"ok":true}
+{"case":"screenshot settings","observation":{"board_origin":[250.0,99.0],"cell":39.0,"grid":[20,15],"height":720,"logical_viewport":[1280.0,720.0],"state":0,"width":1280},"ok":true}
+{"case":"left click opens Ready","observation":{},"ok":true}
+{"case":"WASD starts active play","observation":{},"ok":true}
+{"case":"screenshot playing","observation":{"board_origin":[250.0,99.0],"cell":39.0,"grid":[20,15],"height":720,"logical_viewport":[1280.0,720.0],"state":2,"width":1280},"ok":true}
+{"case":"P pauses","observation":{},"ok":true}
+{"case":"screenshot paused","observation":{"board_origin":[250.0,99.0],"cell":39.0,"grid":[20,15],"height":720,"logical_viewport":[1280.0,720.0],"state":3,"width":1280},"ok":true}
+{"case":"pause Settings opens","observation":{},"ok":true}
+{"case":"background click resumes","observation":{},"ok":true}
+{"case":"wall leads to Game Over","observation":{},"ok":true}
+{"case":"screenshot game-over","observation":{"board_origin":[250.0,99.0],"cell":39.0,"grid":[20,15],"height":720,"logical_viewport":[1280.0,720.0],"state":5,"width":1280},"ok":true}
+{"case":"mouse retry immediately remains locked","observation":{},"ok":true}
+{"case":"mouse retry uses orientation grid","observation":{"grid":[20,15]},"ok":true}
+{"case":"same-orientation resize keeps run active","observation":{},"ok":true}
+{"case":"orientation crossing pauses active grid","observation":{"actual":[720,1280],"grid":[20,15]},"ok":true}
+{"case":"focus-out notification pauses active grid","observation":{},"ok":true}
+Godot verification mode landscape errors=0

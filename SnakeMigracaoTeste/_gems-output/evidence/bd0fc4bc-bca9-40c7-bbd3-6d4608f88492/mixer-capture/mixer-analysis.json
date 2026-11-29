@@ -1,0 +1,80 @@
+{
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "bits_per_sample": 16,
+  "duration_seconds": 41.77066666666666,
+  "timeline_seconds": {
+    "title_loop_recording": 0,
+    "music_muted": 31.5043,
+    "sfx_only_fruit": 32.5309,
+    "sfx_muted": 33.507,
+    "music_only_fruit": 34.5324,
+    "both_muted": 35.5044,
+    "both_muted_fruit": 36.1229,
+    "actual_run_started": 37.0508,
+    "wall_death": 38.4763,
+    "game_over": 39.6786
+  },
+  "normalized_rms": {
+    "title_before_loop": 0.014735212052552567,
+    "title_after_loop": 0.014976329931933307,
+    "music_muted_before_fruit": 0,
+    "sfx_only_fruit": 0.0302327420366853,
+    "sfx_muted_music": 0.01778183171742168,
+    "both_muted_fruit": 0,
+    "death_freeze": 0.000033147873801363886,
+    "death_bonk": 0.06846209090261356,
+    "death_slide": 0.08001033064208483
+  },
+  "rendered_death_break_seconds": 38.5163,
+  "rendered_death_cue_onset_seconds": 38.64130000000003,
+  "title_loop": {
+    "correlation": 0.7945843575334002,
+    "lag_seconds": 29.098
+  },
+  "music_resume_correlation": {
+    "correlation": 0.8611920813331077,
+    "lag_seconds": 29.09
+  },
+  "logged_cue_timing": {
+    "audible_chomp": {
+      "name": "sfx_chomp_c",
+      "gain": 0.505,
+      "offset_seconds": 0
+    },
+    "audible_pop": {
+      "name": "sfx_pop",
+      "gain": 0.127,
+      "offset_seconds": 0.049
+    },
+    "muted_chomp": {
+      "name": "sfx_chomp_b",
+      "gain": 0,
+      "offset_seconds": 0
+    },
+    "muted_pop": {
+      "name": "sfx_pop",
+      "gain": 0,
+      "offset_seconds": 0.05
+    },
+    "death_bonk": {
+      "name": "sfx_bonk",
+      "gain": 0.505,
+      "offset_seconds": 0.301
+    },
+    "death_slide": {
+      "name": "sfx_slide_down",
+      "gain": 0.357,
+      "offset_seconds": 0.454
+    }
+  },
+  "checks": {
+    "real_audio_endpoint": true,
+    "music_survives_loop": true,
+    "music_muted_while_sfx_audible": true,
+    "sfx_muted_while_music_audible": true,
+    "both_channels_muted": true,
+    "chomp_and_pop_queued_in_order": true,
+    "death_break_and_cues_audible": true
+  }
+}

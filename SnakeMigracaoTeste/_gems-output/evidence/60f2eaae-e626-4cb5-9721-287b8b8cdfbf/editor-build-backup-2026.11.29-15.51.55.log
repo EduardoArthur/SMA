@@ -1,0 +1,114 @@
+Log started at 11/29/2026 12:52:53 (2026-11-29T15:52:53Z)
+Resolved project argument C:\Users\Edu\IdeaProjects\SMA\SnakeMigracaoTeste\SnakeMigracaoTeste.uproject to C:\Users\Edu\IdeaProjects\SMA\SnakeMigracaoTeste\SnakeMigracaoTeste.uproject
+No config file at C:\ProgramData\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+No config file at C:\Users\Edu\AppData\Local\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+No config file at C:\Users\Edu\Documents\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Configuration will be read from:
+  C:\Users\Edu\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (C:\Users\Edu\IdeaProjects\SMA\SnakeMigracaoTeste\Intermediate\Build\XmlConfigCache.bin): C:\Users\Edu\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (C:\Users\Edu\IdeaProjects\SMA\SnakeMigracaoTeste\Intermediate\Build\XmlConfigCache.bin): C:\Users\Edu\IdeaProjects\SMA\SnakeMigracaoTeste\Saved\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (C:\Users\Edu\IdeaProjects\SMA\SnakeMigracaoTeste\Intermediate\Build\XmlConfigCache.bin): C:\Users\Edu\AppData\Local\UnrealEngine\Intermediate\Build\UnrealBuildTool.Env.BuildConfiguration.xml
+Log file: C:\Users\Edu\IdeaProjects\SMA\SnakeMigracaoTeste\_gems-output\evidence\60f2eaae-e626-4cb5-9721-287b8b8cdfbf\editor-build.log
+
+Setting temp directory to 'C:\Users\Edu\AppData\Local\Temp\UnrealBuildTool\eb6d2d82'
+    Registering build platform: UnrealBuildTool.AndroidPlatformFactory
+    Registering build platform: UnrealBuildTool.IOSPlatformFactory
+    Registering build platform: UnrealBuildTool.LinuxPlatformFactory
+    Registering build platform: UnrealBuildTool.MacPlatformFactory
+    Registering build platform: UnrealBuildTool.TVOSPlatformFactory
+    Registering build platform: UnrealBuildTool.WindowsPlatformFactory
+Found Windows 10 SDK root at C:\Program Files\Windows Kits\10 (1)
+Found Windows 10 SDK root at C:\Program Files (x86)\Windows Kits\10 (2)
+Found Windows 10 SDK version 10.0.22621.0 at C:\Program Files (x86)\Windows Kits\10
+Found Universal CRT version 10.0.22621.0 at C:\Program Files (x86)\Windows Kits\10
+Win64 Installed SDK(s): MinVersion_Sdk=10.0.19041.0, MaxVersion_Sdk=10.9.99999.0, CurrentVersion_Sdk=10.0.22621.0, Version_AutoSdk=10.0.22621.0, CurrentVersion_AutoSdk=
+        Registering build platform: Win64 - buildable: True
+    Registering build platform: UnrealBuildTool.VisionOSPlatformFactory
+Command line: "C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" SnakeMigracaoTesteEditor Win64 Development -Project=C:\Users\Edu\IdeaProjects\SMA\SnakeMigracaoTeste\SnakeMigracaoTeste.uproject -WaitMutex -Log=C:\Users\Edu\IdeaProjects\SMA\SnakeMigracaoTeste\_gems-output\evidence\60f2eaae-e626-4cb5-9721-287b8b8cdfbf\editor-build.log -NoUBA -NoHotReload
+Determining max actions to execute in parallel (6 physical cores, 12 logical cores)
+  Executing up to 6 processes, one per physical core
+  Requested 1.5 GB memory per action, 6.35 GB available: limiting max parallel actions to 4
+Using 'git status' to determine working set for adaptive non-unity build (C:\Users\Edu\IdeaProjects\SMA).
+UbaSessionServer - Disable remote execution (remote sessions will finish current processes)
+Skipping C:\Program Files\Epic Games\UE_5.8\Engine\Intermediate\Build\BuildRules\UE5Rules.dll: File is installed
+Skipping C:\Program Files\Epic Games\UE_5.8\Engine\Intermediate\Build\BuildRules\UE5ProgramRules.dll: File is installed
+Building UnrealEditor - SnakeMigracaoTesteEditor - Win64 - Development
+Generated code is up to date.
+Checking for live coding mutex: Global\LiveCoding_C++Program Files+Epic Games+UE_5.8+Engine+Binaries+Win64+UnrealEditor.exe
+Building SnakeMigracaoTesteEditor...
+===== Toolchain Information =====
+Using ISPC compiler (C:\Program Files\Epic Games\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 14.44.35229 toolchain (C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207) and Windows 10.0.22621.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[Adaptive Build] Excluded from SnakeMigracaoTeste unity file: SnakeModel.cpp, SnakeRulesTests.cpp
+===== End Toolchain Information =====
+Using Unreal Build Accelerator local executor to run 5 action(s)
+  CPU 6 physical cores, 12 logical cores
+  Memory 15.87 GB physical, 13.84 GB/23.55 GB committed
+  UBA Storage capacity 40 GB
+  UBA RootDir C:\ProgramData\Epic\UnrealBuildAccelerator
+Cache bucket 2655941883 used. Action: Compile [x64] SnakeModel.cpp ()
+Cache bucket 416513229 used. Action: Link [x64] UnrealEditor-SnakeMigracaoTeste.dll ()
+All processes queued
+ Compile [x64] SnakeRulesTests.cpp [NoUba]: Exited with error code 2 . The build will fail.
+ Compile [x64] SnakeRulesTests.cpp [NoUba]: WorkingDirectory C:\Program Files\Epic Games\UE_5.8\Engine\Source
+ Compile [x64] SnakeRulesTests.cpp [NoUba]: C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\cl.exe @"C:/Users/Edu/IdeaProjects/SMA/SnakeMigracaoTeste/Intermediate/Build/Win64/x64/UnrealEditor/Development/SnakeMigracaoTeste/SnakeRulesTests.cpp.obj.rsp" 
+[1/5] Compile [x64] SnakeRulesTests.cpp [NoUba]
+C:\Users\Edu\IdeaProjects\SMA\SnakeMigracaoTeste\Source\SnakeMigracaoTeste\Tests\SnakeRulesTests.cpp(1,1): fatal error C1083: Nￆo ﾂ possﾡvel abrir arquivo incluir: 'SnakeModel.h': No such file or directory
+#include "SnakeModel.h"
+^
+[2/5] Compile [x64] SnakeModel.cpp [NoUba]
+
+Total time in Unreal Build Accelerator local executor: 29.59 seconds
+CompilationResultException: OtherCompilationError
+   at UnrealBuildTool.ActionGraph.InternalExecuteActions(ActionExecutor Executor, List`1 ActionsToExecute, ILogger Logger)
+   at UnrealBuildTool.ActionGraph.ExecuteActionsAsync(BuildConfiguration BuildConfiguration, List`1 ActionsToExecute, List`1 TargetDescriptors, ILogger Logger, ActionExecutor executor)
+   at UnrealBuildTool.BuildMode.BuildAsync(List`1 Targets, BuildConfiguration BuildConfiguration, BuildOptions Options, FileReference WriteOutdatedActionsFile, CppDependencyCache cppDependencyCache, ILogger Logger, String ActionTypeFilter, ActionExecutor executor)
+   at UnrealBuildTool.BuildMode.ExecuteAsync(CommandLineArguments Arguments, ILogger Logger)
+   at UnrealBuildTool.BuildMode.ExecuteAsync(CommandLineArguments Arguments, ILogger Logger)
+   at UnrealBuildTool.UnrealBuildTool.Main(String[] ArgumentsArray)
+WriteFileIfChanged() wrote 0 changed files of 1 requested writes.
+
+Timeline:
+[  0.000]  +0.343 Main
+   0.015          [  0.015]  +0.085 Apply XmlConfig
+   0.109          [  0.109]  +0.055 AddTelemetry
+   0.208          [  0.207]  +0.135 RegisterPlatforms
+[  0.357]  +0.023 ParseCommandLine
+[  0.436]  +0.130 LoadMakefile
+   0.459          [  0.022]  +0.039 EngineRulesPlugins
+   0.501          [  0.065]  +0.005 EngineRulesFetchDirs
+   0.516          [  0.079]  +0.009 EngineRulesAssembly
+   0.525          [  0.089]  +0.001 ProgramRulesAssembly
+   0.526          [  0.090]  +0.002 ProjectRulesAssembly
+   0.529          [  0.093]  +0.230 CreateTargetRules
+   0.573             0.136          [  0.043]  +0.000 FindPlugins
+   0.583             0.147          [  0.053]  +0.041 MakefileValid
+[  0.566]  +0.260 <unknown>
+[  0.826]  +0.002 CppDependencyCache
+[  0.843]  +0.064 SnakeMigracaoTesteEditor Win64 Development
+[  0.909]  +0.012 UHTWait
+   0.910          [  0.000]  +0.009 UHTManifest
+   0.920          [  0.010]  +0.027 UHTTimestamps
+   0.946             0.037          [  0.026]  +0.000 CppDependencyCache
+[  0.947]  +0.070 Preparing ActionGraph
+   0.959          [  0.012]  +0.005 LinkActions
+   0.964             0.017          [  0.005]  +0.000 DetectActionGraphCycles
+   0.965          [  0.018]  +0.000 GatherPrerequisiteActions
+   0.967          [  0.019]  +0.000 CppDependencyCacheWait
+   0.967          [  0.020]  +0.034 GatherOutdatedActions
+   1.005          [  0.058]  +0.008 LinkActions
+   1.005             0.058          [  0.000]  +0.000 DetectActionGraphCycles
+   1.015          [  0.068]  +0.000 DeleteOutdatedProducedItems
+   1.016          [  0.068]  +0.000 SaveActionHistory
+   1.017          [  0.070]  +0.000 CreateDirectoriesForProducedItems
+[  1.031]  +0.121 GarbageCollect
+[  1.153] +29.473 <unknown>
+[ 30.626]  +0.000 DisconnectCache
+[ 30.634]  +0.001 SaveCasTable
+[ 30.638]  +0.066 Saving caches
+[ 30.717]  +0.003 TelemetryService.FlushEvents
+[ 30.721]
+
+Result: Failed (OtherCompilationError)
+Total execution time: 30.72 seconds
