@@ -1,0 +1,31 @@
+project:
+  name: SnakeRefactorUnreal
+target_engine: unreal-5
+engine_specialists:
+  - id: ue5-programmer-lead
+    action: implement
+    use_when: Port scoped script logic to Unreal C++ and the native APIs it uses.
+  - id: ue5-architect
+    action: consult
+    use_when: Ownership, lifetime, or native class boundaries have no clear counterpart.
+  - id: ue5-systems-specialist
+    action: consult
+    use_when: Input, save data, gameplay abilities, or AI integration has an unresolved engine-specific binding.
+  - id: ue5-blueprint-specialist
+    action: consult
+    use_when: Blueprint graphs, overrides, UMG, or animation assets own part of the behavior.
+  - id: engine-coordinator
+    action: consult
+    use_when: An Unreal handoff spans several domains and ownership or editor prerequisites are unresolved.
+execution_policy: separated-roles
+runtime:
+  entry: C:\Users\Edu\IdeaProjects\GEMS\bin\gems.js
+settings:
+  output_folder: _gems-output
+  communication_language: en
+  ide: codex
+  validation_profile: standard
+modules:
+  installed:
+    - core
+    - migration
