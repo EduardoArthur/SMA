@@ -1,0 +1,31 @@
+{
+  "kind": "implementation",
+  "attempt_id": "60f3084c-7660-4023-b19b-5e4687dfd979",
+  "plan_revision": "r1",
+  "unit_id": "win64-delivery",
+  "outcome": "passed",
+  "candidate_revision": "win64-sha256-7f3b59a2d3fcaaab207368eba4f838237c1373da77abccc1f114ddf7a3467da2",
+  "changed_paths": [],
+  "technical_checks": [
+    {
+      "id": "build-cook-stage",
+      "procedure": "Run installed Unreal Engine 5.8.4 RunUAT BuildCookRun on the project copy matched to the accepted destination inputs. Use Win64 Development, build, cook, stage, Pak and IoStore, package, and archive to an unused Saved path. Disable IDE hot reload in UBT and require AutomationTool exit zero. List the archived IoStore and compare the startup map and 14 SoundWave packages to project content. Hash both executables and each Pak and IoStore container.",
+      "outcome": "passed",
+      "evidence": [
+        "evidence/win64-60f3084c/build.json",
+        "evidence/win64-60f3084c/archive.sha256"
+      ]
+    },
+    {
+      "id": "packaged-smoke",
+      "procedure": "Launch the archived Win64 runtime at 1280x720 windowed with logging and the D3D12 (SM6) renderer. Use the configured startup of the packaged game and a new isolated user directory. Run the native Slate Development automation for Title, settings, score, pause, resume, Game Over, save and retry. Relaunch the same hashed archived executable with the same profile. Require both native reports to pass and verify the restored Title, Best 10, music 0.35, sound effects 0.65 and screen shake disabled.",
+      "outcome": "passed",
+      "evidence": [
+        "evidence/win64-60f3084c/packaged-smoke.json",
+        "evidence/win64-60f3084c/ConfiguredScene-report.json",
+        "evidence/win64-60f3084c/Restored-report.json",
+        "evidence/win64-60f3084c/SnakeDesktop-Title.png"
+      ]
+    }
+  ]
+}

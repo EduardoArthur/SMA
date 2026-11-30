@@ -1,0 +1,22 @@
+{
+  "candidate_revision": "desktop-sha256-e7254695c79f3c52562810e9933f59fd9d2ed2a910de46e17727d19a9b23df8d",
+  "target": "SnakeMigracaoTesteEditor Win64 Development",
+  "engine": "Unreal Engine 5.8.4 (58902052)",
+  "compiler": "Visual Studio MSVC 14.44.35229",
+  "sdk": "Windows 10.0.22621.0 SDK",
+  "procedure": "Run UE 5.8.4 Build.bat SnakeMigracaoTesteEditor Win64 Development -Project=<absolute isolated project> -WaitMutex -NoHotReload -NoHotReloadFromIDE -NoUBA -UBADisableRemote -Log=<workspace log>. The isolated project source, configs and content matched the workspace by SHA-256.",
+  "exit_code": 0,
+  "result": "Succeeded",
+  "editor_module_sha256": "2490c68ddfaf6deca71e240d753ec0664372901f5637115d0a4b764cc959899c",
+  "source_files_sha256": {
+    "Source/SnakeMigracaoTeste/Private/Snake/SnakeDesktopController.cpp": "ee336b33635d6f70aa17f117ff65c7ea0711dc72bbf810b889ddad49d7222de5",
+    "Source/SnakeMigracaoTeste/Private/Snake/SnakeDesktopController.h": "02dff8e1b9c23445fa521d6a1df55364a24a8be6646c7e880d91ab3770e77de2",
+    "Source/SnakeMigracaoTeste/Private/Snake/SnakeDesktopTests.cpp": "ceca374b804014dfcce99070e57162f10c9be0c7df749b8acb80d85ff412c58d",
+    "Source/SnakeMigracaoTeste/Private/Snake/SnakeSaveGame.cpp": "3687feec9817d3ae63938cc0587c56d1c1b4a05a3143e9e57e8e913796d8fa93",
+    "Source/SnakeMigracaoTeste/Private/Snake/SnakeSaveGame.h": "6e6c6f1b83ed66a7bfeb0e1e367fbb1102786f30cb5cec7763bc3d4611ce8495",
+    "Source/SnakeMigracaoTeste/Private/Snake/SnakeSimulation.cpp": "9f6fe6e4cc6c3d5fb108e0c2b184fe701d9c1195d1232342b286da186e0eaaab",
+    "Source/SnakeMigracaoTeste/Private/Snake/SnakeSimulation.h": "ea5ffd2ddace4c4d4da14bb9886740eca7945c60435e45e6f99904ed969642ac",
+    "Source/SnakeMigracaoTeste/Private/Snake/SnakeSimulationTests.cpp": "682adbec3f54ae69a7f3abb0ae2dc083cd2606b51c0fbf481636ed39fa2dc1c6",
+    "Source/SnakeMigracaoTeste/SnakeMigracaoTeste.Build.cs": "19a1294d2774a9408ef195e2ce679845ddc2d50eb63104621203564d2bc6a21a"
+  }
+}

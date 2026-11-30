@@ -1,0 +1,31 @@
+{
+  "kind": "implementation",
+  "attempt_id": "d05d9873-5d28-4ffd-8d38-976969c49848",
+  "plan_revision": "r1",
+  "unit_id": "rules",
+  "outcome": "passed",
+  "candidate_revision": "rules-sha256-2c0115b9bec389a2f8be93f4dd7b8c9339a8a1b4bcd8b13e4a9f3a284cd67a99",
+  "changed_paths": [
+    "Source/SnakeMigracaoTeste/Private/Snake/SnakeSimulation.h",
+    "Source/SnakeMigracaoTeste/Private/Snake/SnakeSimulation.cpp",
+    "Source/SnakeMigracaoTeste/Private/Snake/SnakeSimulationTests.cpp"
+  ],
+  "technical_checks": [
+    {
+      "id": "editor-build",
+      "procedure": "Run UE 5.8.4 Build.bat SnakeMigracaoTesteEditor Win64 Development -Project=<absolute isolated project> -WaitMutex -NoHotReload -NoHotReloadFromIDE -NoUBA -UBADisableRemote -Log=<workspace log>. The three approved source files match the workspace by SHA-256.",
+      "outcome": "passed",
+      "evidence": [
+        "evidence/rules-d05d9873/build.json"
+      ]
+    },
+    {
+      "id": "model-fixtures",
+      "procedure": "Run UnrealEditor-Cmd.exe <absolute isolated project> -unattended -nop4 -nosplash -nullrhi -nosound -NoZenAutoLaunch -DDC-ForceMemoryCache -NoAnalytics -stdout -FullStdOutLogOutput -abslog=<workspace log> -ReportExportPath=<workspace report> with ExecCmds set to Automation RunTests SnakeMigration.Rules and TestExit set to Automation Test Queue Empty.",
+      "outcome": "passed",
+      "evidence": [
+        "evidence/rules-d05d9873/automation.json"
+      ]
+    }
+  ]
+}

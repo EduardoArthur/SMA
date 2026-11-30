@@ -1,0 +1,101 @@
+{
+  "engine": "Unreal Engine 5.8.4",
+  "platform": "Win64",
+  "configuration": "Development",
+  "tool": "C:/Program Files/Epic Games/UE_5.8/Engine/Build/BatchFiles/RunUAT.bat",
+  "arguments": [
+    "BuildCookRun",
+    "-project=C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\GemsRules-d05d9873\\Project\\SnakeMigracaoTeste.uproject",
+    "-noP4",
+    "-platform=Win64",
+    "-clientconfig=Development",
+    "-build",
+    "-cook",
+    "-stage",
+    "-pak",
+    "-iostore",
+    "-package",
+    "-archive",
+    "-archivedirectory=C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\Win64Delivery\\r1-60f3084c/Archive",
+    "-stagingdirectory=C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\Win64Delivery\\r1-60f3084c/Stage",
+    "-unattended",
+    "-NoZenAutoLaunch",
+    "-UbtArgs=-NoHotReloadFromIDE -NoUBA",
+    "-utf8output"
+  ],
+  "exit_code": 0,
+  "log": "C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\Win64Delivery\\r1-60f3084c\\uat.log",
+  "archive": "C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\Win64Delivery\\r1-60f3084c\\Archive",
+  "launch_executable": "C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\Win64Delivery\\r1-60f3084c\\Archive\\SnakeMigracaoTeste.exe",
+  "windowed_launch_arguments": [
+    "-windowed",
+    "-ResX=1280",
+    "-ResY=720",
+    "-log"
+  ],
+  "archive_sha256_manifest": "C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\Win64Delivery\\r1-60f3084c\\archive.sha256",
+  "candidate_revision": "win64-sha256-7f3b59a2d3fcaaab207368eba4f838237c1373da77abccc1f114ddf7a3467da2",
+  "archived_files": [
+    {
+      "path": "SnakeMigracaoTeste.exe",
+      "bytes": 171520,
+      "sha256": "0c24535eee8def2e5c72299b622b10a29a66c3770904902edd8fc97e6945cda7"
+    },
+    {
+      "path": "SnakeMigracaoTeste/Binaries/Win64/SnakeMigracaoTeste.exe",
+      "bytes": 332072960,
+      "sha256": "250e160e6ddc280663d38179e333b1cf7a5c7dde96352232d96e4c0b6d8bd3ed"
+    },
+    {
+      "path": "SnakeMigracaoTeste/Content/Paks/global.ucas",
+      "bytes": 3208208,
+      "sha256": "27bf64d357ffdb2761b58bdaa2514231ffd3283e58e0fef9dd0788b2ca0d5891"
+    },
+    {
+      "path": "SnakeMigracaoTeste/Content/Paks/global.utoc",
+      "bytes": 782,
+      "sha256": "cf9a26e8860abd581f8a7e78fc641dc5e3e6cc349d814bf4f8f82ce4513258bd"
+    },
+    {
+      "path": "SnakeMigracaoTeste/Content/Paks/SnakeMigracaoTeste-Windows.pak",
+      "bytes": 11438663,
+      "sha256": "84534cbdb392e17f90b7c93d2f759861ef90ed957b664e42a61fd1d565b99ced"
+    },
+    {
+      "path": "SnakeMigracaoTeste/Content/Paks/SnakeMigracaoTeste-Windows.ucas",
+      "bytes": 240436720,
+      "sha256": "983bb0e013b55e5830d4604e1bcd46506a942c9e0bda021db1ede0cbb026319f"
+    },
+    {
+      "path": "SnakeMigracaoTeste/Content/Paks/SnakeMigracaoTeste-Windows.utoc",
+      "bytes": 207014,
+      "sha256": "e2a34b174887ed9a334293085fdc86dfd4ab2d6c56edfa9b99243c8246eb255a"
+    }
+  ],
+  "startup_map": "../../../SnakeMigracaoTeste/Content/Snake/Maps/SnakeDesktop.umap",
+  "soundwaves": [
+    "../../../SnakeMigracaoTeste/Content/Snake/Audio/jingle_game_over.uasset",
+    "../../../SnakeMigracaoTeste/Content/Snake/Audio/jingle_new_best.uasset",
+    "../../../SnakeMigracaoTeste/Content/Snake/Audio/jingle_perfect.uasset",
+    "../../../SnakeMigracaoTeste/Content/Snake/Audio/music_garden_loop.uasset",
+    "../../../SnakeMigracaoTeste/Content/Snake/Audio/sfx_bonk.uasset",
+    "../../../SnakeMigracaoTeste/Content/Snake/Audio/sfx_chomp_a.uasset",
+    "../../../SnakeMigracaoTeste/Content/Snake/Audio/sfx_chomp_b.uasset",
+    "../../../SnakeMigracaoTeste/Content/Snake/Audio/sfx_chomp_c.uasset",
+    "../../../SnakeMigracaoTeste/Content/Snake/Audio/sfx_gasp.uasset",
+    "../../../SnakeMigracaoTeste/Content/Snake/Audio/sfx_milestone.uasset",
+    "../../../SnakeMigracaoTeste/Content/Snake/Audio/sfx_pop.uasset",
+    "../../../SnakeMigracaoTeste/Content/Snake/Audio/sfx_slide_down.uasset",
+    "../../../SnakeMigracaoTeste/Content/Snake/Audio/sfx_speed_up.uasset",
+    "../../../SnakeMigracaoTeste/Content/Snake/Audio/sfx_ui_click.uasset"
+  ],
+  "inventory_tool": "C:/Program Files/Epic Games/UE_5.8/Engine/Binaries/Win64/UnrealPak.exe",
+  "inventory_arguments": [
+    "-ListContainer=C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\Win64Delivery\\r1-60f3084c\\Archive\\SnakeMigracaoTeste\\Content\\Paks\\SnakeMigracaoTeste-Windows.utoc",
+    "-Csv=C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\Win64Delivery\\r1-60f3084c\\archived-iostore-inventory.csv",
+    "-abslog=C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\Win64Delivery\\r1-60f3084c/archived-iostore-inventory.log",
+    "-unattended"
+  ],
+  "inventory_csv": "C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\Win64Delivery\\r1-60f3084c\\archived-iostore-inventory.csv",
+  "packaging_note": "The first build encountered IDE Live Coding. The successful invocation disabled IDE hot reload for UBT."
+}

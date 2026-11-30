@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "event_sequence": 17,
+  "phase": "implementation",
+  "closed_at": "2026-11-30T12:46:39.734Z",
+  "phase_total": {
+    "runs": 1,
+    "counted_runs": 1,
+    "uncounted_runs": 0,
+    "partial_runs": 1,
+    "observed_tokens": {
+      "input_tokens": 73267806,
+      "cached_input_tokens": 72193408,
+      "output_tokens": 130250,
+      "reasoning_output_tokens": 56817,
+      "cache_write_input_tokens": 0,
+      "total_tokens": 73398056
+    }
+  },
+  "migration_total": {
+    "runs": 3,
+    "counted_runs": 3,
+    "uncounted_runs": 0,
+    "partial_runs": 3,
+    "observed_tokens": {
+      "input_tokens": 78398157,
+      "cached_input_tokens": 77204096,
+      "output_tokens": 158000,
+      "reasoning_output_tokens": 63311,
+      "cache_write_input_tokens": 0,
+      "total_tokens": 78556157
+    }
+  },
+  "tracking": {
+    "tracked_threads": 1,
+    "observed_threads": 1,
+    "as_of": "2026-11-30T12:46:39.734Z",
+    "warnings": []
+  }
+}

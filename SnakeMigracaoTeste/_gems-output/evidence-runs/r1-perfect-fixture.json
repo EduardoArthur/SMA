@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "scenario": "perfect-fixture",
+  "plan_revision": "r1",
+  "candidate_revision": "win64-sha256-7f3b59a2d3fcaaab207368eba4f838237c1373da77abccc1f114ddf7a3467da2",
+  "files": [
+    {
+      "path": "evidence/verification-r1/perfect-fixture.json",
+      "digest": "656de2ad96fd1e4b401c4fd29b8561b2b131b2ff3ddfdab4ba3128729938a3a2"
+    },
+    {
+      "path": "evidence/verification-r1/Godot-Perfect.png",
+      "digest": "05d3680c6a7432d4987940ff9588db17e56dd291cd964770cbbb2f36ad1d7f42"
+    },
+    {
+      "path": "evidence/verification-r1/Win64-Perfect-Record.png",
+      "digest": "34dc068aa3ed418a148b411d83edc611bdcc80e01c18f3419c5302a46c67e938"
+    },
+    {
+      "path": "evidence/verification-r1/Win64-Perfect-Celebration.jpg",
+      "digest": "a55a38c7fa800b906b1b4860fc715f8ae21347c7800e460631258e358ce8602c"
+    },
+    {
+      "path": "evidence/verification-r1/Win64-Perfect-Tie.png",
+      "digest": "da407259107ecfa0de61c4b18c16dd97d8863878fd43b52c07e2ac5c650cc13c"
+    }
+  ]
+}

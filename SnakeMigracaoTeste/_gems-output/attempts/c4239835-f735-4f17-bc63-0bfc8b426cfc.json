@@ -1,0 +1,35 @@
+{
+  "kind": "implementation",
+  "attempt_id": "c4239835-f735-4f17-bc63-0bfc8b426cfc",
+  "plan_revision": "r1",
+  "unit_id": "integration",
+  "outcome": "passed",
+  "candidate_revision": "integration-sha256-9f3c099e60f87111a659ab4cba9f5c9e4bbc333cef7297a1cb7776acf7780e89",
+  "changed_paths": [
+    "Source/SnakeMigracaoTeste/Private/Snake/SnakeDesktopGameMode.h",
+    "Source/SnakeMigracaoTeste/Private/Snake/SnakeDesktopGameMode.cpp",
+    "Config/DefaultEngine.ini",
+    "Config/DefaultGame.ini",
+    "Content/Snake/Maps/SnakeDesktop.umap"
+  ],
+  "technical_checks": [
+    {
+      "id": "editor-build",
+      "procedure": "Run installed UE 5.8.4 Build.bat SnakeMigracaoTesteEditor Win64 Development on the hash-matched copy with workspace logs and hot reload and remote acceleration disabled.",
+      "outcome": "passed",
+      "evidence": [
+        "evidence/integration-c4239835/build.json"
+      ]
+    },
+    {
+      "id": "configured-scene",
+      "procedure": "Create and save /Game/Snake/Maps/SnakeDesktop through the installed editor LevelEditorSubsystem with partitioning disabled. Verify the level has no World Settings GameMode override. Launch the isolated .uproject with -game -windowed -ResX=1280 -ResY=720 -log and no map or mode override. Use interactive D3D11 and in-engine Development automation for the configured scene and separate -SnakeReference=Perfect runs.",
+      "outcome": "passed",
+      "evidence": [
+        "evidence/integration-c4239835/configured-scene.json",
+        "evidence/integration-c4239835/SnakeDesktop-Title.png",
+        "evidence/integration-c4239835/SnakeDesktop-Perfect.png"
+      ]
+    }
+  ]
+}

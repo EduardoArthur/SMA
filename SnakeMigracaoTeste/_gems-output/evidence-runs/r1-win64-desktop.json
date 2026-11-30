@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "scenario": "win64-desktop",
+  "plan_revision": "r1",
+  "candidate_revision": "win64-sha256-7f3b59a2d3fcaaab207368eba4f838237c1373da77abccc1f114ddf7a3467da2",
+  "files": [
+    {
+      "path": "evidence/verification-r1/win64-desktop.json",
+      "digest": "8aacb6ca7e1a6c387aefcb63f6c34005dd1debe81feb0583855f2b810fa30623"
+    },
+    {
+      "path": "evidence/verification-r1/Godot-Title.png",
+      "digest": "6077e82727675231e07536b0373b4b7d98cef86e3624f5b6f44ebbbeac7dd383"
+    },
+    {
+      "path": "evidence/verification-r1/Godot-Paused.png",
+      "digest": "1422d9c50d0bcfc93054cb7afbe16313c44e8ab9be9cdf72e9d4e367433ac535"
+    },
+    {
+      "path": "evidence/verification-r1/Godot-Fruit.png",
+      "digest": "a43006f15c8f794acf2a2aa875f7f7fd4a4476b718dad13ca7737cbb28dd255f"
+    },
+    {
+      "path": "evidence/verification-r1/Godot-Near-Miss.png",
+      "digest": "ad08ced1a998a5005fabe754d2111b958647c5c4eb5f9fb16f197aa29cb95c82"
+    },
+    {
+      "path": "evidence/verification-r1/Godot-Portrait-Paused.png",
+      "digest": "07cba8c32e4198599505659c2b78b328544906eaf767c66272e69a6453b2a8ec"
+    },
+    {
+      "path": "evidence/verification-r1/Godot-Dying.png",
+      "digest": "6989d04bd05392a013db19b7e263efe94f520834ef6480e96d2d261385c64916"
+    },
+    {
+      "path": "evidence/verification-r1/Godot-Game-Over.png",
+      "digest": "22726021090bf22034df8bf87c18b88e4ea41db4d40c04a530d5ca78da1b43e5"
+    },
+    {
+      "path": "evidence/verification-r1/Win64-Aspect-Locked.jpg",
+      "digest": "94e5718103b499cb5650ac86ef827a6f5912a7ba69d84e6355d27c131d079c3f"
+    },
+    {
+      "path": "evidence/verification-r1/Win64-Portrait-Override.jpg",
+      "digest": "72eb999edeae9a5057c946bd11d1c21969a9e16cad3c01128e75a94a6e8a808f"
+    },
+    {
+      "path": "evidence/verification-r1/Win64-Restored-Settings.jpg",
+      "digest": "882ecbafbb6e44ff96cd755a521e3d63e4cb107ab47b85dfa8e1bd92b0aecc25"
+    },
+    {
+      "path": "evidence/verification-r1/Win64-Pause-Button.jpg",
+      "digest": "d76670413d7c0a59923d52e6ffde2b62ad5bca2da13ff7432864a4ac626c8c44"
+    },
+    {
+      "path": "evidence/win64-60f3084c/SnakeDesktop-Title.png",
+      "digest": "ad223ea60152d5071bd0588b5e8f4175ef2d2d89ed1a209580e264c18c834ed2"
+    },
+    {
+      "path": "evidence/win64-60f3084c/packaged-smoke.json",
+      "digest": "c6261061d395c3e398017b4eb3c35825cba413f8da9ecbccdbf2ef46dc51b926"
+    },
+    {
+      "path": "evidence/win64-60f3084c/build.json",
+      "digest": "6fec967575b2f8120e8518a9061e23acea21dadcf3b11ec09509f97091825d4c"
+    },
+    {
+      "path": "evidence/win64-60f3084c/archive.sha256",
+      "digest": "7f3b59a2d3fcaaab207368eba4f838237c1373da77abccc1f114ddf7a3467da2"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "sequence": 7,
+  "timestamp": "2026-11-29T23:46:33.855Z",
+  "phase": "implementation",
+  "type": "attempt-started",
+  "actor": "orchestrator",
+  "attempt": {
+    "id": "79d70b60-fbf8-40c1-ad6d-c6ac0965bfd6",
+    "status": "started",
+    "unit_id": "desktop",
+    "actor": "orchestrator",
+    "plan_revision": "r1",
+    "plan_digest": "cbde87da14b5088df95c3a0c940deb2be2caedb3d1ed4793876faccd3a4ba58e",
+    "dependencies": {
+      "rules": "d05d9873-5d28-4ffd-8d38-976969c49848"
+    },
+    "before": {
+      "Source/SnakeMigracaoTeste/Private/Snake/SnakeDesktopController.h": null,
+      "Source/SnakeMigracaoTeste/Private/Snake/SnakeDesktopController.cpp": null,
+      "Source/SnakeMigracaoTeste/Private/Snake/SnakeSaveGame.h": null,
+      "Source/SnakeMigracaoTeste/Private/Snake/SnakeSaveGame.cpp": null,
+      "Source/SnakeMigracaoTeste/Private/Snake/SnakeDesktopTests.cpp": null,
+      "Source/SnakeMigracaoTeste/SnakeMigracaoTeste.Build.cs": "072353af8aa76dac9b4a6509bfaa749e26ab977c5c3a3d56c89df7502cd75e7e"
+    }
+  },
+  "state": {
+    "phase": "implementation",
+    "attempts": [
+      {
+        "id": "d05d9873-5d28-4ffd-8d38-976969c49848",
+        "status": "passed",
+        "unit_id": "rules",
+        "actor": "orchestrator",
+        "plan_revision": "r1",
+        "plan_digest": "cbde87da14b5088df95c3a0c940deb2be2caedb3d1ed4793876faccd3a4ba58e",
+        "dependencies": {},
+        "before": {
+          "Source/SnakeMigracaoTeste/Private/Snake/SnakeSimulation.h": null,
+          "Source/SnakeMigracaoTeste/Private/Snake/SnakeSimulation.cpp": null,
+          "Source/SnakeMigracaoTeste/Private/Snake/SnakeSimulationTests.cpp": null
+        },
+        "candidate_revision": "rules-sha256-2c0115b9bec389a2f8be93f4dd7b8c9339a8a1b4bcd8b13e4a9f3a284cd67a99",
+        "files": {
+          "Source/SnakeMigracaoTeste/Private/Snake/SnakeSimulation.h": "ea5ffd2ddace4c4d4da14bb9886740eca7945c60435e45e6f99904ed969642ac",
+          "Source/SnakeMigracaoTeste/Private/Snake/SnakeSimulation.cpp": "9f6fe6e4cc6c3d5fb108e0c2b184fe701d9c1195d1232342b286da186e0eaaab",
+          "Source/SnakeMigracaoTeste/Private/Snake/SnakeSimulationTests.cpp": "682adbec3f54ae69a7f3abb0ae2dc083cd2606b51c0fbf481636ed39fa2dc1c6"
+        },
+        "result": {
+          "path": "attempts/d05d9873-5d28-4ffd-8d38-976969c49848.json",
+          "digest": "e57637dce875fbcaedccf674401689ca9258f768760ff2bc60550083297150a9"
+        },
+        "evidence": [
+          {
+            "path": "evidence/rules-d05d9873/build.json",
+            "digest": "910cc34c6548f59a8ebae057c5b4c34b639e53e954850567829a20cdcf463c66"
+          },
+          {
+            "path": "evidence/rules-d05d9873/automation.json",
+            "digest": "d693ff1acefb691f66b67cbafa2a6c7527bf84bdef5f104e50f3ed0775f67569"
+          }
+        ]
+      },
+      {
+        "id": "79d70b60-fbf8-40c1-ad6d-c6ac0965bfd6",
+        "status": "started",
+        "unit_id": "desktop",
+        "actor": "orchestrator",
+        "plan_revision": "r1",
+        "plan_digest": "cbde87da14b5088df95c3a0c940deb2be2caedb3d1ed4793876faccd3a4ba58e",
+        "dependencies": {
+          "rules": "d05d9873-5d28-4ffd-8d38-976969c49848"
+        },
+        "before": {
+          "Source/SnakeMigracaoTeste/Private/Snake/SnakeDesktopController.h": null,
+          "Source/SnakeMigracaoTeste/Private/Snake/SnakeDesktopController.cpp": null,
+          "Source/SnakeMigracaoTeste/Private/Snake/SnakeSaveGame.h": null,
+          "Source/SnakeMigracaoTeste/Private/Snake/SnakeSaveGame.cpp": null,
+          "Source/SnakeMigracaoTeste/Private/Snake/SnakeDesktopTests.cpp": null,
+          "Source/SnakeMigracaoTeste/SnakeMigracaoTeste.Build.cs": "072353af8aa76dac9b4a6509bfaa749e26ab977c5c3a3d56c89df7502cd75e7e"
+        }
+      }
+    ],
+    "approval": {
+      "revision": "r1",
+      "digest": "cbde87da14b5088df95c3a0c940deb2be2caedb3d1ed4793876faccd3a4ba58e",
+      "actor": "developer"
+    },
+    "diagnosis": {
+      "setup": "58d5769ef12964aa60ed1b8a82a2b9b793b083aca8bd2f5d56eb3c79f613203b",
+      "diagnosis": "d92cd4ce2c28bcd0ceaab459b0fe8a3d3cf47e1bcca25641eb6171d4664c29ee",
+      "source_revision": "644268fb192e15843b5bd90866a215167c9eb469 (snake-godot tree fe66cec70c587551a305f39356346684114a0471) plus working-copy game/game.tscn, SHA-256 ae587557ca9248d593530bc893f6264fe43d38f2298c7a946889fcb8f62e7f1c",
+      "validation_profile": "standard"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "candidate_revision": "integration-sha256-9f3c099e60f87111a659ab4cba9f5c9e4bbc333cef7297a1cb7776acf7780e89",
+  "engine": "Unreal Engine 5.8.4 (58902052)",
+  "map": "/Game/Snake/Maps/SnakeDesktop",
+  "non_partitioned": true,
+  "world_settings_mode_override": null,
+  "cases": [
+    {
+      "test": "SnakeMigration.Integration.ConfiguredScene",
+      "result": "Success",
+      "observed": [
+        "Startup map=/Game/Snake/Maps/SnakeDesktop mode=/Script/SnakeMigracaoTeste.SnakeDesktopGameMode",
+        "State=Title Score=0 Best=0 Perfect=0 NewBest=0",
+        "HUD attached to the local viewport",
+        "Audio bound: 14 SoundWaves",
+        "State=Ready Score=0 Best=0 Perfect=0 NewBest=0",
+        "State=Playing Score=0 Best=0 Perfect=0 NewBest=0",
+        "State=Paused Score=10 Best=0 Perfect=0 NewBest=0",
+        "State=Playing Score=10 Best=0 Perfect=0 NewBest=0",
+        "State=Dying Score=10 Best=0 Perfect=0 NewBest=0",
+        "State=GameOver Score=10 Best=10 Perfect=0 NewBest=1",
+        "State=Ready Score=0 Best=10 Perfect=0 NewBest=0"
+      ],
+      "screenshot": "evidence/integration-c4239835/SnakeDesktop-Title.png"
+    },
+    {
+      "test": "SnakeMigration.Integration.Perfect",
+      "result": "Success",
+      "observed": [
+        "Startup map=/Game/Snake/Maps/SnakeDesktop mode=/Script/SnakeMigracaoTeste.SnakeDesktopGameMode",
+        "State=Title Score=0 Best=0 Perfect=0 NewBest=0",
+        "HUD attached to the local viewport",
+        "Audio bound: 14 SoundWaves",
+        "Reference fixture=Perfect",
+        "State=Ready Score=0 Best=0 Perfect=0 NewBest=0",
+        "State=Playing Score=0 Best=0 Perfect=0 NewBest=0",
+        "State=GameOver Score=10 Best=10 Perfect=1 NewBest=1"
+      ],
+      "screenshot": "evidence/integration-c4239835/SnakeDesktop-Perfect.png"
+    }
+  ],
+  "notes": "Computer Use denied app access. The automated checks routed synthetic keyboard events through the real Slate game window and used controlled simulation ticks for the normal run. Unreal generated and the Orchestrator inspected title and Perfect screenshots. Audio binding was confirmed by typed loads and registered channels. Audible parity is a verification check."
+}

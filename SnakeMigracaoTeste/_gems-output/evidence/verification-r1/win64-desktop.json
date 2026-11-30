@@ -1,0 +1,143 @@
+{
+  "environment": {
+    "os": "Windows 10 22H2 (19045.6466)",
+    "source": "Godot 4.7.2.stable.official.ed1daf0bf with OpenGL Compatibility",
+    "target": "Unreal Engine 5.8.4 (CL 58902052), Win64 Development, D3D12 SM6",
+    "gpu": "AMD Radeon RX 7600"
+  },
+  "candidate_revision": "win64-sha256-7f3b59a2d3fcaaab207368eba4f838237c1373da77abccc1f114ddf7a3467da2",
+  "source_revision": "644268fb192e15843b5bd90866a215167c9eb469 (snake-godot tree fe66cec70c587551a305f39356346684114a0471) plus working-copy game/game.tscn, SHA-256 ae587557ca9248d593530bc893f6264fe43d38f2298c7a946889fcb8f62e7f1c",
+  "runtime_sha256": "250e160e6ddc280663d38179e333b1cf7a5c7dde96352232d96e4c0b6d8bd3ed",
+  "source_probe_path": "C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\GemsVerification-r1\\GodotVerify.gd",
+  "source_probe_sha256": "3ca219c52380ad0f0806b1cfc57e862bc8503270b7827c3e66fb741bfe120b5b",
+  "source_procedure": "Launch the hash-matched Godot scratch project at 1280x720 with GodotVerify.gd and an isolated APPDATA profile. Inject click and keys into the original scene, set controlled fruit coordinates and advance timers. Resize the actual window to portrait and capture named states.",
+  "source_desktop": [
+    "PASS fresh settings defaults",
+    "PASS captured Godot-Title",
+    "PASS settings intercept W",
+    "PASS captured Godot-Settings",
+    "PASS click starts Ready",
+    "PASS captured Godot-Ready",
+    "PASS Ready stays before 1 second",
+    "PASS Ready completes after 1 second",
+    "PASS unbound key starts Ready",
+    "PASS arrow starts Playing from Ready",
+    "PASS captured Godot-Fruit",
+    "PASS three fruit score 30 and increase speed once",
+    "PASS P freezes movement",
+    "PASS captured Godot-Paused",
+    "PASS Escape resumes",
+    "PASS portrait resize pauses and retains landscape grid",
+    "PASS captured Godot-Portrait-Paused",
+    "PASS WASD turn away from a wall emits near miss",
+    "PASS captured Godot-Near-Miss",
+    "PASS wall enters Dying",
+    "PASS captured Godot-Dying",
+    "PASS Dying remains before 1.2 seconds",
+    "PASS Dying ends after 1.2 seconds",
+    "PASS early retry is ignored",
+    "PASS captured Godot-Game-Over",
+    "PASS retry after lock selects portrait grid",
+    "PASS captured Godot-Portrait-Retry",
+    "GAMEPLAY SIGNALS: [\"fruit_eaten\", \"fruit_eaten\", \"fruit_eaten\", \"speed_changed\", \"near_miss\", \"fruit_eaten\", \"died\"]",
+    "GODOT VERIFY: 27/27 passed"
+  ],
+  "normal_launch": [
+    "LogInit: Command Line:  -windowed -ResX=1280 -ResY=720 -log -NoSplash -NoZenAutoLaunch -NoAnalytics -seconds=480 -UserDir=C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\GemsVerification-r1/Desktop-Profile -abslog=C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\GemsVerification-r1/Desktop.log",
+    "[2026.11.30-12.51.52:342][  1]LogSnakeIntegration: Display: State=Title Score=0 Best=0 Perfect=0 NewBest=0",
+    "[2026.11.30-12.53.03:677][991]LogSnakeIntegration: Display: State=Ready Score=0 Best=0 Perfect=0 NewBest=0",
+    "[2026.11.30-12.53.04:676][214]LogSnakeIntegration: Display: State=Playing Score=0 Best=0 Perfect=0 NewBest=0",
+    "[2026.11.30-12.53.06:108][543]LogSnakeIntegration: Display: State=Dying Score=0 Best=0 Perfect=0 NewBest=0",
+    "[2026.11.30-12.53.07:310][822]LogSnakeIntegration: Display: State=GameOver Score=0 Best=0 Perfect=0 NewBest=0",
+    "[2026.11.30-12.53.28:490][511]LogSnakeIntegration: Display: State=Ready Score=0 Best=0 Perfect=0 NewBest=0",
+    "[2026.11.30-12.53.28:541][522]LogSnakeIntegration: Display: State=Playing Score=0 Best=0 Perfect=0 NewBest=0",
+    "[2026.11.30-12.53.28:591][533]LogSnakeIntegration: Display: State=Paused Score=0 Best=0 Perfect=0 NewBest=0",
+    "[2026.11.30-12.53.35:095][990]LogSnakeIntegration: Display: State=Playing Score=0 Best=0 Perfect=0 NewBest=0",
+    "[2026.11.30-12.53.35:155][  2]LogSnakeIntegration: Display: State=Paused Score=0 Best=0 Perfect=0 NewBest=0"
+  ],
+  "normal_observations": [
+    "Click starts Ready and the game enters Playing after 1.0 seconds in the runtime log.",
+    "Pause with P and resume with Escape appear in the runtime log. Alt-Tab pauses active play in Windows.",
+    "Settings opened by click, W left the title and overlay in place, and Escape closed the overlay.",
+    "A wall hit produced Dying and Game Over. A Z retry followed by Up started another run."
+  ],
+  "input_and_timing": [
+    {
+      "fullTestPath": "SnakeMigration.Desktop.BufferedTurnsAndCatchUp",
+      "state": "Success",
+      "warnings": 1,
+      "errors": 0
+    },
+    {
+      "fullTestPath": "SnakeMigration.Desktop.DeathAndRetry",
+      "state": "Success",
+      "warnings": 1,
+      "errors": 0
+    },
+    {
+      "fullTestPath": "SnakeMigration.Desktop.InputAndReady",
+      "state": "Success",
+      "warnings": 2,
+      "errors": 0
+    },
+    {
+      "fullTestPath": "SnakeMigration.Desktop.NearMissCooldown",
+      "state": "Success",
+      "warnings": 1,
+      "errors": 0
+    },
+    {
+      "fullTestPath": "SnakeMigration.Desktop.PauseFocusAndResize",
+      "state": "Success",
+      "warnings": 1,
+      "errors": 0
+    },
+    {
+      "fullTestPath": "SnakeMigration.Desktop.SettingsAndSave",
+      "state": "Success",
+      "warnings": 1,
+      "errors": 0
+    }
+  ],
+  "pause_button": "Clicked the on-screen Pause control in the exact archive, observed Paused, and resumed with Esc.",
+  "default_resize_command": "LogInit: Command Line:  -windowed -ResX=1280 -ResY=720 -log -NoSplash -NoZenAutoLaunch -NoAnalytics -seconds=640 -UserDir=C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\GemsVerification-r1/Portrait-Profile -abslog=C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\GemsVerification-r1/Portrait.log -ExecCmds=\"slomo 0.02\"",
+  "resize_steps": "On a 1280x720 landscape play window, start with Right then W, use Alt-Space and native Size, select Right and click near (605,716) in the observed game window. Package retains 16:9 and remains Playing. Godot accepted 600x800, paused and retained the 20x15 board.",
+  "default_resize_observed_outer_pixels": "598x368, with approximately 598x337 of game client area",
+  "default_resize_states": [
+    "[2026.11.30-12.59.35:814][  1]LogSnakeIntegration: Display: State=Title Score=0 Best=0 Perfect=0 NewBest=0",
+    "[2026.11.30-12.59.44:471][671]LogSnakeIntegration: Display: State=Ready Score=0 Best=0 Perfect=0 NewBest=0",
+    "[2026.11.30-12.59.44:546][685]LogSnakeIntegration: Display: State=Playing Score=0 Best=0 Perfect=0 NewBest=0",
+    "[2026.11.30-13.00.55:469][628]LogSnakeIntegration: Display: State=Dying Score=0 Best=0 Perfect=0 NewBest=0"
+  ],
+  "diagnosis": "Installed UE GameEngine.cpp defaults /Script/EngineSettings.GeneralProjectSettings bShouldWindowPreserveAspectRatio to true, and the Win64 WindowsApplication.cpp sizing handler applies the aspect ratio. The project has no override in DefaultGame.ini.",
+  "diagnostic_command": [
+    "C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\Win64Delivery\\r1-60f3084c\\Archive\\SnakeMigracaoTeste\\Binaries\\Win64\\SnakeMigracaoTeste.exe",
+    "-windowed",
+    "-ResX=1280",
+    "-ResY=720",
+    "-log",
+    "-NoSplash",
+    "-NoZenAutoLaunch",
+    "-NoAnalytics",
+    "-seconds=400",
+    "-UserDir=C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\GemsVerification-r1/Portrait-Diagnostic-Profile",
+    "-abslog=C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\GemsVerification-r1/Portrait-Diagnostic.log",
+    "-ExecCmds=\"slomo 0.02\"",
+    "-ini:Game:[/Script/EngineSettings.GeneralProjectSettings]:bShouldWindowPreserveAspectRatio=False"
+  ],
+  "diagnostic_resize_observed_outer_pixels": "598x752",
+  "diagnostic_resize_states": [
+    "[2026.11.30-13.01.06:123][  1]LogSnakeIntegration: Display: State=Title Score=0 Best=0 Perfect=0 NewBest=0",
+    "[2026.11.30-13.01.14:453][764]LogSnakeIntegration: Display: State=Ready Score=0 Best=0 Perfect=0 NewBest=0",
+    "[2026.11.30-13.01.14:514][777]LogSnakeIntegration: Display: State=Playing Score=0 Best=0 Perfect=0 NewBest=0",
+    "[2026.11.30-13.01.29:220][789]LogSnakeIntegration: Display: State=Paused Score=0 Best=0 Perfect=0 NewBest=0"
+  ],
+  "diagnostic_observation": "The one-launch configuration override disabled aspect preservation and the same native sizing actions paused a live run with the landscape grid intact. Diagnostic evidence does not describe the package defaults.",
+  "persistence": "Exact archive fresh and relaunch tests restore Best 10, music .35, sound effects .65 and no shake. The settings controls show their restored positions and unchecked shake after opening a copy of the verified save. A separate packaged Perfect tie saves Best 10 with NewBest=0.",
+  "persistence_launch": [
+    "LogInit: Command Line:  -windowed -ResX=1280 -ResY=720 -log -NoSplash -NoZenAutoLaunch -NoAnalytics -seconds=240 -UserDir=C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\GemsVerification-r1/Restore-UI-Profile -abslog=C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\GemsVerification-r1/Restore-UI.log",
+    "[2026.11.30-13.02.05:788][  1]LogSnakeIntegration: Display: State=Title Score=0 Best=10 Perfect=0 NewBest=0"
+  ],
+  "presentation": "Paired title, pause and portrait diagnostic show readable score and controls, checkerboard lawn and hedge. The active-window samples show the outlined snake sliding between positions. The source probe observed fruit pickup, a near miss, speed change and collision. A complete matched target playback for the timed effects, milestone and shake comparison is still needed.",
+  "audible": "Mixer instrumentation and controlled selection tests are available. There is no audible source-to-candidate listening comparison for cue timing, filtering or independent mute runs."
+}

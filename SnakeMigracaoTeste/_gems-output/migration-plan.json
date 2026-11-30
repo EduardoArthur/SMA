@@ -1,0 +1,307 @@
+{
+  "kind": "plan",
+  "validation_profile": "standard",
+  "revision": "r1",
+  "strategy": "Deliver the Snake game as a Win64 Development package in Unreal Engine 5.8.4. Implement deterministic game rules and the fixed-step run controller in native C++, keep the source tunables in explicit native configuration, present the game through native Slate, and drive audio and local persistence from the same run events. Use one project-owned empty level and a native GameMode to wire the pieces. Use Godot 4.7.2 and the accepted diagnosis as the source reference.",
+  "reference": {
+    "setup": "migration-setup.json",
+    "diagnosis": "migration-diagnosis.json",
+    "source_revision": "644268fb192e15843b5bd90866a215167c9eb469 (snake-godot tree fe66cec70c587551a305f39356346684114a0471) plus working-copy game/game.tscn, SHA-256 ae587557ca9248d593530bc893f6264fe43d38f2298c7a946889fcb8f62e7f1c",
+    "source_runtime": "Godot 4.7.2.stable.official.ed1daf0bf",
+    "target_runtime": "Unreal Engine 5.8.4, changelist 58902052",
+    "target_engine_root": "C:/Program Files/Epic Games/UE_5.8",
+    "target_project": "SnakeMigracaoTeste.uproject",
+    "build_environment": "Visual Studio 2022 Community x64 C++ tools and Windows SDK 10.0.22621.0 are installed. Build.bat, UnrealEditor-Cmd.exe and RunUAT.bat are available under the associated engine."
+  },
+  "decisions": [
+    {
+      "item": "Existing saves",
+      "proposal": "Start with a fresh Unreal SaveGame slot. Preserve best score and music, SFX and shake settings across Unreal sessions.",
+      "rationale": "The acceptance scenarios establish local persistence. Importing files from Godot's user profile would require a migration path and additional fixtures."
+    },
+    {
+      "item": "Randomness",
+      "proposal": "Require legal free-cell fruit spawns, repeatability within each seeded model, and matching outcomes for explicit fixture inputs.",
+      "rationale": "Godot and Unreal use different random generators. Controlled fruit placements make the rules comparable and repeatable."
+    },
+    {
+      "item": "Presentation and audio",
+      "proposal": "Require matching desktop states, layout landmarks, effects, cue order and settings behavior. Reuse the 14 checked-in generated audio clips. Review visual and audible output with side-by-side Windows captures and observations.",
+      "rationale": "Godot and Unreal use different drawing, font and audio pipelines. Exact game-state timings can be checked with a controlled clock. Audiovisual capture has no piloted numeric timing threshold for this revision."
+    },
+    {
+      "item": "Windows delivery",
+      "proposal": "Use a Win64 Development package with a repeatable reference fixture for the Perfect ending. Use keyboard and mouse as the desktop control scope.",
+      "rationale": "A Development build supports focused diagnostics and deterministic verification. Source Web export and mobile touch delivery are outside the confirmed platform."
+    }
+  ],
+  "technical_review": [
+    "The Engine Specialist verified the UE 5.8.4 Empty Level editor path and the non-partitioned LevelEditorSubsystem creation API. Save Content/Snake/Maps/SnakeDesktop.umap as a single project map. Leave World Settings GameMode Override clear so the configured native GameMode resolves at startup. Inspect for unexpected companion packages before finishing the attempt. The installed editor Python plugin can also be enabled for a single editor session with -EnablePlugins=PythonScriptPlugin and invoked through -ExecutePythonScript=<temporary script> to call LevelEditorSubsystem.new_level('/Game/Snake/Maps/SnakeDesktop', False). This optional editor-session command was reviewed in engine source. Execution remains part of the integration attempt.",
+    "The installed engine's BaseGame.ini and cook code use [/Script/UnrealEd.ProjectPackagingSettings] for MapsToCook and DirectoriesToAlwaysCook. Put both settings in project DefaultGame.ini. A fresh package launch without a map or game-mode override is the check for configuration and cook behavior.",
+    "The installed viewport and audio headers expose focus, resize and input handling APIs and audio component volume, pitch and low-pass controls. All 14 Unreal asset filenames match the source WAV inventory. Typed load, audio behavior and packaging are verification work."
+  ],
+  "units": [
+    {
+      "id": "rules",
+      "description": "Implement the grid model, tunables, step result and seeded fixture input. The model owns collision, growth, score, difficulty, milestones and board clear independently of rendering.",
+      "depends_on": [],
+      "paths": [
+        "Source/SnakeMigracaoTeste/Private/Snake/SnakeSimulation.h",
+        "Source/SnakeMigracaoTeste/Private/Snake/SnakeSimulation.cpp",
+        "Source/SnakeMigracaoTeste/Private/Snake/SnakeSimulationTests.cpp"
+      ],
+      "technical_checks": [
+        {
+          "id": "editor-build",
+          "procedure": "Run UE Engine/Build/BatchFiles/Build.bat SnakeMigracaoTesteEditor Win64 Development -Project=<absolute .uproject> -WaitMutex. Require exit 0."
+        },
+        {
+          "id": "model-fixtures",
+          "procedure": "After the editor build, run UnrealEditor-Cmd.exe <absolute .uproject> -unattended -nop4 -nosplash -nullrhi -nosound \"-ExecCmds=Automation RunTests SnakeMigration.Rules\" \"-TestExit=Automation Test Queue Empty\" -ReportExportPath=<fresh report directory>. Check the report contains the named tests and all passed. Port the diagnosed Godot cases for reset, reversal, collision, growth, near miss, full board, scoring, speed, milestones and repeatability."
+        }
+      ]
+    },
+    {
+      "id": "desktop",
+      "description": "Implement the desktop run controller, fixed-step accumulator, input and run-state entry points and Unreal SaveGame storage. Own the event interface used by the HUD and audio. Keep a controlled fixture entry point for Development verification of end states.",
+      "depends_on": [
+        "rules"
+      ],
+      "paths": [
+        "Source/SnakeMigracaoTeste/Private/Snake/SnakeDesktopController.h",
+        "Source/SnakeMigracaoTeste/Private/Snake/SnakeDesktopController.cpp",
+        "Source/SnakeMigracaoTeste/Private/Snake/SnakeSaveGame.h",
+        "Source/SnakeMigracaoTeste/Private/Snake/SnakeSaveGame.cpp",
+        "Source/SnakeMigracaoTeste/Private/Snake/SnakeDesktopTests.cpp",
+        "Source/SnakeMigracaoTeste/SnakeMigracaoTeste.Build.cs"
+      ],
+      "technical_checks": [
+        {
+          "id": "editor-build",
+          "procedure": "Run UE Engine/Build/BatchFiles/Build.bat SnakeMigracaoTesteEditor Win64 Development -Project=<absolute .uproject> -WaitMutex. Require exit 0."
+        },
+        {
+          "id": "desktop-fixtures",
+          "procedure": "After the editor build, run UnrealEditor-Cmd.exe <absolute .uproject> -unattended -nop4 -nosplash -nullrhi -nosound \"-ExecCmds=Automation RunTests SnakeMigration.Desktop\" \"-TestExit=Automation Test Queue Empty\" -ReportExportPath=<fresh report directory>. Check the report contains the named tests and all passed. Exercise input dispatch, buffered turns, catch-up cap, pause/focus/resize, Ready, death and retry timers, settings capture, and a save round trip using an isolated slot."
+        }
+      ]
+    },
+    {
+      "id": "presentation",
+      "description": "Implement the native HUD and Slate screen with responsive board layout, interpolated snake and fruit, overlays and interactive settings. Render the UI and effects from the controller state and events.",
+      "depends_on": [
+        "desktop"
+      ],
+      "paths": [
+        "Source/SnakeMigracaoTeste/Private/Snake/SnakeHud.h",
+        "Source/SnakeMigracaoTeste/Private/Snake/SnakeHud.cpp",
+        "Source/SnakeMigracaoTeste/Private/Snake/SSnakeScreen.h",
+        "Source/SnakeMigracaoTeste/Private/Snake/SSnakeScreen.cpp"
+      ],
+      "technical_checks": [
+        {
+          "id": "editor-build",
+          "procedure": "Run UE Engine/Build/BatchFiles/Build.bat SnakeMigracaoTesteEditor Win64 Development -Project=<absolute .uproject> -WaitMutex. Require exit 0. Check that viewport presentation compiles with the project's native modules. Exercise the widget and board in the integrated map check."
+        }
+      ]
+    },
+    {
+      "id": "audio",
+      "description": "Implement native music and SFX routing, four priority voices, the loop and filter, live volume changes and result-jingle precedence. Resolve the checked-in SoundWaves by package path and preserve their contents. Configure looping at playback if needed.",
+      "depends_on": [
+        "desktop"
+      ],
+      "paths": [
+        "Source/SnakeMigracaoTeste/Private/Snake/SnakeAudioPresenter.h",
+        "Source/SnakeMigracaoTeste/Private/Snake/SnakeAudioPresenter.cpp",
+        "Source/SnakeMigracaoTeste/Private/Snake/SnakeAudioTests.cpp",
+        "Content/Snake/Audio/jingle_game_over.uasset",
+        "Content/Snake/Audio/jingle_new_best.uasset",
+        "Content/Snake/Audio/jingle_perfect.uasset",
+        "Content/Snake/Audio/music_garden_loop.uasset",
+        "Content/Snake/Audio/sfx_bonk.uasset",
+        "Content/Snake/Audio/sfx_chomp_a.uasset",
+        "Content/Snake/Audio/sfx_chomp_b.uasset",
+        "Content/Snake/Audio/sfx_chomp_c.uasset",
+        "Content/Snake/Audio/sfx_gasp.uasset",
+        "Content/Snake/Audio/sfx_milestone.uasset",
+        "Content/Snake/Audio/sfx_pop.uasset",
+        "Content/Snake/Audio/sfx_slide_down.uasset",
+        "Content/Snake/Audio/sfx_speed_up.uasset",
+        "Content/Snake/Audio/sfx_ui_click.uasset"
+      ],
+      "read_only_paths": [
+        "Content/Snake/Audio/jingle_game_over.uasset",
+        "Content/Snake/Audio/jingle_new_best.uasset",
+        "Content/Snake/Audio/jingle_perfect.uasset",
+        "Content/Snake/Audio/music_garden_loop.uasset",
+        "Content/Snake/Audio/sfx_bonk.uasset",
+        "Content/Snake/Audio/sfx_chomp_a.uasset",
+        "Content/Snake/Audio/sfx_chomp_b.uasset",
+        "Content/Snake/Audio/sfx_chomp_c.uasset",
+        "Content/Snake/Audio/sfx_gasp.uasset",
+        "Content/Snake/Audio/sfx_milestone.uasset",
+        "Content/Snake/Audio/sfx_pop.uasset",
+        "Content/Snake/Audio/sfx_slide_down.uasset",
+        "Content/Snake/Audio/sfx_speed_up.uasset",
+        "Content/Snake/Audio/sfx_ui_click.uasset"
+      ],
+      "technical_checks": [
+        {
+          "id": "editor-build",
+          "procedure": "Run UE Engine/Build/BatchFiles/Build.bat SnakeMigracaoTesteEditor Win64 Development -Project=<absolute .uproject> -WaitMutex. Require exit 0."
+        },
+        {
+          "id": "audio-fixtures",
+          "procedure": "After the editor build, run UnrealEditor-Cmd.exe <absolute .uproject> -unattended -nop4 -nosplash -nullrhi -nosound \"-ExecCmds=Automation RunTests SnakeMigration.Audio\" \"-TestExit=Automation Test Queue Empty\" -ReportExportPath=<fresh report directory>. Check the report contains the named tests and all passed. Require all 14 exact package paths to resolve as USoundWave and verify cue selection, voice limits, bus volume logic and result precedence with deterministic inputs."
+        },
+        {
+          "id": "asset-inventory",
+          "procedure": "Write an output-relative mapping JSON with one source WAV path relative to ../snake-godot and one target uasset path relative to this project per clip. Use mode import. Run gems evidence assets <mapping>. Require all 14 mapped imports present and use the typed-load result as additional evidence. Compare available editor import source hashes with the corresponding WAV and record unavailable import metadata."
+        }
+      ]
+    },
+    {
+      "id": "integration",
+      "description": "Create a non-partitioned empty SnakeDesktop level with the Unreal Editor, wire the native controller, HUD and audio via the native GameMode, and configure the startup map and package inputs. Set GameDefaultMap and GlobalDefaultGameMode in DefaultEngine.ini. In DefaultGame.ini include the map in MapsToCook and /Game/Snake/Audio in DirectoriesToAlwaysCook.",
+      "depends_on": [
+        "presentation",
+        "audio"
+      ],
+      "paths": [
+        "Source/SnakeMigracaoTeste/Private/Snake/SnakeDesktopGameMode.h",
+        "Source/SnakeMigracaoTeste/Private/Snake/SnakeDesktopGameMode.cpp",
+        "Config/DefaultEngine.ini",
+        "Config/DefaultGame.ini",
+        "Content/Snake/Maps/SnakeDesktop.umap"
+      ],
+      "technical_checks": [
+        {
+          "id": "editor-build",
+          "procedure": "Run UE Engine/Build/BatchFiles/Build.bat SnakeMigracaoTesteEditor Win64 Development -Project=<absolute .uproject> -WaitMutex. Require exit 0."
+        },
+        {
+          "id": "configured-scene",
+          "procedure": "Create File > New Level > Empty Level, save as /Game/Snake/Maps/SnakeDesktop and leave World Settings GameMode Override clear. After build launch UnrealEditor.exe <absolute .uproject> -game -windowed -ResX=1280 -ResY=720 -log, omitting a positional map or game-mode override. Require the log to show the project map and native GameMode, then check Title, start, score display, pause and retry input, and audio binding. Verify the Development-only Perfect fixture can be selected explicitly and normal launch leaves it inactive."
+        }
+      ]
+    },
+    {
+      "id": "win64-delivery",
+      "description": "Create and smoke-test a fresh Windows Development package. Keep generated outputs under Saved and fingerprint the published package.",
+      "depends_on": [
+        "integration"
+      ],
+      "paths": [
+        "SnakeMigracaoTeste.uproject",
+        "Source/SnakeMigracaoTeste.Target.cs"
+      ],
+      "read_only_paths": [
+        "SnakeMigracaoTeste.uproject",
+        "Source/SnakeMigracaoTeste.Target.cs"
+      ],
+      "technical_checks": [
+        {
+          "id": "build-cook-stage",
+          "procedure": "Run Engine/Build/BatchFiles/RunUAT.bat BuildCookRun \"-project=<absolute .uproject>\" -noP4 -platform=Win64 -clientconfig=Development -build -cook -stage -pak -iostore -package -archive \"-archivedirectory=<fresh absolute Saved directory>\" -unattended. Require exit 0 and verify the archive executable, cooked startup map and audio packages in the staged content or cook inventory. Record the exact archive identity and windowed launch command. Record SHA-256 for the archived executable and package containers."
+        },
+        {
+          "id": "packaged-smoke",
+          "procedure": "Launch the archived executable with -windowed -ResX=1280 -ResY=720 -log and no map or game-mode override. Exercise title to play, score, Pause, Game Over, retry and save. Relaunch the same executable and check that saved best and settings are restored. Record the startup package, executable SHA-256, input steps and outcomes."
+        }
+      ]
+    }
+  ],
+  "criteria": [
+    {
+      "id": "grid-rules",
+      "phase": "verification",
+      "scenario": "rules-fixtures. Replay the Godot model suite and the matched Unreal fixtures using explicit body, fruit and direction inputs.",
+      "method": "Compare discrete step results and published tunables. Run each engine with its deterministic harness.",
+      "expected": "Landscape and portrait reset, valid turns, wall/body/vacating-tail outcomes, growth and +10 scoring, near-miss rules, 7 to 15 moves/sec ramp, milestones, complete-board behavior and valid repeatable fruit spawning agree.",
+      "required": true,
+      "tolerance": null,
+      "evidence": "Compact source and candidate test summaries with case outcomes and versions."
+    },
+    {
+      "id": "desktop-flow",
+      "phase": "verification",
+      "scenario": "win64-desktop. Start by click and by unbound key, start a separate run by direction, steer via arrows and WASD, use Esc/P and the Pause control, Alt-Tab, resize to portrait, collide and try early and normal retry.",
+      "method": "Reuse the deterministic controller timing tests and compare the state, board and UI observed at each stop in the source and packaged Windows run.",
+      "expected": "Title, Ready, Playing, Paused, Dying and Game Over progress as diagnosed. A direction input during Ready starts Playing immediately and the controlled clock checks the normal 1.0-second Ready, 1.2-second Dying and 0.5-second retry lock. Paused movement stays frozen. Focus or orientation change pauses an active run. The current grid is retained and the next run uses the new orientation.",
+      "required": true,
+      "tolerance": null,
+      "evidence": "Shared run summary, deterministic timing outcomes and compact screenshots or logs where a state change needs confirmation."
+    },
+    {
+      "id": "persistence",
+      "phase": "verification",
+      "scenario": "win64-desktop and its relaunch. On an isolated profile, open Settings from Title or Paused, set music to 0.35 and SFX to 0.65, disable shake, close, earn 10, finish and restart. Tie the best in a later fixture.",
+      "method": "Inspect displayed settings and actual local save results after closing Settings and relaunching. Check that the modal intercepts gameplay input and retain the best indicator outcome after the tie.",
+      "expected": "Defaults are best 0, music and SFX 0.8, shake on. The configured settings and best 10 survive relaunch. Only a strictly higher score shows NEW BEST. The overlay prevents underlying input.",
+      "required": true,
+      "tolerance": null,
+      "evidence": "Shared run summary and post-relaunch UI or save assertions."
+    },
+    {
+      "id": "presentation",
+      "phase": "verification",
+      "scenario": "win64-desktop. At 1280x720 and after portrait resize, inspect the title, board, fruit pickup, near-miss, pause and collision/end states.",
+      "method": "Compare source and candidate captures at named states, observe the motion/effects during playback, and review shake on/off separately.",
+      "expected": "The title, pause, score and settings remain readable over the garden board with its checkerboard lawn and hedge. The outlined snake slides between ticks and fruit reacts when the snake comes within three Manhattan cells. Fruit pickup, +10, near miss, milestone, speed, collision and opt-out of shake have their corresponding visual effects or state changes.",
+      "required": true,
+      "tolerance": null,
+      "evidence": "Representative paired stills and concise observations from moving playback."
+    },
+    {
+      "id": "audio-assets",
+      "phase": "verification",
+      "scenario": "audio-inventory and win64-desktop. Check all 14 approved clip bindings and packaged resolution.",
+      "method": "Review gems evidence assets output, typed loads and cook inventory. Confirm the runtime resolves the specific music, SFX variants and jingles from the package.",
+      "expected": "Every source clip has its intended installed SoundWave and the packaged app resolves all 14. The music source loops during sustained play.",
+      "required": true,
+      "tolerance": null,
+      "evidence": "Asset mapping result and compact typed-load and cook summary."
+    },
+    {
+      "id": "audio-behavior",
+      "phase": "verification",
+      "scenario": "win64-desktop. Listen from title to play, eat three fruit, trigger a near miss, pause, resume and collide. Repeat with music and SFX independently muted.",
+      "method": "Use audible Windows playback to compare cue order and state effects. Corroborate cue identity with the event log when useful.",
+      "expected": "Title and pause filter the music, run start resets the loop, fruit triggers chomp and pop, near miss gasps, the third fruit has a speed cue and pitch rise, collision silences music before bonk and slide, and a single ordinary or record jingle plays. Each mute affects its own audio group. Controlled audio checks cover four voice slots, at most two simultaneous copies of the same cue, and priority under contention.",
+      "required": true,
+      "tolerance": null,
+      "evidence": "Shared run cue observations and a representative playback excerpt or annotated cue log with audible confirmation."
+    },
+    {
+      "id": "perfect-ending",
+      "phase": "verification",
+      "scenario": "perfect-fixture. Use the controlled 3x1 case with head (1,0), tail (0,0), rightward movement and fruit (2,0). Exercise it with an empty best score so Perfect and new best coincide.",
+      "method": "Compare the deterministic step and the game-level effects, result display and audible jingle using the Development fixture.",
+      "expected": "The final fruit leaves no new fruit, ends the run directly, shows PERFECT and celebration, records the score, and plays the Perfect jingle once despite the simultaneous record.",
+      "required": true,
+      "tolerance": null,
+      "evidence": "Fixture result, end-screen capture and audible jingle observation."
+    },
+    {
+      "id": "win64-package",
+      "phase": "verification",
+      "scenario": "win64-desktop. Launch and relaunch the exact archived Win64 executable produced by the accepted delivery attempt.",
+      "method": "Verify package identity against the attempt, then review the launch, full loop and restart evidence for the configured startup map.",
+      "expected": "The package starts at SnakeDesktop without map or game-mode overrides, plays the core loop and restores its saved state on relaunch.",
+      "required": true,
+      "tolerance": null,
+      "evidence": "Executable and package container hashes, successful cook/stage/archive summary and shared packaged run manifest."
+    }
+  ],
+  "evidence_plan": {
+    "shared_executions": [
+      "rules-fixtures for the source and target rule checks",
+      "audio-inventory for asset coverage",
+      "win64-desktop for desktop flow, settings, presentation, audio and package launch/relaunch",
+      "perfect-fixture for board clear and the result presentation and audio"
+    ],
+    "retention": "Standard. Keep compact versioned summaries, results, representative captures and package identity. Place evidence under _gems-output and index files from the same execution with gems evidence bundle <id> --scenario <name> --revision r1 --candidate <identity> --file <relative paths>. Reuse evidence for the exact candidate across criteria.",
+    "timing": "Use a controlled clock for gameplay timers and tick boundaries. Assess audiovisual output by observed state and cue order. A later numerical audiovisual tolerance would require a synchronized source/candidate measurement pilot and revised approval."
+  }
+}

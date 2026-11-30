@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "sequence": 4,
+  "timestamp": "2026-11-29T23:28:10.584Z",
+  "phase": "planning",
+  "type": "phase-advanced",
+  "actor": "developer",
+  "next": "implementation",
+  "state": {
+    "phase": "implementation",
+    "attempts": [],
+    "approval": {
+      "revision": "r1",
+      "digest": "cbde87da14b5088df95c3a0c940deb2be2caedb3d1ed4793876faccd3a4ba58e",
+      "actor": "developer"
+    },
+    "diagnosis": {
+      "setup": "58d5769ef12964aa60ed1b8a82a2b9b793b083aca8bd2f5d56eb3c79f613203b",
+      "diagnosis": "d92cd4ce2c28bcd0ceaab459b0fe8a3d3cf47e1bcca25641eb6171d4664c29ee",
+      "source_revision": "644268fb192e15843b5bd90866a215167c9eb469 (snake-godot tree fe66cec70c587551a305f39356346684114a0471) plus working-copy game/game.tscn, SHA-256 ae587557ca9248d593530bc893f6264fe43d38f2298c7a946889fcb8f62e7f1c",
+      "validation_profile": "standard"
+    }
+  }
+}

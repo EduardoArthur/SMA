@@ -1,0 +1,47 @@
+{
+  "candidate_revision": "desktop-sha256-e7254695c79f3c52562810e9933f59fd9d2ed2a910de46e17727d19a9b23df8d",
+  "engine": "Unreal Engine 5.8.4 (58902052)",
+  "procedure": "Run UnrealEditor-Cmd.exe <absolute isolated project> -unattended -nop4 -nosplash -nullrhi -nosound -NoZenAutoLaunch -DDC-ForceMemoryCache -NoAnalytics -stdout -FullStdOutLogOutput -abslog=<workspace log> -ReportExportPath=<workspace report> with ExecCmds set to Automation RunTests SnakeMigration.Desktop and TestExit set to Automation Test Queue Empty.",
+  "exit_code": 0,
+  "passed": 6,
+  "tests": [
+    {
+      "fullTestPath": "SnakeMigration.Desktop.BufferedTurnsAndCatchUp",
+      "state": "Success",
+      "warnings": 1,
+      "errors": 0
+    },
+    {
+      "fullTestPath": "SnakeMigration.Desktop.DeathAndRetry",
+      "state": "Success",
+      "warnings": 1,
+      "errors": 0
+    },
+    {
+      "fullTestPath": "SnakeMigration.Desktop.InputAndReady",
+      "state": "Success",
+      "warnings": 2,
+      "errors": 0
+    },
+    {
+      "fullTestPath": "SnakeMigration.Desktop.NearMissCooldown",
+      "state": "Success",
+      "warnings": 1,
+      "errors": 0
+    },
+    {
+      "fullTestPath": "SnakeMigration.Desktop.PauseFocusAndResize",
+      "state": "Success",
+      "warnings": 1,
+      "errors": 0
+    },
+    {
+      "fullTestPath": "SnakeMigration.Desktop.SettingsAndSave",
+      "state": "Success",
+      "warnings": 1,
+      "errors": 0
+    }
+  ],
+  "save_coverage": "The fixture writes a unique SaveGame slot, loads it in a new controller, verifies settings and strict best-score behavior, and deletes the test slot.",
+  "coverage_limit": "Automation invokes the controller input, focus and resize entry points. OS event routing through a running map and package relaunch remain later checks."
+}

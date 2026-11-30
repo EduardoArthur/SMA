@@ -1,0 +1,41 @@
+{
+  "kind": "implementation",
+  "attempt_id": "78608390-e3b4-4e7c-a4d2-aebb36f16abf",
+  "plan_revision": "r1",
+  "unit_id": "audio",
+  "outcome": "passed",
+  "candidate_revision": "audio-sha256-340cb307f1e0d57a681b843dae131592d7ad591e9f1c792368ae6642f152de76",
+  "changed_paths": [
+    "Source/SnakeMigracaoTeste/Private/Snake/SnakeAudioPresenter.h",
+    "Source/SnakeMigracaoTeste/Private/Snake/SnakeAudioPresenter.cpp",
+    "Source/SnakeMigracaoTeste/Private/Snake/SnakeAudioTests.cpp"
+  ],
+  "technical_checks": [
+    {
+      "id": "editor-build",
+      "procedure": "Run UE 5.8.4 Build.bat SnakeMigracaoTesteEditor Win64 Development -Project=<absolute isolated project> -WaitMutex -NoHotReload -NoHotReloadFromIDE -NoUBA -UBADisableRemote -Log=<workspace log>. The copy matched the destination inputs by SHA-256.",
+      "outcome": "passed",
+      "evidence": [
+        "evidence/audio-78608390/build.json"
+      ]
+    },
+    {
+      "id": "audio-fixtures",
+      "procedure": "Run UnrealEditor-Cmd.exe <absolute isolated project> -unattended -nop4 -nosplash -nullrhi -nosound -NoZenAutoLaunch -DDC-ForceMemoryCache -NoAnalytics -stdout -FullStdOutLogOutput -abslog=<workspace log> -ReportExportPath=<workspace report> -SnakeAudioSourceRoot=<approved Godot source>. Set ExecCmds to Automation RunTests SnakeMigration.Audio and TestExit to Automation Test Queue Empty.",
+      "outcome": "passed",
+      "evidence": [
+        "evidence/audio-78608390/automation.json"
+      ]
+    },
+    {
+      "id": "asset-inventory",
+      "procedure": "Run gems evidence assets with the output-relative WAV-to-SoundWave import mapping. Cross-check each asset with an Unreal typed load and the source WAV MD5 in the asset import metadata. Verify that all SoundWave hashes equal the hashes recorded at attempt start.",
+      "outcome": "passed",
+      "evidence": [
+        "evidence/audio-78608390/asset-mapping.json",
+        "evidence/audio-78608390/asset-inventory.json",
+        "evidence/audio-78608390/automation.json"
+      ]
+    }
+  ]
+}

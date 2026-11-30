@@ -1,0 +1,45 @@
+{
+  "candidate_revision": "rules-sha256-2c0115b9bec389a2f8be93f4dd7b8c9339a8a1b4bcd8b13e4a9f3a284cd67a99",
+  "engine": "Unreal Engine 5.8.4 (58902052)",
+  "procedure": "Run UnrealEditor-Cmd.exe <absolute isolated project> -unattended -nop4 -nosplash -nullrhi -nosound -NoZenAutoLaunch -DDC-ForceMemoryCache -NoAnalytics -stdout -FullStdOutLogOutput -abslog=<workspace log> -ReportExportPath=<workspace report> with ExecCmds set to Automation RunTests SnakeMigration.Rules and TestExit set to Automation Test Queue Empty.",
+  "exit_code": 0,
+  "source_reference": {
+    "engine": "Godot 4.7.2",
+    "test": "res://tests/test_snake_model.gd",
+    "result": "ALL PASSED (49 checks)",
+    "evidence": "migration-diagnosis.json"
+  },
+  "tests": [
+    {
+      "fullTestPath": "SnakeMigration.Rules.GrowthAndProgression",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "fullTestPath": "SnakeMigration.Rules.Movement",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "fullTestPath": "SnakeMigration.Rules.NearMiss",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "fullTestPath": "SnakeMigration.Rules.Reset",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "fullTestPath": "SnakeMigration.Rules.SeededSpawn",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "startup_notes": "The initial automation launch stopped a shared Zen process and stalled trying to start a replacement. The successful retry disabled Zen auto-launch and used a memory cache. Editor startup diagnostics were separate from the reported SnakeMigration.Rules test results."
+}

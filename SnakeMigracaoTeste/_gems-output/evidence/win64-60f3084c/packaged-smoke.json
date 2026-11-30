@@ -1,0 +1,85 @@
+{
+  "runtime": "C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\Win64Delivery\\r1-60f3084c\\Archive\\SnakeMigracaoTeste\\Binaries\\Win64\\SnakeMigracaoTeste.exe",
+  "runtime_sha256": "250e160e6ddc280663d38179e333b1cf7a5c7dde96352232d96e4c0b6d8bd3ed",
+  "startup_map": "/Game/Snake/Maps/SnakeDesktop",
+  "game_mode": "SnakeDesktopGameMode",
+  "bound_soundwaves": 14,
+  "profile": "C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\Win64Delivery\\r1-60f3084c\\Smoke-Default\\Profile",
+  "title_screenshot": "C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\Win64Delivery\\r1-60f3084c\\Smoke-Default\\Profile\\Saved\\SnakeDesktop-Title.png",
+  "tests": [
+    {
+      "path": "SnakeMigration.Integration.ConfiguredScene",
+      "state": "Success",
+      "exit_code": 0,
+      "arguments": [
+        "-windowed",
+        "-ResX=1280",
+        "-ResY=720",
+        "-log",
+        "-NoSplash",
+        "-unattended",
+        "-NoZenAutoLaunch",
+        "-NoAnalytics",
+        "-seconds=180",
+        "-UserDir=C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\Win64Delivery\\r1-60f3084c\\Smoke-Default\\Profile",
+        "-abslog=C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\Win64Delivery\\r1-60f3084c\\Smoke-Default\\ConfiguredScene.log",
+        "-ReportExportPath=C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\Win64Delivery\\r1-60f3084c\\Smoke-Default\\ConfiguredScene-Report",
+        "-ExecCmds=\"Automation RunTests SnakeMigration.Integration.ConfiguredScene\"",
+        "-TestExit=\"Automation Test Queue Empty\""
+      ],
+      "log": "C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\Win64Delivery\\r1-60f3084c\\Smoke-Default\\ConfiguredScene.log",
+      "report": "C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\Win64Delivery\\r1-60f3084c\\Smoke-Default\\ConfiguredScene-Report\\index.json",
+      "platform": "Windows",
+      "renderer": "D3D12 (SM6)",
+      "render_mode": "D3D12_SM6",
+      "observed_states": [
+        "State=Title Score=0 Best=0 Perfect=0",
+        "State=Ready Score=0 Best=0",
+        "State=Playing Score=0 Best=0",
+        "State=Paused Score=10 Best=0",
+        "State=Dying Score=10 Best=0",
+        "State=GameOver Score=10 Best=10 Perfect=0 NewBest=1",
+        "State=Ready Score=0 Best=10"
+      ],
+      "save_file": "C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\Win64Delivery\\r1-60f3084c\\Smoke-Default\\Profile\\Saved\\SaveGames\\SnakeDesktop.sav",
+      "save_sha256": "55329a3cfe92ce65091930a3674e282ed62c6a23a246c55c5bc43ea087ab1609"
+    },
+    {
+      "path": "SnakeMigration.Integration.Restored",
+      "state": "Success",
+      "exit_code": 0,
+      "arguments": [
+        "-windowed",
+        "-ResX=1280",
+        "-ResY=720",
+        "-log",
+        "-NoSplash",
+        "-unattended",
+        "-NoZenAutoLaunch",
+        "-NoAnalytics",
+        "-seconds=180",
+        "-UserDir=C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\Win64Delivery\\r1-60f3084c\\Smoke-Default\\Profile",
+        "-abslog=C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\Win64Delivery\\r1-60f3084c\\Smoke-Default\\Restored.log",
+        "-ReportExportPath=C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\Win64Delivery\\r1-60f3084c\\Smoke-Default\\Restored-Report",
+        "-ExecCmds=\"Automation RunTests SnakeMigration.Integration.Restored\"",
+        "-TestExit=\"Automation Test Queue Empty\""
+      ],
+      "log": "C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\Win64Delivery\\r1-60f3084c\\Smoke-Default\\Restored.log",
+      "report": "C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\Win64Delivery\\r1-60f3084c\\Smoke-Default\\Restored-Report\\index.json",
+      "platform": "Windows",
+      "renderer": "D3D12 (SM6)",
+      "render_mode": "D3D12_SM6",
+      "observed_states": [
+        "State=Title Score=0 Best=10 Perfect=0"
+      ],
+      "save_file": "C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\Win64Delivery\\r1-60f3084c\\Smoke-Default\\Profile\\Saved\\SaveGames\\SnakeDesktop.sav",
+      "save_sha256": "55329a3cfe92ce65091930a3674e282ed62c6a23a246c55c5bc43ea087ab1609"
+    }
+  ],
+  "restored_settings": {
+    "best_score": 10,
+    "screen_shake": false,
+    "music_volume": 0.35,
+    "sound_effects_volume": 0.65
+  }
+}

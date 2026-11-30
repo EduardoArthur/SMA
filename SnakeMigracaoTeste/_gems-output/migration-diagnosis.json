@@ -1,0 +1,66 @@
+{
+  "kind": "diagnosis",
+  "source_revision": "644268fb192e15843b5bd90866a215167c9eb469 (snake-godot tree fe66cec70c587551a305f39356346684114a0471) plus working-copy game/game.tscn, SHA-256 ae587557ca9248d593530bc893f6264fe43d38f2298c7a946889fcb8f62e7f1c",
+  "scope": "Migrate the Snake Godot gameplay, desktop input, presentation, audio and local persistence to Unreal Engine 5.8.4 on Windows desktop using the Standard validation profile. The source project declares Godot 4.7. Diagnosis ran on Godot 4.7.2.stable.official.ed1daf0bf.",
+  "inventory": [
+    "Source paths in this report are relative to ../snake-godot. project.godot starts game/game.tscn with a 1280x720 canvas_items viewport, expand stretch and GL Compatibility. The Game Node2D owns Camera2D, BoardView with Juice/FruitView/SnakeView, InputHandler and the Screens CanvasLayer. Events, SaveData and AudioManager are autoloads. Scripts establish the signal connections. The working-copy scene diff updates resource and node identity metadata while preserving the hierarchy and script bindings.",
+    "game/game.gd owns Title, Ready, Playing, Paused, Dying and Game Over, the movement accumulator, and a two-entry planned-turn queue. It caps catch-up at two moves per render frame. game/snake_model.gd and game/step_result.gd own gameplay outcomes independently of rendering. config/game_config.gd and config/game_config.tres provide the defaults.",
+    "The model starts with three segments at grid center, facing right on a 20x15 landscape grid or up on a 15x20 portrait grid. Fruit spawns in a free cell and adds one segment and 10 points. Speed starts at 7 moves/sec and rises by 0.5 every three fruit to a cap of 15. Milestones occur at lengths 10, 25, 50 and 100. Turns cannot reverse the last planned direction. Entering a vacating tail cell is legal. Wall or body collision keeps the last in-bounds body position. A qualifying last-moment turn emits a near miss subject to a 1.5-second cooldown. Filling the board ends the run as Perfect.",
+    "game/input_handler.gd and project.godot route arrows or physical WASD, Esc/P, confirmation keys and mouse clicks. Title and Game Over accept unhandled key presses or a click. A direction input skips the one-second Ready delay. Focus loss pauses active play. Crossing landscape/portrait during play pauses and keeps the current run grid. The next run selects the new orientation.",
+    "ui/screens.gd builds the HUD, title, pause, results and settings UI. Settings opens from Title or Paused with O or its button, intercepts gameplay input, and adjusts music, SFX and shake. autoload/save_data.gd stores best and settings in user://save.cfg, with defaults of best 0, music and SFX 0.8 and shake on. A score must strictly exceed the stored best to record a new best. ui/fonts.gd optionally loads Fredoka and uses Godot's default font with the checked-in assets.",
+    "view/board_view.gd, view/snake_view.gd, view/fruit_view.gd, view/juice/ and config/palette.gd generate the board, snake, fruit, motion and effects. The procedural drawing and animation need equivalent Unreal presentation. The icon is icon.svg. The source includes a Web export preset in export_presets.cfg and swipe handling in game/input_handler.gd.",
+    "autoload/audio_manager.gd subscribes to Events and creates Music and SFX buses, a four-voice priority SFX pool and low-pass filtering. assets/audio/music and assets/audio/sfx hold 14 WAVs including the loop, three result jingles and three chomp variants. assets/audio/SOURCES.md and tools/generate_audio.ps1 document the generated placeholders. No third-party runtime plugin or font is required by the checked-in Godot project.",
+    "The Unreal destination at the recorded HEAD has a stock SnakeMigracaoTeste C++ module, OpenWorld as GameDefaultMap in Config/DefaultEngine.ini, default Enhanced Input classes without Snake action mappings in Config/DefaultInput.ini, and no project Snake map or Blueprint in Content. Content/Snake/Audio contains 14 corresponding named .uasset files. Ignored Saved outputs do not establish the behavior of the current project."
+  ],
+  "reference_scenarios": [
+    "Model rules (observed). Copy the effective source into a separate project directory, run Godot 4.7.2 with --headless --path <copy> --import, then run --headless --path <copy> --script res://tests/test_snake_model.gd. Exit 0 and ALL PASSED (49 checks) were observed. The suite covers grid reset, reversal, wall and tail collision, growth and score, near misses, full board, speed and milestones, and seeded fruit repeatability.",
+    "Desktop state and score flow (observed headlessly). At 1280x720 load game/game.tscn in the isolated copy. Press Z and then W. With fruit in the cell above the initial head, advance one movement tick. The snake turns up, grows to length four and shows Score: 10. Press P, advance one second and confirm no movement, then press Esc to resume. Put subsequent fruit off this column and advance north to the wall. Observe Dying at the last in-bounds cell, then Game Over and a new best after the 1.2-second delay. A retry is ignored immediately and works after the 0.5-second lock. The probe injected key events, set fruit positions and advanced controller time deterministically.",
+    "Settings and save (observed headlessly with isolated save path). Start with an empty save. Open O on Title, press W and confirm Title stays active. Set music to 0.35, SFX to 0.65, and disable shake. Close with Esc, finish a run with 10 points, then reload the save. The probe observed both volumes, shake and the best restoring from disk. For an end-to-end desktop check, repeat through actual slider and checkbox controls, relaunch the same isolated user profile and tie the best score to check that NEW BEST does not appear.",
+    "Presentation, focus and resize (expected from scene and scripts). Start the isolated desktop project at 1280x720 and capture Title, Ready, Play, Paused, Dying and Game Over. Steer toward the first fruit, watch +10 and the fruit burst, then turn on the last safe cell before the wall to trigger a near miss. Alt-Tab during play, resume, then resize to portrait during another active run. Expect movement to pause on focus loss and orientation change. The current grid stays fixed after resize and the next run starts on a portrait grid.",
+    "Audible sequencing (expected from autoload/audio_manager.gd). With both sliders above zero, listen from Title through Ready, play, three fruit, pause, resume and collision. Expect a low-pass title/pause loop, music restart on run start, chomp then pop, speed cue and increased pitch on the third fruit, silence before the bonk at about 0.30 seconds and slide cue at about 0.45 seconds, then a single result jingle. Repeat with the two volume sliders muted separately and shake disabled.",
+    "Perfect ending (model observed, controller and presentation expected). Use a 3x1 grid with head (1,0), tail (0,0), rightward movement and fruit (2,0), then take one neutral step. The model suite observed board_cleared and no remaining fruit. Use the same fixture in the main scene to check immediate Game Over, PERFECT, confetti and the Perfect jingle taking precedence over the record jingle."
+  ],
+  "coverage": [
+    {
+      "item": "Grid rules, scoring, progression and deterministic model fixtures",
+      "status": "supported",
+      "notes": "The independent model and configuration define the rules and the 49 source assertions passed on Godot 4.7.2. The Windows Unreal route can implement and test the same observable model outcomes."
+    },
+    {
+      "item": "Desktop controls, state flow and local persistence",
+      "status": "supported",
+      "notes": "The isolated scene probe passed 17 checks, covering synthetic keyboard dispatch, settings input capture, the score and pause/death/retry flow, and save reload. OS focus events, physical mouse input, window resizing and relaunch through the platform save path remain verification scenarios."
+    },
+    {
+      "item": "Board, animation, UI and effects",
+      "status": "supported",
+      "notes": "The Godot drawing, layout and effects are scripted and inspectable. They can be recreated in Unreal. Headless checks established HUD text and state changes. Visual appearance, interpolation and resize behavior still need graphical capture."
+    },
+    {
+      "item": "Source audio files and event routing",
+      "status": "supported",
+      "notes": "All 14 WAVs and source routing are present and the fresh Godot import processed the WAVs. The Unreal project has 14 matching asset names. Audible output needs a desktop run."
+    },
+    {
+      "item": "Unreal audio import properties, perceptual parity and packaged behavior",
+      "status": "unknown",
+      "notes": "The destination asset files were inventoried by name. SoundWave import and looping metadata, visual and audio tolerances, and behavior in a new Windows package have no runtime evidence in this diagnosis."
+    },
+    {
+      "item": "Godot Web export and mobile touch delivery",
+      "status": "unsupported",
+      "notes": "The confirmed migration targets Windows desktop. Browser export, browser storage and mobile touch certification are outside this delivery scope."
+    }
+  ],
+  "evidence": [
+    "The runtime copy used the current files enumerated by git ls-files, including the dirty game scene. Source status and the scene hash were checked against the recorded snapshot.",
+    "Diagnosis logs under destination Saved/GemsDiagnosis-3bb39c30 are import.log, model.log and scene-probe.log. The headless import exited 0 after processing the source resources. The model suite exited 0 with 49 checks and the scene probe exited 0 with 17 checks.",
+    "The probe changed only the copy's SaveData path constant to point to an isolated workspace file for the test and restored the copied script afterward. The Windows sandbox produced a root certificate store diagnostic. The scene probe reported Godot object and resource cleanup diagnostics at exit. Headless results do not establish normal GUI shutdown or rendered and audible parity."
+  ],
+  "open_questions": [
+    "Should Unreal import existing Godot save.cfg data or only preserve the best and settings from the first Unreal session onward?",
+    "Should equivalence require matching the same seeded sequence across engines or matching spawn rules and repeatability within each engine?",
+    "What visual and audible tolerances should the plan use, and should it preserve the checked-in placeholder audio exactly?"
+  ],
+  "blockers": []
+}

@@ -1,0 +1,20 @@
+{
+  "candidate_revision": "rules-sha256-2c0115b9bec389a2f8be93f4dd7b8c9339a8a1b4bcd8b13e4a9f3a284cd67a99",
+  "target": "SnakeMigracaoTesteEditor Win64 Development",
+  "engine": "Unreal Engine 5.8.4 (58902052)",
+  "compiler": "Visual Studio MSVC 14.44.35229",
+  "sdk": "Windows 10.0.22621.0 SDK",
+  "procedure": "Run UE 5.8.4 Build.bat SnakeMigracaoTesteEditor Win64 Development -Project=<absolute isolated project> -WaitMutex -NoHotReload -NoHotReloadFromIDE -NoUBA -UBADisableRemote -Log=<workspace log>. The three approved source files match the workspace by SHA-256.",
+  "exit_code": 0,
+  "result": "Succeeded",
+  "compiled": [
+    "SnakeSimulation.cpp",
+    "SnakeSimulationTests.cpp"
+  ],
+  "editor_module_sha256": "99d11af956ffb11bb0ef509702c96e468876df679723280995201ca0f77c9339",
+  "source_files_sha256": {
+    "Source/SnakeMigracaoTeste/Private/Snake/SnakeSimulation.cpp": "9f6fe6e4cc6c3d5fb108e0c2b184fe701d9c1195d1232342b286da186e0eaaab",
+    "Source/SnakeMigracaoTeste/Private/Snake/SnakeSimulation.h": "ea5ffd2ddace4c4d4da14bb9886740eca7945c60435e45e6f99904ed969642ac",
+    "Source/SnakeMigracaoTeste/Private/Snake/SnakeSimulationTests.cpp": "682adbec3f54ae69a7f3abb0ae2dc083cd2606b51c0fbf481636ed39fa2dc1c6"
+  }
+}

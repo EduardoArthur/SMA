@@ -1,0 +1,51 @@
+{
+  "candidate_revision": "audio-sha256-340cb307f1e0d57a681b843dae131592d7ad591e9f1c792368ae6642f152de76",
+  "engine": "Unreal Engine 5.8.4 (58902052)",
+  "procedure": "Run UnrealEditor-Cmd.exe <absolute isolated project> -unattended -nop4 -nosplash -nullrhi -nosound -NoZenAutoLaunch -DDC-ForceMemoryCache -NoAnalytics -stdout -FullStdOutLogOutput -abslog=<workspace log> -ReportExportPath=<workspace report> -SnakeAudioSourceRoot=<approved Godot source>. Set ExecCmds to Automation RunTests SnakeMigration.Audio and TestExit to Automation Test Queue Empty.",
+  "exit_code": 0,
+  "tests": [
+    {
+      "fullTestPath": "SnakeMigration.Audio.AssetBindings",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "fullTestPath": "SnakeMigration.Audio.CueSelection",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "fullTestPath": "SnakeMigration.Audio.MixAndResult",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "fullTestPath": "SnakeMigration.Audio.VoicePool",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "loaded_soundwaves": [
+    "jingle_game_over",
+    "jingle_new_best",
+    "jingle_perfect",
+    "music_garden_loop",
+    "sfx_bonk",
+    "sfx_chomp_a",
+    "sfx_chomp_b",
+    "sfx_chomp_c",
+    "sfx_gasp",
+    "sfx_milestone",
+    "sfx_pop",
+    "sfx_slide_down",
+    "sfx_speed_up",
+    "sfx_ui_click"
+  ],
+  "source_import_md5_matches": 14,
+  "unavailable_import_hashes": 0,
+  "notes": "This was a headless logic and imported asset check. Audible playback, the configured startup map and packaged asset resolution are later checks."
+}

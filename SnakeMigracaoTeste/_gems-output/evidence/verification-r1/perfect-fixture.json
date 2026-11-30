@@ -1,0 +1,82 @@
+{
+  "environment": {
+    "os": "Windows 10 22H2 (19045.6466)",
+    "source": "Godot 4.7.2.stable.official.ed1daf0bf with OpenGL Compatibility",
+    "target": "Unreal Engine 5.8.4 (CL 58902052), Win64 Development, D3D12 SM6",
+    "gpu": "AMD Radeon RX 7600"
+  },
+  "candidate_revision": "win64-sha256-7f3b59a2d3fcaaab207368eba4f838237c1373da77abccc1f114ddf7a3467da2",
+  "source_revision": "644268fb192e15843b5bd90866a215167c9eb469 (snake-godot tree fe66cec70c587551a305f39356346684114a0471) plus working-copy game/game.tscn, SHA-256 ae587557ca9248d593530bc893f6264fe43d38f2298c7a946889fcb8f62e7f1c",
+  "source_probe_path": "C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\GemsVerification-r1\\GodotVerify.gd",
+  "fixture": "3x1, head (1,0), tail (0,0), direction right, fruit (2,0), initial best 0",
+  "source_result": [
+    "PASS fresh Perfect best score",
+    "Perfect state/body/fruit: 5 [(2, 0), (1, 0), (0, 0)] (-1, -1)",
+    "PASS 3x1 board clear goes directly to Perfect and new best",
+    "PASS no replacement fruit and best is 10",
+    "PASS captured Godot-Perfect",
+    "GAMEPLAY SIGNALS: [\"fruit_eaten\", \"board_cleared\"]",
+    "GODOT VERIFY: 4/4 passed"
+  ],
+  "archive_command": [
+    "C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\Win64Delivery\\r1-60f3084c\\Archive\\SnakeMigracaoTeste\\Binaries\\Win64\\SnakeMigracaoTeste.exe",
+    "-windowed",
+    "-ResX=1280",
+    "-ResY=720",
+    "-log",
+    "-NoSplash",
+    "-unattended",
+    "-NoZenAutoLaunch",
+    "-NoAnalytics",
+    "-seconds=100",
+    "-SnakeReference=Perfect",
+    "-UserDir=C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\GemsVerification-r1/Perfect-Capture-Profile",
+    "-abslog=C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\GemsVerification-r1/Perfect-Capture.log",
+    "-ReportExportPath=C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\GemsVerification-r1/Perfect-Capture-Report",
+    "-ExecCmds=\"Automation RunTests SnakeMigration.Integration.Perfect\"",
+    "-TestExit=\"Automation Test Queue Empty\""
+  ],
+  "archive_result": [
+    "[2026.11.30-13.03.23:759][ 19]LogSnakeIntegration: Display: State=GameOver Score=10 Best=10 Perfect=1 NewBest=1",
+    "[2026.11.30-13.03.28:730][126]LogAutomationController: Display: Test Completed. Result={Success} Name={Perfect} Path={SnakeMigration.Integration.Perfect}"
+  ],
+  "tie_command": [
+    "C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\Win64Delivery\\r1-60f3084c\\Archive\\SnakeMigracaoTeste\\Binaries\\Win64\\SnakeMigracaoTeste.exe",
+    "-windowed",
+    "-ResX=1280",
+    "-ResY=720",
+    "-log",
+    "-NoSplash",
+    "-unattended",
+    "-NoZenAutoLaunch",
+    "-NoAnalytics",
+    "-seconds=100",
+    "-SnakeReference=Perfect",
+    "-UserDir=C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\GemsVerification-r1/Perfect-Profile",
+    "-abslog=C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\GemsVerification-r1/Perfect-Tie.log",
+    "-ReportExportPath=C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\GemsVerification-r1/Perfect-Tie-Report",
+    "-ExecCmds=\"Automation RunTests SnakeMigration.Integration.Perfect\"",
+    "-TestExit=\"Automation Test Queue Empty\""
+  ],
+  "tie_result": [
+    "[2026.11.30-13.02.40:684][ 15]LogSnakeIntegration: Display: State=GameOver Score=10 Best=10 Perfect=1 NewBest=0",
+    "[2026.11.30-13.02.45:666][138]LogAutomationController: Display: Test Completed. Result={Success} Name={Perfect} Path={SnakeMigration.Integration.Perfect}"
+  ],
+  "visual_and_wave_diagnostic": [
+    "C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\Win64Delivery\\r1-60f3084c\\Archive\\SnakeMigracaoTeste\\Binaries\\Win64\\SnakeMigracaoTeste.exe",
+    "-windowed",
+    "-ResX=1280",
+    "-ResY=720",
+    "-log",
+    "-NoSplash",
+    "-NoZenAutoLaunch",
+    "-NoAnalytics",
+    "-forcelogflush",
+    "-seconds=65",
+    "-SnakeReference=Perfect",
+    "-UserDir=C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\GemsVerification-r1/Perfect-Celebration-Profile",
+    "-abslog=C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\GemsVerification-r1/Perfect-Celebration.log",
+    "-ExecCmds=\"slomo 0.01,au.Debug.SoundWaves 1\""
+  ],
+  "observations": "Both render PERFECT!, NEW BEST!, score 10 and confetti on first clear. The archive tie displays PERFECT! without NEW BEST! The packaged mixer showed one active jingle_perfect wave and no record jingle at the transition. The approved audible comparison remains unobserved."
+}

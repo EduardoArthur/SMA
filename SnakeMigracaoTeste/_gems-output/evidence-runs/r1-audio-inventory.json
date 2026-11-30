@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "scenario": "audio-inventory",
+  "plan_revision": "r1",
+  "candidate_revision": "win64-sha256-7f3b59a2d3fcaaab207368eba4f838237c1373da77abccc1f114ddf7a3467da2",
+  "files": [
+    {
+      "path": "evidence/verification-r1/audio-inventory.json",
+      "digest": "94d7ada1df9ffd5f0febbba82ae60d478ee57713f0c189870da0831c02332d8f"
+    },
+    {
+      "path": "evidence/verification-r1/Win64-Music-Wave-Start.jpg",
+      "digest": "828c5edf81d83c414d999f0f5143c7829fc710b76f66dc359e0f25c1b561c1a4"
+    },
+    {
+      "path": "evidence/verification-r1/Win64-Music-Wave-Loop.jpg",
+      "digest": "9157b51aacf986414b25b3bbddf12601774d4f2477c690328a1ae71e4cdcd951"
+    },
+    {
+      "path": "evidence/audio-78608390/automation.json",
+      "digest": "d0f637ca9e508b34033cb92701bc843626f4dce06ef2d6a640d6b8d23458a2eb"
+    }
+  ]
+}

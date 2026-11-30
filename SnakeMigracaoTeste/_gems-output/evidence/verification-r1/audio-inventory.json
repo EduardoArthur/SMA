@@ -1,0 +1,210 @@
+{
+  "environment": {
+    "os": "Windows 10 22H2 (19045.6466)",
+    "source": "Godot 4.7.2.stable.official.ed1daf0bf with OpenGL Compatibility",
+    "target": "Unreal Engine 5.8.4 (CL 58902052), Win64 Development, D3D12 SM6",
+    "gpu": "AMD Radeon RX 7600"
+  },
+  "candidate_revision": "win64-sha256-7f3b59a2d3fcaaab207368eba4f838237c1373da77abccc1f114ddf7a3467da2",
+  "mapping_file": "evidence/audio-78608390/asset-mapping.json",
+  "mapping_results": [
+    {
+      "source": "assets/audio/music/jingle_game_over.wav",
+      "target": "Content/Snake/Audio/jingle_game_over.uasset",
+      "mode": "import",
+      "source_digest": "d6bb3a4a094d92b8588664c4734da29f878edae5c2a1afd633d7cacb5419d2a5",
+      "target_digest": "607a18d694450e34c79a3d709e88af7aa168ff96ac33acdb5fe37bcd16b5f1d9",
+      "result": "present"
+    },
+    {
+      "source": "assets/audio/music/jingle_new_best.wav",
+      "target": "Content/Snake/Audio/jingle_new_best.uasset",
+      "mode": "import",
+      "source_digest": "600c9a893c59adefcf87292e66f8eabea3a4050780a5d0d10bd6b43f7e04c072",
+      "target_digest": "669828af2fed35a77f4e5847022ccbdddc2937022c043268928219e144a55bfa",
+      "result": "present"
+    },
+    {
+      "source": "assets/audio/music/jingle_perfect.wav",
+      "target": "Content/Snake/Audio/jingle_perfect.uasset",
+      "mode": "import",
+      "source_digest": "bab7384b80c5bbafae9739ab61aab8e8af4a373822147cc275632e1faa16f93f",
+      "target_digest": "3a9caf3ca09539af07b0d80d0d00e76f487a1cd1f32202004fb1d3c20cfe91ab",
+      "result": "present"
+    },
+    {
+      "source": "assets/audio/music/music_garden_loop.wav",
+      "target": "Content/Snake/Audio/music_garden_loop.uasset",
+      "mode": "import",
+      "source_digest": "912f625b4e225064119c73bc253b2dfa1e3ba184affc5e0cce75276994399117",
+      "target_digest": "052911edd92f5fd798323590a298b2d2dc886c0481f1d4f2eb2968ca96360f43",
+      "result": "present"
+    },
+    {
+      "source": "assets/audio/sfx/sfx_bonk.wav",
+      "target": "Content/Snake/Audio/sfx_bonk.uasset",
+      "mode": "import",
+      "source_digest": "a62b8146bed22f6c5ac5afac836187bc175b58c2c0f1c8aa39fbe5b8f3647c67",
+      "target_digest": "6f7a665f7f2c6aef65e610d3a0b287243190153325d7f5a27a8551a8a75134ab",
+      "result": "present"
+    },
+    {
+      "source": "assets/audio/sfx/sfx_chomp_a.wav",
+      "target": "Content/Snake/Audio/sfx_chomp_a.uasset",
+      "mode": "import",
+      "source_digest": "6afc8c927f3aecc1b0524376964517355342033d804b32933e03619bb9f9a38c",
+      "target_digest": "3a703d7481a9b61519e2e1f9a4edb70f43fc84be142487ed088aa11067aa879b",
+      "result": "present"
+    },
+    {
+      "source": "assets/audio/sfx/sfx_chomp_b.wav",
+      "target": "Content/Snake/Audio/sfx_chomp_b.uasset",
+      "mode": "import",
+      "source_digest": "87746d5e64b9888721830e0db2d060e7c78545f5bdf9bf837f65b126e79cb838",
+      "target_digest": "a796de60653e59f6790e8041c5d8a40c4068946c506433da7ace76eb6f67ad35",
+      "result": "present"
+    },
+    {
+      "source": "assets/audio/sfx/sfx_chomp_c.wav",
+      "target": "Content/Snake/Audio/sfx_chomp_c.uasset",
+      "mode": "import",
+      "source_digest": "6792488fc331968a4bff55dd1f8c1a3aa7141dd1b665a5b45133b17532891e47",
+      "target_digest": "0c05fe36150670843004b0d704543be38018c7b0c265b72e7b79469338af185b",
+      "result": "present"
+    },
+    {
+      "source": "assets/audio/sfx/sfx_gasp.wav",
+      "target": "Content/Snake/Audio/sfx_gasp.uasset",
+      "mode": "import",
+      "source_digest": "bda4c6f25cd08591c9be0015b9aa663f24b7d655ed241d1ffe9d2e67ddd77cd7",
+      "target_digest": "6f7265144618ef367b7519dface9d08a1a8636550a7ad0c148f0846e116e85b5",
+      "result": "present"
+    },
+    {
+      "source": "assets/audio/sfx/sfx_milestone.wav",
+      "target": "Content/Snake/Audio/sfx_milestone.uasset",
+      "mode": "import",
+      "source_digest": "41f6ed3b6ef306ee775f00a7fd2026bab91891959740725c190b2322d0a3c4f8",
+      "target_digest": "15d39d3fa7e73bd5fee70bed44a74c09ad7187692c989aa44c5e758b6ce46afd",
+      "result": "present"
+    },
+    {
+      "source": "assets/audio/sfx/sfx_pop.wav",
+      "target": "Content/Snake/Audio/sfx_pop.uasset",
+      "mode": "import",
+      "source_digest": "19ad3cf71623bec2455cb93b8899d0eff1df29f230228c454daded657e9d19aa",
+      "target_digest": "d8747c45b43fd618cf6cfd6284c2bfc2dd34d69d5c3b340405bff09e463b410c",
+      "result": "present"
+    },
+    {
+      "source": "assets/audio/sfx/sfx_slide_down.wav",
+      "target": "Content/Snake/Audio/sfx_slide_down.uasset",
+      "mode": "import",
+      "source_digest": "873122a12b6a86008c498270ecde4e44f9ce0ffa6aca8a8601d594a8851ccd4d",
+      "target_digest": "f50415de778cd6f597b9f4dfbac5d19baa60115f9970e8232f9b40082beb28fe",
+      "result": "present"
+    },
+    {
+      "source": "assets/audio/sfx/sfx_speed_up.wav",
+      "target": "Content/Snake/Audio/sfx_speed_up.uasset",
+      "mode": "import",
+      "source_digest": "4fb8d2e8a5ba074f5ffa7287944df40e63aeb43d64c93d0a27c469a84154f3a9",
+      "target_digest": "0d7ef7499069a5e7a96b1650f41809d2e81e9b4c77b652a4bf43059a97eb3f7d",
+      "result": "present"
+    },
+    {
+      "source": "assets/audio/sfx/sfx_ui_click.wav",
+      "target": "Content/Snake/Audio/sfx_ui_click.uasset",
+      "mode": "import",
+      "source_digest": "6816ae1c326e7518a5669ad972b9e081d51d2111d1e7fa9d9f77376431806b3a",
+      "target_digest": "a326426159cef5438b7345df50497b9878314c3fe48f44ceaa5b99fa2695e457",
+      "result": "present"
+    }
+  ],
+  "editor_command": [
+    "C:/Program Files/Epic Games/UE_5.8/Engine/Binaries/Win64/UnrealEditor-Cmd.exe",
+    "C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\GemsRules-d05d9873\\Project\\SnakeMigracaoTeste.uproject",
+    "-unattended",
+    "-nop4",
+    "-nosplash",
+    "-nullrhi",
+    "-nosound",
+    "-NoZenAutoLaunch",
+    "-DDC-ForceMemoryCache",
+    "-NoAnalytics",
+    "-seconds=120",
+    "-UserDir=C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\GemsVerification-r1/Editor-Profile",
+    "-abslog=C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\GemsVerification-r1/Editor-Verification.log",
+    "-ReportExportPath=C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\GemsVerification-r1/Editor-Report",
+    "-SnakeAudioSourceRoot=C:\\Users\\Edu\\IdeaProjects\\SMA\\snake-godot",
+    "-ExecCmds=\"Automation RunTests SnakeMigration\"",
+    "-TestExit=\"Automation Test Queue Empty\""
+  ],
+  "editor_audio_tests": [
+    {
+      "fullTestPath": "SnakeMigration.Audio.AssetBindings",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "fullTestPath": "SnakeMigration.Audio.CueSelection",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "fullTestPath": "SnakeMigration.Audio.MixAndResult",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "fullTestPath": "SnakeMigration.Audio.VoicePool",
+      "state": "Success",
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "archived_wave_packages": [
+    "../../../SnakeMigracaoTeste/Content/Snake/Audio/jingle_game_over.uasset",
+    "../../../SnakeMigracaoTeste/Content/Snake/Audio/jingle_new_best.uasset",
+    "../../../SnakeMigracaoTeste/Content/Snake/Audio/jingle_perfect.uasset",
+    "../../../SnakeMigracaoTeste/Content/Snake/Audio/music_garden_loop.uasset",
+    "../../../SnakeMigracaoTeste/Content/Snake/Audio/sfx_bonk.uasset",
+    "../../../SnakeMigracaoTeste/Content/Snake/Audio/sfx_chomp_a.uasset",
+    "../../../SnakeMigracaoTeste/Content/Snake/Audio/sfx_chomp_b.uasset",
+    "../../../SnakeMigracaoTeste/Content/Snake/Audio/sfx_chomp_c.uasset",
+    "../../../SnakeMigracaoTeste/Content/Snake/Audio/sfx_gasp.uasset",
+    "../../../SnakeMigracaoTeste/Content/Snake/Audio/sfx_milestone.uasset",
+    "../../../SnakeMigracaoTeste/Content/Snake/Audio/sfx_pop.uasset",
+    "../../../SnakeMigracaoTeste/Content/Snake/Audio/sfx_slide_down.uasset",
+    "../../../SnakeMigracaoTeste/Content/Snake/Audio/sfx_speed_up.uasset",
+    "../../../SnakeMigracaoTeste/Content/Snake/Audio/sfx_ui_click.uasset"
+  ],
+  "startup_binding_count": 14,
+  "music_diagnostic_command": [
+    "C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\Win64Delivery\\r1-60f3084c\\Archive\\SnakeMigracaoTeste\\Binaries\\Win64\\SnakeMigracaoTeste.exe",
+    "-windowed",
+    "-ResX=1280",
+    "-ResY=720",
+    "-log",
+    "-NoSplash",
+    "-NoZenAutoLaunch",
+    "-NoAnalytics",
+    "-forcelogflush",
+    "-seconds=130",
+    "-UserDir=C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\GemsVerification-r1/Music-Profile",
+    "-abslog=C:\\Users\\Edu\\IdeaProjects\\SMA\\SnakeMigracaoTeste\\Saved\\GemsVerification-r1/Music.log",
+    "-ExecCmds=\"slomo 0.012,au.Debug.SoundWaves 1\""
+  ],
+  "music_diagnostic_state": [
+    "[2026.11.30-13.05.39:604][ 38]LogSnakeIntegration: Display: State=Title Score=0 Best=0 Perfect=0 NewBest=0",
+    "[2026.11.30-13.05.39:637][ 44]LogSnakeIntegration: Display: Audio bound: 14 SoundWaves",
+    "[2026.11.30-13.06.17:021][989]LogSnakeIntegration: Display: State=Ready Score=0 Best=0 Perfect=0 NewBest=0",
+    "[2026.11.30-13.06.17:078][  0]LogSnakeIntegration: Display: State=Playing Score=0 Best=0 Perfect=0 NewBest=0"
+  ],
+  "elapsed_playing_seconds": 32.625,
+  "source_clip_duration_seconds": 29.09,
+  "loop_observation": "Native active-wave view identified music_garden_loop near start and again after 32.625 real seconds in the same active run. World simulation was slowed to keep the snake clear of a wall. The game remained Playing, and no cue restart occurred during the observed period."
+}

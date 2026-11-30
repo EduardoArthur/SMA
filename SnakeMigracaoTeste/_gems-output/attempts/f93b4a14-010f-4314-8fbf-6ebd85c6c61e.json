@@ -1,0 +1,24 @@
+{
+  "kind": "implementation",
+  "attempt_id": "f93b4a14-010f-4314-8fbf-6ebd85c6c61e",
+  "plan_revision": "r1",
+  "unit_id": "presentation",
+  "outcome": "passed",
+  "candidate_revision": "presentation-sha256-7e64e088144ac8343344a36c4e27901fa672a8e1656eaaf032c0663f24bd150b",
+  "changed_paths": [
+    "Source/SnakeMigracaoTeste/Private/Snake/SnakeHud.h",
+    "Source/SnakeMigracaoTeste/Private/Snake/SnakeHud.cpp",
+    "Source/SnakeMigracaoTeste/Private/Snake/SSnakeScreen.h",
+    "Source/SnakeMigracaoTeste/Private/Snake/SSnakeScreen.cpp"
+  ],
+  "technical_checks": [
+    {
+      "id": "editor-build",
+      "procedure": "Run UE 5.8.4 Build.bat SnakeMigracaoTesteEditor Win64 Development -Project=<absolute isolated project> -WaitMutex -NoHotReload -NoHotReloadFromIDE -NoUBA -UBADisableRemote -Log=<workspace log>. The approved Presentation, Desktop and Rules source files match the copies by SHA-256.",
+      "outcome": "passed",
+      "evidence": [
+        "evidence/presentation-f93b4a14/build.json"
+      ]
+    }
+  ]
+}

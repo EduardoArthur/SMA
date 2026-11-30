@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "scenario": "rules-fixtures",
+  "plan_revision": "r1",
+  "candidate_revision": "win64-sha256-7f3b59a2d3fcaaab207368eba4f838237c1373da77abccc1f114ddf7a3467da2",
+  "files": [
+    {
+      "path": "evidence/verification-r1/rules-fixtures.json",
+      "digest": "2694097b3af2b9916add5136d13afb22cd453757b9535775e7b1adfbac13c27c"
+    }
+  ]
+}

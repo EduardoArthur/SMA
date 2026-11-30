@@ -1,0 +1,34 @@
+{
+  "kind": "implementation",
+  "attempt_id": "79d70b60-fbf8-40c1-ad6d-c6ac0965bfd6",
+  "plan_revision": "r1",
+  "unit_id": "desktop",
+  "outcome": "passed",
+  "candidate_revision": "desktop-sha256-e7254695c79f3c52562810e9933f59fd9d2ed2a910de46e17727d19a9b23df8d",
+  "changed_paths": [
+    "Source/SnakeMigracaoTeste/Private/Snake/SnakeDesktopController.h",
+    "Source/SnakeMigracaoTeste/Private/Snake/SnakeDesktopController.cpp",
+    "Source/SnakeMigracaoTeste/Private/Snake/SnakeSaveGame.h",
+    "Source/SnakeMigracaoTeste/Private/Snake/SnakeSaveGame.cpp",
+    "Source/SnakeMigracaoTeste/Private/Snake/SnakeDesktopTests.cpp",
+    "Source/SnakeMigracaoTeste/SnakeMigracaoTeste.Build.cs"
+  ],
+  "technical_checks": [
+    {
+      "id": "editor-build",
+      "procedure": "Run UE 5.8.4 Build.bat SnakeMigracaoTesteEditor Win64 Development -Project=<absolute isolated project> -WaitMutex -NoHotReload -NoHotReloadFromIDE -NoUBA -UBADisableRemote -Log=<workspace log>. The isolated project source, configs and content matched the workspace by SHA-256.",
+      "outcome": "passed",
+      "evidence": [
+        "evidence/desktop-79d70b60/build.json"
+      ]
+    },
+    {
+      "id": "desktop-fixtures",
+      "procedure": "Run UnrealEditor-Cmd.exe <absolute isolated project> -unattended -nop4 -nosplash -nullrhi -nosound -NoZenAutoLaunch -DDC-ForceMemoryCache -NoAnalytics -stdout -FullStdOutLogOutput -abslog=<workspace log> -ReportExportPath=<workspace report> with ExecCmds set to Automation RunTests SnakeMigration.Desktop and TestExit set to Automation Test Queue Empty.",
+      "outcome": "passed",
+      "evidence": [
+        "evidence/desktop-79d70b60/automation.json"
+      ]
+    }
+  ]
+}

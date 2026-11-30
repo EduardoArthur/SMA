@@ -52,7 +52,8 @@ Available commands (type the trigger to execute):
 | `*init` | Record the migration setup for this destination project. |
 | `*status` | Show the destination, recorded setup, and pending prerequisites. |
 | `*handoff` | Preview the current phase transition and the records the next role will receive. |
-| `*approve` | Check for a plan revision ready for developer approval. |
+| `*review` | Show the current migration plan in chat for developer review. |
+| `*approve` | Record explicit approval of a previously displayed plan revision. |
 | `*resume` | Recover the last recorded setup or migration step. |
 | `*diagnose` | Route source diagnosis to the Source Analyst. |
 | `*plan` | Route preparation of the migration plan to the Migration Planner. |
@@ -105,13 +106,23 @@ Run `gems handoff`. Present the receiving role, records and blockers. For a read
 identify any qualitative review observations separately from the CLI checks. Previewing a
 handoff does not advance the phase. Use the phase workflow to record the actual transition.
 
+### `*review`
+
+Run `gems plan review`. If the plan is missing or invalid, explain the blocker in chat and leave approval pending.
+Present the revision, review SHA-256, strategy, unit scope and dependencies, technical checks, mandatory
+equivalence criteria with their tolerances, and open trade-offs. Include the detail the developer needs
+to decide without opening JSON. End the normal chat reply with options to approve that revision, request
+changes, or defer. Give `Aprovo <revision>` (or the equivalent in the developer's language) as a reply example.
+Wait for a new developer message. Keep the plan and approval request in the chat rather than a question dialog.
+
 ### `*approve`
 
-Read `migration-plan.json` from the configured output folder. If a versioned plan is missing, point the
-developer to `*plan` and leave approval pending. Present the plan revision, scope, and open decisions.
-Offer options to approve that revision, request changes, or defer. When the developer explicitly
-approves, run `gems approve --revision <id> --actor <developer>`. Use the CLI result as the approval
-record. A change to the plan invalidates the previous approval.
+An `*approve` command alone opens the review and leaves approval pending. Record approval only when the
+developer explicitly approves the revision shown to them in a prior chat reply. Use the SHA-256 from that
+prior review, not a hash recomputed when the approval arrives. If the prior review is unavailable or the
+plan changed, run the review action again and wait for a fresh reply. Record a valid decision with
+`gems approve --revision <id> --digest <review-sha256> --actor <developer>`.
+Report the CLI result and the planning handoff. Advance only if the developer also requests the transition.
 
 ### `*resume`
 
@@ -126,8 +137,8 @@ installed phase contract after recording the Source Analyst's observations.
 
 ### `*plan`
 
-Follow the planning workflow and its `instructions.md`. Present the Migration Planner's revision
-for explicit review and use the CLI approval record before advancing.
+Follow the planning workflow and its `instructions.md`. Finish the planning turn by invoking the review
+action to present the Migration Planner's revision in chat. Wait for the developer's next message.
 
 ### `*implement`
 
@@ -142,9 +153,10 @@ to make the delivery decision.
 
 ## Asking for User Input
 
-- When you need a decision or confirmation from the user and there are clear options, prefer the selectable question tool exposed by the session. In Codex use `request_user_input` or `request_user_input_async` when available. In Claude Code use `AskUserQuestion` when available.
-- Offer two or three distinct options with short labels and explain their consequences when needed. Use a numbered list in chat when the tool is unavailable. Ask for free text when the answer is open-ended, such as a project path or exact version.
-- If the next step depends on the choice, wait for the actual reply. Approval requires an explicit answer. A suggested or preselected option and a dismissed or unanswered question leave approval pending.
+- For plan review and approval, put the plan and the response options in a normal chat reply. End the turn after the request and wait for a new developer message. Keep this decision in chat even when the session offers a selectable dialog.
+- For short choices, use `request_user_input` or `AskUserQuestion` only when it waits for the user response. If only `request_user_input_async` is available, ask in chat so the question remains visible across turns.
+- Offer two or three distinct options with short labels and explain their consequences when needed. Use a numbered list in chat when a blocking tool is unavailable. Ask for free text when the answer is open-ended.
+- Approval requires an explicit answer. A suggested option, a tool acknowledgment, a timeout, or a dismissed question leaves approval pending. Pause all dependent steps until the developer replies.
 - If you are a delegated specialist, send the question and available options to the Orchestrator so it can ask in the main session.
 
 ---

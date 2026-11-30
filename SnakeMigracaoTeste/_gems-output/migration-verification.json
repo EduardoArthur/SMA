@@ -1,0 +1,109 @@
+{
+  "kind": "verification",
+  "plan_revision": "r1",
+  "attempt_id": "60f3084c-7660-4023-b19b-5e4687dfd979",
+  "candidate_revision": "win64-sha256-7f3b59a2d3fcaaab207368eba4f838237c1373da77abccc1f114ddf7a3467da2",
+  "source_revision": "644268fb192e15843b5bd90866a215167c9eb469 (snake-godot tree fe66cec70c587551a305f39356346684114a0471) plus working-copy game/game.tscn, SHA-256 ae587557ca9248d593530bc893f6264fe43d38f2298c7a946889fcb8f62e7f1c",
+  "validation_profile": "standard",
+  "environment": {
+    "os": "Windows 10 22H2 (19045.6466)",
+    "source": "Godot 4.7.2.stable.official.ed1daf0bf with OpenGL Compatibility",
+    "target": "Unreal Engine 5.8.4 (CL 58902052), Win64 Development, D3D12 SM6",
+    "gpu": "AMD Radeon RX 7600"
+  },
+  "results": [
+    {
+      "criterion_id": "grid-rules",
+      "outcome": "passed",
+      "expected": "Landscape and portrait reset, valid turns, wall/body/vacating-tail outcomes, growth and +10 scoring, near-miss rules, 7 to 15 moves/sec ramp, milestones, complete-board behavior and valid repeatable fruit spawning agree.",
+      "method": "Compare discrete step results and published tunables. Run each engine with its deterministic harness.",
+      "tolerance": null,
+      "evidence": [
+        "evidence-runs/r1-rules-fixtures.json"
+      ],
+      "notes": "Godot replay passed 49 model checks and Unreal passed all five matched rules groups. The matched fixtures cover the plan outcomes and repeatability within each engine."
+    },
+    {
+      "criterion_id": "desktop-flow",
+      "outcome": "failed",
+      "expected": "Title, Ready, Playing, Paused, Dying and Game Over progress as diagnosed. A direction input during Ready starts Playing immediately and the controlled clock checks the normal 1.0-second Ready, 1.2-second Dying and 0.5-second retry lock. Paused movement stays frozen. Focus or orientation change pauses an active run. The current grid is retained and the next run uses the new orientation.",
+      "method": "Reuse the deterministic controller timing tests and compare the state, board and UI observed at each stop in the source and packaged Windows run.",
+      "tolerance": null,
+      "evidence": [
+        "evidence-runs/r1-win64-desktop.json"
+      ],
+      "notes": "Native Win64 resize kept 16:9 and the run stayed Playing. Godot switched to portrait and paused with the current board. A one-launch Unreal aspect-lock override reproduced the intended pause. Input and controlled timing passed."
+    },
+    {
+      "criterion_id": "persistence",
+      "outcome": "passed",
+      "expected": "Defaults are best 0, music and SFX 0.8, shake on. The configured settings and best 10 survive relaunch. Only a strictly higher score shows NEW BEST. The overlay prevents underlying input.",
+      "method": "Inspect displayed settings and actual local save results after closing Settings and relaunching. Check that the modal intercepts gameplay input and retain the best indicator outcome after the tie.",
+      "tolerance": null,
+      "evidence": [
+        "evidence-runs/r1-win64-desktop.json",
+        "evidence-runs/r1-perfect-fixture.json"
+      ],
+      "notes": "Default and modal checks passed, archived relaunch restored Best 10 and both settings groups, and the tied Perfect result had NewBest=0. Settings layout and unchecked shake were observed on the archived build."
+    },
+    {
+      "criterion_id": "presentation",
+      "outcome": "inconclusive",
+      "expected": "The title, pause, score and settings remain readable over the garden board with its checkerboard lawn and hedge. The outlined snake slides between ticks and fruit reacts when the snake comes within three Manhattan cells. Fruit pickup, +10, near miss, milestone, speed, collision and opt-out of shake have their corresponding visual effects or state changes.",
+      "method": "Compare source and candidate captures at named states, observe the motion/effects during playback, and review shake on/off separately.",
+      "tolerance": null,
+      "evidence": [
+        "evidence-runs/r1-win64-desktop.json",
+        "evidence-runs/r1-perfect-fixture.json"
+      ],
+      "notes": "Paired title and pause captures support the garden layout. Default packaged portrait resize is blocked by the desktop divergence. Diagnostic captures show readable portrait pause and the Perfect celebration. Full paired playback of fruit proximity and pickup, near miss, milestone, speed, collision, and shake on/off is incomplete."
+    },
+    {
+      "criterion_id": "audio-assets",
+      "outcome": "passed",
+      "expected": "Every source clip has its intended installed SoundWave and the packaged app resolves all 14. The music source loops during sustained play.",
+      "method": "Review gems evidence assets output, typed loads and cook inventory. Confirm the runtime resolves the specific music, SFX variants and jingles from the package.",
+      "tolerance": null,
+      "evidence": [
+        "evidence-runs/r1-audio-inventory.json",
+        "evidence-runs/r1-win64-desktop.json"
+      ],
+      "notes": "All 14 mapped SoundWaves match imports, appear in the cook inventory and bind in the archive. The named music wave stayed active after 32.625 seconds of sustained play, past its 29.09-second clip duration."
+    },
+    {
+      "criterion_id": "audio-behavior",
+      "outcome": "inconclusive",
+      "expected": "Title and pause filter the music, run start resets the loop, fruit triggers chomp and pop, near miss gasps, the third fruit has a speed cue and pitch rise, collision silences music before bonk and slide, and a single ordinary or record jingle plays. Each mute affects its own audio group. Controlled audio checks cover four voice slots, at most two simultaneous copies of the same cue, and priority under contention.",
+      "method": "Use audible Windows playback to compare cue order and state effects. Corroborate cue identity with the event log when useful.",
+      "tolerance": null,
+      "evidence": [
+        "evidence-runs/r1-audio-inventory.json",
+        "evidence-runs/r1-win64-desktop.json",
+        "evidence-runs/r1-perfect-fixture.json"
+      ],
+      "notes": "Controlled cue selection, mixer gain, result precedence, and four-voice contention checks passed. The required listening comparison for cue order, filtering and independently muted runs was unavailable."
+    },
+    {
+      "criterion_id": "perfect-ending",
+      "outcome": "inconclusive",
+      "expected": "The final fruit leaves no new fruit, ends the run directly, shows PERFECT and celebration, records the score, and plays the Perfect jingle once despite the simultaneous record.",
+      "method": "Compare the deterministic step and the game-level effects, result display and audible jingle using the Development fixture.",
+      "tolerance": null,
+      "evidence": [
+        "evidence-runs/r1-perfect-fixture.json"
+      ],
+      "notes": "Both 3x1 runs cleared the board, displayed the Perfect result with confetti, and recorded 10. The archive showed only jingle_perfect active at the transition. The approved audible jingle observation is pending."
+    },
+    {
+      "criterion_id": "win64-package",
+      "outcome": "passed",
+      "expected": "The package starts at SnakeDesktop without map or game-mode overrides, plays the core loop and restores its saved state on relaunch.",
+      "method": "Verify package identity against the attempt, then review the launch, full loop and restart evidence for the configured startup map.",
+      "tolerance": null,
+      "evidence": [
+        "evidence-runs/r1-win64-desktop.json"
+      ],
+      "notes": "All seven archived file hashes matched. The configured startup map, scored loop and saved-profile relaunch passed on the exact archived executable without map or game-mode overrides."
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "source": "assets/audio/music/jingle_game_over.wav",
+    "target": "Content/Snake/Audio/jingle_game_over.uasset",
+    "mode": "import"
+  },
+  {
+    "source": "assets/audio/music/jingle_new_best.wav",
+    "target": "Content/Snake/Audio/jingle_new_best.uasset",
+    "mode": "import"
+  },
+  {
+    "source": "assets/audio/music/jingle_perfect.wav",
+    "target": "Content/Snake/Audio/jingle_perfect.uasset",
+    "mode": "import"
+  },
+  {
+    "source": "assets/audio/music/music_garden_loop.wav",
+    "target": "Content/Snake/Audio/music_garden_loop.uasset",
+    "mode": "import"
+  },
+  {
+    "source": "assets/audio/sfx/sfx_bonk.wav",
+    "target": "Content/Snake/Audio/sfx_bonk.uasset",
+    "mode": "import"
+  },
+  {
+    "source": "assets/audio/sfx/sfx_chomp_a.wav",
+    "target": "Content/Snake/Audio/sfx_chomp_a.uasset",
+    "mode": "import"
+  },
+  {
+    "source": "assets/audio/sfx/sfx_chomp_b.wav",
+    "target": "Content/Snake/Audio/sfx_chomp_b.uasset",
+    "mode": "import"
+  },
+  {
+    "source": "assets/audio/sfx/sfx_chomp_c.wav",
+    "target": "Content/Snake/Audio/sfx_chomp_c.uasset",
+    "mode": "import"
+  },
+  {
+    "source": "assets/audio/sfx/sfx_gasp.wav",
+    "target": "Content/Snake/Audio/sfx_gasp.uasset",
+    "mode": "import"
+  },
+  {
+    "source": "assets/audio/sfx/sfx_milestone.wav",
+    "target": "Content/Snake/Audio/sfx_milestone.uasset",
+    "mode": "import"
+  },
+  {
+    "source": "assets/audio/sfx/sfx_pop.wav",
+    "target": "Content/Snake/Audio/sfx_pop.uasset",
+    "mode": "import"
+  },
+  {
+    "source": "assets/audio/sfx/sfx_slide_down.wav",
+    "target": "Content/Snake/Audio/sfx_slide_down.uasset",
+    "mode": "import"
+  },
+  {
+    "source": "assets/audio/sfx/sfx_speed_up.wav",
+    "target": "Content/Snake/Audio/sfx_speed_up.uasset",
+    "mode": "import"
+  },
+  {
+    "source": "assets/audio/sfx/sfx_ui_click.wav",
+    "target": "Content/Snake/Audio/sfx_ui_click.uasset",
+    "mode": "import"
+  }
+]
