@@ -1,0 +1,79 @@
+gems_version: 0.4.1-beta.2
+installed_at: '2026-12-01T04:50:25.869Z'
+updated_at: '2026-12-01T04:50:25.869Z'
+installation:
+  method: gems install
+  node_version: v26.13.0
+  platform: win32
+  arch: x64
+modules:
+  installed:
+    - core
+    - migration
+  available:
+    - core
+    - migration
+project:
+  name: TetrisUnrealMigrate
+  language: en
+  output_folder: _gems-output
+  target_engine: unreal-5
+  ide: codex
+  validation_profile: standard
+agents:
+  compiled: true
+  format: markdown
+artifacts:
+  - .codex/agents/gems-engine-coordinator.toml
+  - .codex/agents/gems-engine-specialist.toml
+  - .codex/agents/gems-equivalence-verifier.toml
+  - .codex/agents/gems-migration-planner.toml
+  - .codex/agents/gems-orchestrator.toml
+  - .codex/agents/gems-source-analyst.toml
+  - .codex/agents/gems-ue5-architect.toml
+  - .codex/agents/gems-ue5-blueprint-specialist.toml
+  - .codex/agents/gems-ue5-programmer-lead.toml
+  - .codex/agents/gems-ue5-systems-specialist.toml
+  - AGENTS.md
+  - _gems/_config/project-config.yaml
+  - _gems/core/agents/gems-orchestrator.agent.yaml
+  - _gems/core/agents/gems-orchestrator.md
+  - _gems/core/module.yaml
+  - _gems/migration/agents/engine-coordinator.agent.yaml
+  - _gems/migration/agents/engine-coordinator.md
+  - _gems/migration/agents/engine-specialist.agent.yaml
+  - _gems/migration/agents/engine-specialist.md
+  - _gems/migration/agents/equivalence-verifier.agent.yaml
+  - _gems/migration/agents/equivalence-verifier.md
+  - _gems/migration/agents/migration-planner.agent.yaml
+  - _gems/migration/agents/migration-planner.md
+  - _gems/migration/agents/source-analyst.agent.yaml
+  - _gems/migration/agents/source-analyst.md
+  - _gems/migration/agents/ue5-architect.agent.yaml
+  - _gems/migration/agents/ue5-architect.md
+  - _gems/migration/agents/ue5-blueprint-specialist.agent.yaml
+  - _gems/migration/agents/ue5-blueprint-specialist.md
+  - _gems/migration/agents/ue5-programmer-lead.agent.yaml
+  - _gems/migration/agents/ue5-programmer-lead.md
+  - _gems/migration/agents/ue5-systems-specialist.agent.yaml
+  - _gems/migration/agents/ue5-systems-specialist.md
+  - _gems/migration/engine-profiles/gamemaker-2026.yaml
+  - _gems/migration/engine-profiles/godot-4.yaml
+  - _gems/migration/engine-profiles/unity-6.yaml
+  - _gems/migration/engine-profiles/unreal-5.yaml
+  - _gems/migration/module.yaml
+  - _gems/migration/templates/diagnosis.json
+  - _gems/migration/templates/engine-specialists.md
+  - _gems/migration/templates/godot-to-unreal.md
+  - _gems/migration/templates/implementation.json
+  - _gems/migration/templates/plan.json
+  - _gems/migration/templates/setup.json
+  - _gems/migration/templates/verification.json
+  - _gems/migration/workflows/diagnosis/instructions.md
+  - _gems/migration/workflows/diagnosis/workflow.yaml
+  - _gems/migration/workflows/implementation/instructions.md
+  - _gems/migration/workflows/implementation/workflow.yaml
+  - _gems/migration/workflows/planning/instructions.md
+  - _gems/migration/workflows/planning/workflow.yaml
+  - _gems/migration/workflows/verification/instructions.md
+  - _gems/migration/workflows/verification/workflow.yaml
