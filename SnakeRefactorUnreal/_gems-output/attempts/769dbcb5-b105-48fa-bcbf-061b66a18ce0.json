@@ -1,0 +1,26 @@
+{
+  "kind": "implementation",
+  "attempt_id": "769dbcb5-b105-48fa-bcbf-061b66a18ce0",
+  "plan_revision": "r1",
+  "unit_id": "windows-gameplay",
+  "outcome": "passed",
+  "candidate_revision": "sha256:7eb64840e289076cf9c2ea099ef4d76f4459c583b827b8c75d4905d27c452a9e",
+  "technical_checks": [
+    {
+      "id": "native-lifecycle-and-save",
+      "procedure": "Inspected startup and viewport configuration, native lifecycle and run transition order, timing gates and two-tick cap, orientation transitions, and save read/write boundaries against the accepted source and installed Unreal APIs.",
+      "outcome": "passed",
+      "evidence": [
+        "evidence/r1-windows-gameplay-lifecycle.json"
+      ]
+    },
+    {
+      "id": "windows-input-bindings",
+      "procedure": "Inspected the native Enhanced Input mappings and raw-key fallback, game/UI focus path, settings gates, mouse/touch deduplication, drag thresholds and pointer release against Godot and UE 5.8.4 source.",
+      "outcome": "passed",
+      "evidence": [
+        "evidence/r1-windows-gameplay-input.json"
+      ]
+    }
+  ]
+}

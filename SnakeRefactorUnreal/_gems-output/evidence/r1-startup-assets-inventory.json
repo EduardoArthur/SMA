@@ -1,0 +1,117 @@
+{
+  "passed": true,
+  "assets": [
+    {
+      "source": "assets/audio/sfx/sfx_chomp_a.wav",
+      "target": "Content/Snake/Audio/Sfx/sfx_chomp_a.uasset",
+      "mode": "import",
+      "source_digest": "6afc8c927f3aecc1b0524376964517355342033d804b32933e03619bb9f9a38c",
+      "target_digest": "77c17f3ac2fb2c14260f3e7b9676905b898a1492df308e65e1438723430ddfeb",
+      "result": "present"
+    },
+    {
+      "source": "assets/audio/sfx/sfx_chomp_b.wav",
+      "target": "Content/Snake/Audio/Sfx/sfx_chomp_b.uasset",
+      "mode": "import",
+      "source_digest": "87746d5e64b9888721830e0db2d060e7c78545f5bdf9bf837f65b126e79cb838",
+      "target_digest": "d9cd005da04e78bd0696207b7f2c9132e57b37cb09b427ed20a098e59f685698",
+      "result": "present"
+    },
+    {
+      "source": "assets/audio/sfx/sfx_chomp_c.wav",
+      "target": "Content/Snake/Audio/Sfx/sfx_chomp_c.uasset",
+      "mode": "import",
+      "source_digest": "6792488fc331968a4bff55dd1f8c1a3aa7141dd1b665a5b45133b17532891e47",
+      "target_digest": "7f0d3b0865ba63e78783d268e028a1d18b8e5b3bd21aed4132e3e684d39f90c6",
+      "result": "present"
+    },
+    {
+      "source": "assets/audio/sfx/sfx_bonk.wav",
+      "target": "Content/Snake/Audio/Sfx/sfx_bonk.uasset",
+      "mode": "import",
+      "source_digest": "a62b8146bed22f6c5ac5afac836187bc175b58c2c0f1c8aa39fbe5b8f3647c67",
+      "target_digest": "2985484c3c02d899eeeda881216597c6c1fcda935f008fa13849aaa09f46a0f1",
+      "result": "present"
+    },
+    {
+      "source": "assets/audio/sfx/sfx_gasp.wav",
+      "target": "Content/Snake/Audio/Sfx/sfx_gasp.uasset",
+      "mode": "import",
+      "source_digest": "bda4c6f25cd08591c9be0015b9aa663f24b7d655ed241d1ffe9d2e67ddd77cd7",
+      "target_digest": "5fdc07df395a2ff92e34b84c51c6881eacfbc575ba2498f3827814bd566974ce",
+      "result": "present"
+    },
+    {
+      "source": "assets/audio/sfx/sfx_milestone.wav",
+      "target": "Content/Snake/Audio/Sfx/sfx_milestone.uasset",
+      "mode": "import",
+      "source_digest": "41f6ed3b6ef306ee775f00a7fd2026bab91891959740725c190b2322d0a3c4f8",
+      "target_digest": "f39606fe8185779d3aca031ee40ba2f0dcfc91e58e006b3122065e0d58260077",
+      "result": "present"
+    },
+    {
+      "source": "assets/audio/sfx/sfx_pop.wav",
+      "target": "Content/Snake/Audio/Sfx/sfx_pop.uasset",
+      "mode": "import",
+      "source_digest": "19ad3cf71623bec2455cb93b8899d0eff1df29f230228c454daded657e9d19aa",
+      "target_digest": "bf69b376488355c77bb3161147476972bb8fd3e7d40ef36b7f0e09325ab5c30a",
+      "result": "present"
+    },
+    {
+      "source": "assets/audio/sfx/sfx_slide_down.wav",
+      "target": "Content/Snake/Audio/Sfx/sfx_slide_down.uasset",
+      "mode": "import",
+      "source_digest": "873122a12b6a86008c498270ecde4e44f9ce0ffa6aca8a8601d594a8851ccd4d",
+      "target_digest": "d1dc44cfaf3db9c94f08ba9b08a93512a873e1d899165fd315ff39916c23bcc4",
+      "result": "present"
+    },
+    {
+      "source": "assets/audio/sfx/sfx_speed_up.wav",
+      "target": "Content/Snake/Audio/Sfx/sfx_speed_up.uasset",
+      "mode": "import",
+      "source_digest": "4fb8d2e8a5ba074f5ffa7287944df40e63aeb43d64c93d0a27c469a84154f3a9",
+      "target_digest": "2bb3ba4815c017f3608d75376c7197407b1c0ef6231479b9b3f6d5cec130e517",
+      "result": "present"
+    },
+    {
+      "source": "assets/audio/sfx/sfx_ui_click.wav",
+      "target": "Content/Snake/Audio/Sfx/sfx_ui_click.uasset",
+      "mode": "import",
+      "source_digest": "6816ae1c326e7518a5669ad972b9e081d51d2111d1e7fa9d9f77376431806b3a",
+      "target_digest": "51eb46d1cd8a716d465f4b40b2346e6ce201c4a5ffa2cc3e01279df320264972",
+      "result": "present"
+    },
+    {
+      "source": "assets/audio/music/music_garden_loop.wav",
+      "target": "Content/Snake/Audio/Music/music_garden_loop.uasset",
+      "mode": "import",
+      "source_digest": "912f625b4e225064119c73bc253b2dfa1e3ba184affc5e0cce75276994399117",
+      "target_digest": "980d348f39cd246db228afa16f16e185d2db4a434b31648460cd5f28ed5fa44c",
+      "result": "present"
+    },
+    {
+      "source": "assets/audio/music/jingle_game_over.wav",
+      "target": "Content/Snake/Audio/Music/jingle_game_over.uasset",
+      "mode": "import",
+      "source_digest": "d6bb3a4a094d92b8588664c4734da29f878edae5c2a1afd633d7cacb5419d2a5",
+      "target_digest": "533e2d6a9b68fefae6c3404f7d9a359036010fd1cd4f5caad25b478e82c26c05",
+      "result": "present"
+    },
+    {
+      "source": "assets/audio/music/jingle_new_best.wav",
+      "target": "Content/Snake/Audio/Music/jingle_new_best.uasset",
+      "mode": "import",
+      "source_digest": "600c9a893c59adefcf87292e66f8eabea3a4050780a5d0d10bd6b43f7e04c072",
+      "target_digest": "17c4e740d97fda216700c55bd8e4601cd494e85d9773f4155fffd4fcd21131e5",
+      "result": "present"
+    },
+    {
+      "source": "assets/audio/music/jingle_perfect.wav",
+      "target": "Content/Snake/Audio/Music/jingle_perfect.uasset",
+      "mode": "import",
+      "source_digest": "bab7384b80c5bbafae9739ab61aab8e8af4a373822147cc275632e1faa16f93f",
+      "target_digest": "81631ae39f19019477fc6349ffca90a83e5fc742f4fb9e0eaea8a42027ac31b2",
+      "result": "present"
+    }
+  ]
+}

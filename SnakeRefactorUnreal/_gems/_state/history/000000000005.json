@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "sequence": 5,
+  "timestamp": "2026-11-30T19:12:37.209Z",
+  "phase": "implementation",
+  "type": "attempt-started",
+  "actor": "gems-ue5-programmer-lead",
+  "attempt": {
+    "id": "1d9018d6-3988-443c-9789-ca27d164d0f1",
+    "status": "started",
+    "unit_id": "startup-assets",
+    "actor": "gems-ue5-programmer-lead",
+    "plan_revision": "r1",
+    "plan_digest": "91545eaf885f93f2a7e311fcf779e0b47272effc28827f4122053beab356d5d2",
+    "dependencies": {},
+    "before": {
+      "Content/Snake/Maps/SnakeStartup.umap": null,
+      "Content/Snake/Audio/Sfx/sfx_chomp_a.uasset": null,
+      "Content/Snake/Audio/Sfx/sfx_chomp_b.uasset": null,
+      "Content/Snake/Audio/Sfx/sfx_chomp_c.uasset": null,
+      "Content/Snake/Audio/Sfx/sfx_bonk.uasset": null,
+      "Content/Snake/Audio/Sfx/sfx_gasp.uasset": null,
+      "Content/Snake/Audio/Sfx/sfx_milestone.uasset": null,
+      "Content/Snake/Audio/Sfx/sfx_pop.uasset": null,
+      "Content/Snake/Audio/Sfx/sfx_slide_down.uasset": null,
+      "Content/Snake/Audio/Sfx/sfx_speed_up.uasset": null,
+      "Content/Snake/Audio/Sfx/sfx_ui_click.uasset": null,
+      "Content/Snake/Audio/Music/music_garden_loop.uasset": null,
+      "Content/Snake/Audio/Music/jingle_game_over.uasset": null,
+      "Content/Snake/Audio/Music/jingle_new_best.uasset": null,
+      "Content/Snake/Audio/Music/jingle_perfect.uasset": null,
+      "Config/DefaultGame.ini": "f73aa55c23e79182226c8de54f9b97f51efc835469fec4a3d52baa676d35c703"
+    }
+  },
+  "state": {
+    "phase": "implementation",
+    "attempts": [
+      {
+        "id": "1d9018d6-3988-443c-9789-ca27d164d0f1",
+        "status": "started",
+        "unit_id": "startup-assets",
+        "actor": "gems-ue5-programmer-lead",
+        "plan_revision": "r1",
+        "plan_digest": "91545eaf885f93f2a7e311fcf779e0b47272effc28827f4122053beab356d5d2",
+        "dependencies": {},
+        "before": {
+          "Content/Snake/Maps/SnakeStartup.umap": null,
+          "Content/Snake/Audio/Sfx/sfx_chomp_a.uasset": null,
+          "Content/Snake/Audio/Sfx/sfx_chomp_b.uasset": null,
+          "Content/Snake/Audio/Sfx/sfx_chomp_c.uasset": null,
+          "Content/Snake/Audio/Sfx/sfx_bonk.uasset": null,
+          "Content/Snake/Audio/Sfx/sfx_gasp.uasset": null,
+          "Content/Snake/Audio/Sfx/sfx_milestone.uasset": null,
+          "Content/Snake/Audio/Sfx/sfx_pop.uasset": null,
+          "Content/Snake/Audio/Sfx/sfx_slide_down.uasset": null,
+          "Content/Snake/Audio/Sfx/sfx_speed_up.uasset": null,
+          "Content/Snake/Audio/Sfx/sfx_ui_click.uasset": null,
+          "Content/Snake/Audio/Music/music_garden_loop.uasset": null,
+          "Content/Snake/Audio/Music/jingle_game_over.uasset": null,
+          "Content/Snake/Audio/Music/jingle_new_best.uasset": null,
+          "Content/Snake/Audio/Music/jingle_perfect.uasset": null,
+          "Config/DefaultGame.ini": "f73aa55c23e79182226c8de54f9b97f51efc835469fec4a3d52baa676d35c703"
+        }
+      }
+    ],
+    "approval": {
+      "revision": "r1",
+      "digest": "91545eaf885f93f2a7e311fcf779e0b47272effc28827f4122053beab356d5d2",
+      "actor": "developer",
+      "execution_policy": "separated-roles"
+    },
+    "diagnosis": {
+      "setup": "714fd28f3f72f2c3d87c0078067cea62c1111d32d622d9bc1e2d4fb01e447f4e",
+      "diagnosis": "4b43c2de1ae135f1cc5604f66a1e035a095bc75ff38437d66a5157f07a3cbde6",
+      "source_revision": "6720e2ff7212b5e8e822219afd644211ccf318f5",
+      "validation_profile": "standard"
+    }
+  }
+}

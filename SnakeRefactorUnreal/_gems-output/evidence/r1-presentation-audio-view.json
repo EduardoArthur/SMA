@@ -1,0 +1,47 @@
+{
+  "kind": "inspection",
+  "outcome": "passed",
+  "source_revision": "6720e2ff7212b5e8e822219afd644211ccf318f5",
+  "source_files": [
+    "config/palette.gd",
+    "view/board_view.gd",
+    "view/snake_view.gd",
+    "view/fruit_view.gd",
+    "view/juice/juice.gd",
+    "view/juice/camera_shake.gd",
+    "ui/screens.gd",
+    "ui/fonts.gd"
+  ],
+  "matched_rgb": [
+    "2B1D14",
+    "3B7D33",
+    "4A2C0F",
+    "4F9E45",
+    "5DBB4A",
+    "6B3A12",
+    "6EC6FF",
+    "7A4A22",
+    "8E5BD6",
+    "93CF66",
+    "A6DB78",
+    "C2185B",
+    "E8394B",
+    "FF5C7A",
+    "FF6B6B",
+    "FF8FA3",
+    "FFB830",
+    "FFD23F",
+    "FFD976",
+    "FFF4D6",
+    "FFFFFF"
+  ],
+  "observations": [
+    "ASnakeHUD mounts the board then an independent DPI-scaled screens layer for the local player. The board derives its viewport scale, 16-unit margin and 80-unit HUD band from the source reference; the cell floor and centered board match the Godot formula, with half-cell hedge and scalloped outlines.",
+    "Board paint reads FSnakeRun and the model state. It interpolates the head and the departing tail, holds grid centers through corners, and uses the source body outline, highlight and face roles. The view never owns or changes simulation state.",
+    "Fruit art derives apple, cherry and grapes from the cosine squash/bounce, 0.20 s spawn pop and Manhattan panic radius; panicked eyes look toward the head with shake and sweat.",
+    "Board delegates connect fruit eating to squash, burst and +10, near miss to gasp, milestone to stars/rainbow and confetti, speed to streaks, death to the head bump then body hop, and board clear to confetti and cool expression.",
+    "Fruit, delayed death and clear shakes have source strength and duration; the envelope moves the board origin only. The settings flag prevents contributions when disabled. Score, cards and controls stay in the separate HUD layer.",
+    "Title and NEW BEST typography animate. State-aware cards and context controls preserve Title, Ready, Paused, Playing, Dying and Game Over behavior, and use Unreal CoreStyle font fallback. Settings show two 0.05-step sliders and a shake checkbox, call the existing immediate setters, and close through the run persistence hook. Outside clicks are consumed while settings are open.",
+    "Static inspection covers Slate and event wiring. Actual viewport rendering, font sizing, input hit targets and effects remain live acceptance checks."
+  ]
+}

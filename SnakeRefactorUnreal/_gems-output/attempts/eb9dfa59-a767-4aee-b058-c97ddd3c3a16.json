@@ -1,0 +1,18 @@
+{
+  "kind": "implementation",
+  "attempt_id": "eb9dfa59-a767-4aee-b058-c97ddd3c3a16",
+  "plan_revision": "r1",
+  "unit_id": "snake-model",
+  "outcome": "passed",
+  "candidate_revision": "sha256:4e046b72d0e330c79d8ea5ac01c647af8afb35e1f73985bd58947f43cfe0d153",
+  "technical_checks": [
+    {
+      "id": "model-mapping",
+      "procedure": "Compared the native model with the accepted GDScript model, result flags and source fixtures. Confirmed all 17 exported defaults against the source and verified the resource applies no overrides. Inspected reset, tick ordering, body history, collisions, growth, fruit selection, progression and seed setup.",
+      "outcome": "passed",
+      "evidence": [
+        "evidence/r1-snake-model-inspection.json"
+      ]
+    }
+  ]
+}

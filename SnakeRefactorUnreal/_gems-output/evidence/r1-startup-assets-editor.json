@@ -1,0 +1,132 @@
+{
+  "outcome": "passed",
+  "map": {
+    "package": "/Game/Snake/Maps/SnakeStartup",
+    "partitioned": false,
+    "editor_actor_types": [],
+    "game_mode_override": null
+  },
+  "effective_cook_settings": {
+    "maps_to_cook": [
+      "/Game/Snake/Maps/SnakeStartup"
+    ],
+    "directories_to_always_cook": [
+      "/Game/Snake/Audio",
+      "/NNEDenoiser"
+    ]
+  },
+  "soundwaves": [
+    {
+      "source": "assets/audio/sfx/sfx_chomp_a.wav",
+      "target": "Content/Snake/Audio/Sfx/sfx_chomp_a.uasset",
+      "native_provenance": "assets/audio/sfx/sfx_chomp_a.wav",
+      "sample_rate_hz": 44100,
+      "channels": 1,
+      "duration_seconds": 0.14
+    },
+    {
+      "source": "assets/audio/sfx/sfx_chomp_b.wav",
+      "target": "Content/Snake/Audio/Sfx/sfx_chomp_b.uasset",
+      "native_provenance": "assets/audio/sfx/sfx_chomp_b.wav",
+      "sample_rate_hz": 44100,
+      "channels": 1,
+      "duration_seconds": 0.14
+    },
+    {
+      "source": "assets/audio/sfx/sfx_chomp_c.wav",
+      "target": "Content/Snake/Audio/Sfx/sfx_chomp_c.uasset",
+      "native_provenance": "assets/audio/sfx/sfx_chomp_c.wav",
+      "sample_rate_hz": 44100,
+      "channels": 1,
+      "duration_seconds": 0.14
+    },
+    {
+      "source": "assets/audio/sfx/sfx_bonk.wav",
+      "target": "Content/Snake/Audio/Sfx/sfx_bonk.uasset",
+      "native_provenance": "assets/audio/sfx/sfx_bonk.wav",
+      "sample_rate_hz": 44100,
+      "channels": 1,
+      "duration_seconds": 0.17
+    },
+    {
+      "source": "assets/audio/sfx/sfx_gasp.wav",
+      "target": "Content/Snake/Audio/Sfx/sfx_gasp.uasset",
+      "native_provenance": "assets/audio/sfx/sfx_gasp.wav",
+      "sample_rate_hz": 44100,
+      "channels": 1,
+      "duration_seconds": 0.22
+    },
+    {
+      "source": "assets/audio/sfx/sfx_milestone.wav",
+      "target": "Content/Snake/Audio/Sfx/sfx_milestone.uasset",
+      "native_provenance": "assets/audio/sfx/sfx_milestone.wav",
+      "sample_rate_hz": 44100,
+      "channels": 1,
+      "duration_seconds": 0.5
+    },
+    {
+      "source": "assets/audio/sfx/sfx_pop.wav",
+      "target": "Content/Snake/Audio/Sfx/sfx_pop.uasset",
+      "native_provenance": "assets/audio/sfx/sfx_pop.wav",
+      "sample_rate_hz": 44100,
+      "channels": 1,
+      "duration_seconds": 0.09
+    },
+    {
+      "source": "assets/audio/sfx/sfx_slide_down.wav",
+      "target": "Content/Snake/Audio/Sfx/sfx_slide_down.uasset",
+      "native_provenance": "assets/audio/sfx/sfx_slide_down.wav",
+      "sample_rate_hz": 44100,
+      "channels": 1,
+      "duration_seconds": 0.72
+    },
+    {
+      "source": "assets/audio/sfx/sfx_speed_up.wav",
+      "target": "Content/Snake/Audio/Sfx/sfx_speed_up.uasset",
+      "native_provenance": "assets/audio/sfx/sfx_speed_up.wav",
+      "sample_rate_hz": 44100,
+      "channels": 1,
+      "duration_seconds": 0.16
+    },
+    {
+      "source": "assets/audio/sfx/sfx_ui_click.wav",
+      "target": "Content/Snake/Audio/Sfx/sfx_ui_click.uasset",
+      "native_provenance": "assets/audio/sfx/sfx_ui_click.wav",
+      "sample_rate_hz": 44100,
+      "channels": 1,
+      "duration_seconds": 0.06
+    },
+    {
+      "source": "assets/audio/music/music_garden_loop.wav",
+      "target": "Content/Snake/Audio/Music/music_garden_loop.uasset",
+      "native_provenance": "assets/audio/music/music_garden_loop.wav",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "duration_seconds": 29.090885
+    },
+    {
+      "source": "assets/audio/music/jingle_game_over.wav",
+      "target": "Content/Snake/Audio/Music/jingle_game_over.uasset",
+      "native_provenance": "assets/audio/music/jingle_game_over.wav",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "duration_seconds": 2.4
+    },
+    {
+      "source": "assets/audio/music/jingle_new_best.wav",
+      "target": "Content/Snake/Audio/Music/jingle_new_best.uasset",
+      "native_provenance": "assets/audio/music/jingle_new_best.wav",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "duration_seconds": 1.6
+    },
+    {
+      "source": "assets/audio/music/jingle_perfect.wav",
+      "target": "Content/Snake/Audio/Music/jingle_perfect.uasset",
+      "native_provenance": "assets/audio/music/jingle_perfect.wav",
+      "sample_rate_hz": 22050,
+      "channels": 1,
+      "duration_seconds": 3.4
+    }
+  ]
+}

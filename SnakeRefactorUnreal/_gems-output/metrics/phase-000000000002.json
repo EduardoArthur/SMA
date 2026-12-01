@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "event_sequence": 2,
+  "phase": "diagnosis",
+  "closed_at": "2026-11-30T18:59:09.365Z",
+  "phase_total": {
+    "runs": 1,
+    "counted_runs": 1,
+    "uncounted_runs": 0,
+    "partial_runs": 1,
+    "observed_tokens": {
+      "input_tokens": 843365,
+      "cached_input_tokens": 791552,
+      "output_tokens": 3458,
+      "reasoning_output_tokens": 272,
+      "cache_write_input_tokens": 0,
+      "total_tokens": 846823
+    }
+  },
+  "migration_total": {
+    "runs": 1,
+    "counted_runs": 1,
+    "uncounted_runs": 0,
+    "partial_runs": 1,
+    "observed_tokens": {
+      "input_tokens": 843365,
+      "cached_input_tokens": 791552,
+      "output_tokens": 3458,
+      "reasoning_output_tokens": 272,
+      "cache_write_input_tokens": 0,
+      "total_tokens": 846823
+    }
+  },
+  "tracking": {
+    "tracked_threads": 1,
+    "observed_threads": 1,
+    "as_of": "2026-11-30T18:59:09.365Z",
+    "warnings": []
+  }
+}

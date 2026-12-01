@@ -1,0 +1,22 @@
+{
+  "kind": "inspection",
+  "outcome": "passed",
+  "source_revision": "6720e2ff7212b5e8e822219afd644211ccf318f5",
+  "source_files": [
+    "game/game.gd",
+    "autoload/events.gd",
+    "autoload/save_data.gd",
+    "ui/screens.gd",
+    "project.godot"
+  ],
+  "observations": [
+    "DefaultEngine.ini points the game map and editor map to the existing SnakeStartup map package and the global mode to the native ASnakeGameMode. DefaultGameUserSettings.ini declares a 1280×720 window matching the Godot reference.",
+    "ASnakeGameMode initializes a native USnakeSaveGame and selects ASnakePlayerController. StartPlay calls FSnakeRun::Start with the actual or reference viewport and saved best; Tick forwards time and EndPlay removes the viewport callback.",
+    "FSnakeRun::EnterState resets state time, rebuilds Title/Ready, announces new play from Ready, and resolves the best before GameOver state notification. Update applies the 1.00 s Ready, 1.20 s Dying, and 0.50 s retry gates to the source states.",
+    "RequestTurn compares the most recently planned heading and keeps two inputs. RunTicks consumes oldest first, runs up to two steps, clamps surplus to the current interval and stops immediately on a terminal transition. Paused keeps the accumulator and cooldown.",
+    "StepOnce records pre-step fruit type, terminates before normal event dispatch for death, and otherwise emits turn, fruit/score, rate-limited near miss, milestone, speed and clear in source order. Board clear sets the perfect flag and enters GameOver on the same tick.",
+    "ResizeViewport rebuilds Title and flipped Ready without resetting the Ready elapsed time, and relayouts the existing board for all other states. A Playing orientation mismatch pauses while retaining grid, body and counters.",
+    "Native defaults are best 0, both volumes 0.8 and shake true. The volume setters snap to 0.05 and broadcast immediately. Settings visibility close persists all values; FinishRun triggers a save only when the best increases.",
+    "Packaged startup, user-interface controls, actual resize/focus, and save relaunch are scheduled for the later units and final validation."
+  ]
+}

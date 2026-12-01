@@ -1,0 +1,36 @@
+{"id":"edcd5fee-7ce6-4c45-9388-eed0bc827a53","check_id":"package-win64","actor":"gems-ue5-programmer-lead","outcome":"running","command":["C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe","-NoProfile","-NonInteractive","-Command","& 'C:/Program Files/Epic Games/UE_5.8/Engine/Build/BatchFiles/RunUAT.bat' BuildCookRun '-project=C:/Users/Edu/IdeaProjects/SMA/SnakeRefactorUnreal/SnakeRefactorUnreal.uproject' -target=SnakeRefactorUnreal -platform=Win64 -clientconfig=Development -build -cook -stage -pak -package -archive '-archivedirectory=C:/Users/Edu/IdeaProjects/SMA/SnakeRefactorUnreal/Saved/GEMS/candidate-r1' -unattended -nop4\nexit $LASTEXITCODE"]}
+Running AutomationTool...
+Using bundled DotNet SDK version: 10.0 win-x64
+Starting AutomationTool...
+Parsing command line: BuildCookRun -project=C:/Users/Edu/IdeaProjects/SMA/SnakeRefactorUnreal/SnakeRefactorUnreal.uproject -target=SnakeRefactorUnreal -platform=Win64 -clientconfig=Development -build -cook -stage -pak -package -archive -archivedirectory=C:/Users/Edu/IdeaProjects/SMA/SnakeRefactorUnreal/Saved/GEMS/candidate-r1 -unattended -nop4
+Initializing script modules...
+Total script module initialization time: 0.25 s.
+Using C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Current\Bin\MSBuild.exe
+Executing commands...
+Setting up ProjectParams for C:\Users\Edu\IdeaProjects\SMA\SnakeRefactorUnreal\SnakeRefactorUnreal.uproject
+********** BUILD COMMAND STARTED **********
+Running: C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\ThirdParty\DotNet\10.0\win-x64\dotnet.exe "C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" -Target="SnakeRefactorUnrealEditor Win64 Development -Project=C:\Users\Edu\IdeaProjects\SMA\SnakeRefactorUnreal\SnakeRefactorUnreal.uproject" -Target="SnakeRefactorUnreal Win64 Development -Project=C:\Users\Edu\IdeaProjects\SMA\SnakeRefactorUnreal\SnakeRefactorUnreal.uproject  -remoteini=\"C:\Users\Edu\IdeaProjects\SMA\SnakeRefactorUnreal\"  -skipdeploy " -log="C:\Users\Edu\IdeaProjects\SMA\SnakeRefactorUnreal\Saved\GEMS\DeliveryRuntime\Logs\UBA-SnakeRefactorUnrealEditor-Win64-Development.txt"
+Log file: C:\Users\Edu\IdeaProjects\SMA\SnakeRefactorUnreal\Saved\GEMS\DeliveryRuntime\Logs\UBA-SnakeRefactorUnrealEditor-Win64-Development.txt
+Determining max actions to execute in parallel (6 physical cores, 12 logical cores)
+  Executing up to 6 processes, one per physical core
+  Requested 1.5 GB memory per action, 3.97 GB available: limiting max parallel actions to 2
+Using 'git status' to determine working set for adaptive non-unity build (C:\Users\Edu\IdeaProjects\SMA).
+Creating makefile for SnakeRefactorUnreal (no existing makefile)
+UbaServer - Listening on 0.0.0.0:1345
+Invalidating makefile for SnakeRefactorUnrealEditor (source directory added)
+UHT compiled-in object format Default
+UHT compiled-in object format Default
+UHT processed SnakeRefactorUnreal in 13.8600922 seconds (12 generated files written)
+UHT processed SnakeRefactorUnrealEditor in 15.5192082 seconds (12 generated files written)
+Unable to build while Live Coding is active. Exit the editor and game, or press Ctrl+Alt+F11 if iterating on code in the editor or game
+
+Result: Failed (OtherCompilationError)
+Total execution time: 20.85 seconds
+Trace written to file C:\Users\Edu\AppData\Local\UnrealBuildTool\Trace.uba with size 4.5kb
+Took 21,22s to run dotnet.exe, ExitCode=6
+UnrealBuildTool failed. See log for more details. (C:\Users\Edu\IdeaProjects\SMA\SnakeRefactorUnreal\Saved\GEMS\DeliveryRuntime\Logs\UBA-SnakeRefactorUnrealEditor-Win64-Development.txt)
+AutomationTool executed for 0h 0m 23s
+AutomationTool exiting with ExitCode=6 (6)
+BUILD FAILED
+
+{"exit_code":6,"signal":null}

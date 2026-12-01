@@ -1,0 +1,27 @@
+{
+  "kind": "implementation",
+  "attempt_id": "7cf36430-9f99-4c02-a6c7-2a3f174e9f0d",
+  "plan_revision": "r1",
+  "unit_id": "win64-delivery",
+  "outcome": "failed",
+  "failure": {
+    "action": "autofix",
+    "reason": "The approved UnrealBuildTool run passed UHT for both targets, then refused native compilation because the existing Unreal Editor session had Live Coding active. Save and close the editor session before retrying the approved check unchanged."
+  },
+  "technical_checks": [
+    {
+      "id": "package-win64",
+      "procedure": "Reran the approved package check through GEMS with UnrealBuildTool permissions. Both targets passed UHT. The native compilation stopped at the Live Coding guard.",
+      "outcome": "failed",
+      "evidence": [
+        "technical-checks/edcd5fee-7ce6-4c45-9388-eed0bc827a53.log"
+      ]
+    },
+    {
+      "id": "packaged-scenarios",
+      "procedure": "Packaged assertions require the candidate produced by package-win64.",
+      "outcome": "inconclusive",
+      "evidence": []
+    }
+  ]
+}

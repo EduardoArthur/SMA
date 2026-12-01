@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "scenario": "Win64 Development packaged fixture run",
+  "plan_revision": "r1",
+  "candidate_revision": "sha256:2ad1babfbfd58c7ee4c0f69f3095a064cabf0a08cb0a2a370263e0a14b8997b0",
+  "files": [
+    {
+      "path": "evidence/r1-packaged-scenarios.json",
+      "digest": "7aaabfd58403231b44b38f4b277469a69dbd2dd09363c29601ad1df66d921d1c"
+    },
+    {
+      "path": "technical-checks/7ea0f08b-b29e-41fe-a0ae-93d93bb47abb.log",
+      "digest": "2c33d51d9baba2695b795697ff8c2fd81c8f91ea6dc65d0e4888bbc0539199c1"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "sequence": 3,
+  "timestamp": "2026-11-30T19:09:16.490Z",
+  "phase": "planning",
+  "type": "plan-approved",
+  "actor": "developer",
+  "approval": {
+    "revision": "r1",
+    "digest": "91545eaf885f93f2a7e311fcf779e0b47272effc28827f4122053beab356d5d2",
+    "actor": "developer",
+    "execution_policy": "separated-roles"
+  },
+  "state": {
+    "phase": "planning",
+    "attempts": [],
+    "approval": {
+      "revision": "r1",
+      "digest": "91545eaf885f93f2a7e311fcf779e0b47272effc28827f4122053beab356d5d2",
+      "actor": "developer",
+      "execution_policy": "separated-roles"
+    },
+    "diagnosis": {
+      "setup": "714fd28f3f72f2c3d87c0078067cea62c1111d32d622d9bc1e2d4fb01e447f4e",
+      "diagnosis": "4b43c2de1ae135f1cc5604f66a1e035a095bc75ff38437d66a5157f07a3cbde6",
+      "source_revision": "6720e2ff7212b5e8e822219afd644211ccf318f5",
+      "validation_profile": "standard"
+    }
+  }
+}

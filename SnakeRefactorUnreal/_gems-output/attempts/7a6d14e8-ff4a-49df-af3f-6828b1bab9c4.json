@@ -1,0 +1,27 @@
+{
+  "kind": "implementation",
+  "attempt_id": "7a6d14e8-ff4a-49df-af3f-6828b1bab9c4",
+  "plan_revision": "r1",
+  "unit_id": "win64-delivery",
+  "outcome": "failed",
+  "failure": {
+    "action": "autofix",
+    "reason": "UnrealBuildTool hit the workspace sandbox when rotating its normal per-user AppData trace before compilation. The next attempt will retry the approved command with access to the installed toolchain and its normal user cache."
+  },
+  "technical_checks": [
+    {
+      "id": "package-win64",
+      "procedure": "Ran the exact approved BuildCookRun command through GEMS. Stopped its blocked compiler-tool child after the AppData access exception.",
+      "outcome": "failed",
+      "evidence": [
+        "technical-checks/c7ad51ce-ea38-4f73-b276-77e38ebf8d23.log"
+      ]
+    },
+    {
+      "id": "packaged-scenarios",
+      "procedure": "Packaged fixture execution requires the candidate produced by package-win64.",
+      "outcome": "inconclusive",
+      "evidence": []
+    }
+  ]
+}

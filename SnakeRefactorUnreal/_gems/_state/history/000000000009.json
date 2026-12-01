@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "sequence": 9,
+  "timestamp": "2026-11-30T19:23:33.419Z",
+  "phase": "implementation",
+  "type": "attempt-started",
+  "actor": "gems-ue5-programmer-lead",
+  "attempt": {
+    "id": "769dbcb5-b105-48fa-bcbf-061b66a18ce0",
+    "status": "started",
+    "unit_id": "windows-gameplay",
+    "actor": "gems-ue5-programmer-lead",
+    "plan_revision": "r1",
+    "plan_digest": "91545eaf885f93f2a7e311fcf779e0b47272effc28827f4122053beab356d5d2",
+    "dependencies": {
+      "startup-assets": "1d9018d6-3988-443c-9789-ca27d164d0f1",
+      "snake-model": "eb9dfa59-a767-4aee-b058-c97ddd3c3a16"
+    },
+    "before": {
+      "Source/SnakeRefactorUnreal/Snake/SnakeRun.h": null,
+      "Source/SnakeRefactorUnreal/Snake/SnakeRun.cpp": null,
+      "Source/SnakeRefactorUnreal/Snake/SnakeGameMode.h": null,
+      "Source/SnakeRefactorUnreal/Snake/SnakeGameMode.cpp": null,
+      "Source/SnakeRefactorUnreal/Snake/SnakePlayerController.h": null,
+      "Source/SnakeRefactorUnreal/Snake/SnakePlayerController.cpp": null,
+      "Source/SnakeRefactorUnreal/Snake/SnakeSaveGame.h": null,
+      "Config/DefaultEngine.ini": "a1cc9320ab88b78c02d76491c959e1bec4d0ee366de273cfa7d9ce5c6a98a019",
+      "Config/DefaultInput.ini": "fc9bf4eb5d2727bb6f80f24ffcb846698ddc717dae0dc9455524ebf472eeced0",
+      "Config/DefaultGameUserSettings.ini": null
+    }
+  },
+  "state": {
+    "phase": "implementation",
+    "attempts": [
+      {
+        "id": "1d9018d6-3988-443c-9789-ca27d164d0f1",
+        "status": "passed",
+        "unit_id": "startup-assets",
+        "actor": "gems-ue5-programmer-lead",
+        "plan_revision": "r1",
+        "plan_digest": "91545eaf885f93f2a7e311fcf779e0b47272effc28827f4122053beab356d5d2",
+        "dependencies": {},
+        "before": {
+          "Content/Snake/Maps/SnakeStartup.umap": null,
+          "Content/Snake/Audio/Sfx/sfx_chomp_a.uasset": null,
+          "Content/Snake/Audio/Sfx/sfx_chomp_b.uasset": null,
+          "Content/Snake/Audio/Sfx/sfx_chomp_c.uasset": null,
+          "Content/Snake/Audio/Sfx/sfx_bonk.uasset": null,
+          "Content/Snake/Audio/Sfx/sfx_gasp.uasset": null,
+          "Content/Snake/Audio/Sfx/sfx_milestone.uasset": null,
+          "Content/Snake/Audio/Sfx/sfx_pop.uasset": null,
+          "Content/Snake/Audio/Sfx/sfx_slide_down.uasset": null,
+          "Content/Snake/Audio/Sfx/sfx_speed_up.uasset": null,
+          "Content/Snake/Audio/Sfx/sfx_ui_click.uasset": null,
+          "Content/Snake/Audio/Music/music_garden_loop.uasset": null,
+          "Content/Snake/Audio/Music/jingle_game_over.uasset": null,
+          "Content/Snake/Audio/Music/jingle_new_best.uasset": null,
+          "Content/Snake/Audio/Music/jingle_perfect.uasset": null,
+          "Config/DefaultGame.ini": "f73aa55c23e79182226c8de54f9b97f51efc835469fec4a3d52baa676d35c703"
+        },
+        "candidate_revision": "sha256:9e9f05031360ccd3398661a9eb3bf069302d5d2e459bd1599c5035b841028074",
+        "files": {
+          "Content/Snake/Maps/SnakeStartup.umap": "fc7179a957eb6d36f447d15435f30b678a6621787db0f74a0e1d6a85d44da7f9",
+          "Content/Snake/Audio/Sfx/sfx_chomp_a.uasset": "77c17f3ac2fb2c14260f3e7b9676905b898a1492df308e65e1438723430ddfeb",
+          "Content/Snake/Audio/Sfx/sfx_chomp_b.uasset": "d9cd005da04e78bd0696207b7f2c9132e57b37cb09b427ed20a098e59f685698",
+          "Content/Snake/Audio/Sfx/sfx_chomp_c.uasset": "7f0d3b0865ba63e78783d268e028a1d18b8e5b3bd21aed4132e3e684d39f90c6",
+          "Content/Snake/Audio/Sfx/sfx_bonk.uasset": "2985484c3c02d899eeeda881216597c6c1fcda935f008fa13849aaa09f46a0f1",
+          "Content/Snake/Audio/Sfx/sfx_gasp.uasset": "5fdc07df395a2ff92e34b84c51c6881eacfbc575ba2498f3827814bd566974ce",
+          "Content/Snake/Audio/Sfx/sfx_milestone.uasset": "f39606fe8185779d3aca031ee40ba2f0dcfc91e58e006b3122065e0d58260077",
+          "Content/Snake/Audio/Sfx/sfx_pop.uasset": "bf69b376488355c77bb3161147476972bb8fd3e7d40ef36b7f0e09325ab5c30a",
+          "Content/Snake/Audio/Sfx/sfx_slide_down.uasset": "d1dc44cfaf3db9c94f08ba9b08a93512a873e1d899165fd315ff39916c23bcc4",
+          "Content/Snake/Audio/Sfx/sfx_speed_up.uasset": "2bb3ba4815c017f3608d75376c7197407b1c0ef6231479b9b3f6d5cec130e517",
+          "Content/Snake/Audio/Sfx/sfx_ui_click.uasset": "51eb46d1cd8a716d465f4b40b2346e6ce201c4a5ffa2cc3e01279df320264972",
+          "Content/Snake/Audio/Music/music_garden_loop.uasset": "980d348f39cd246db228afa16f16e185d2db4a434b31648460cd5f28ed5fa44c",
+          "Content/Snake/Audio/Music/jingle_game_over.uasset": "533e2d6a9b68fefae6c3404f7d9a359036010fd1cd4f5caad25b478e82c26c05",
+          "Content/Snake/Audio/Music/jingle_new_best.uasset": "17c4e740d97fda216700c55bd8e4601cd494e85d9773f4155fffd4fcd21131e5",
+          "Content/Snake/Audio/Music/jingle_perfect.uasset": "81631ae39f19019477fc6349ffca90a83e5fc742f4fb9e0eaea8a42027ac31b2",
+          "Config/DefaultGame.ini": "c57e8e508a2fefe009e2332267d07e5028bc95f8c0a777154447e61a15c1c651"
+        },
+        "result": {
+          "path": "attempts/1d9018d6-3988-443c-9789-ca27d164d0f1.json",
+          "digest": "7eeb461b4b5d87f5f12286bd646547db6f5ba9887b5f968417fc0f3a1a573fb9"
+        },
+        "evidence": [
+          {
+            "path": "evidence/r1-startup-assets-editor.json",
+            "digest": "976474678f75d28740ae2483b2fbc4b9e5a23ff0c411e34a711d651405c49ad6"
+          },
+          {
+            "path": "evidence/r1-startup-assets-inventory.json",
+            "digest": "54429cb0ebe925957f23f06730c113abcd2a4347f0cb4f78b9cbce341b139599"
+          }
+        ]
+      },
+      {
+        "id": "eb9dfa59-a767-4aee-b058-c97ddd3c3a16",
+        "status": "passed",
+        "unit_id": "snake-model",
+        "actor": "gems-ue5-programmer-lead",
+        "plan_revision": "r1",
+        "plan_digest": "91545eaf885f93f2a7e311fcf779e0b47272effc28827f4122053beab356d5d2",
+        "dependencies": {},
+        "before": {
+          "Source/SnakeRefactorUnreal/Snake/SnakeModel.h": null,
+          "Source/SnakeRefactorUnreal/Snake/SnakeModel.cpp": null
+        },
+        "candidate_revision": "sha256:4e046b72d0e330c79d8ea5ac01c647af8afb35e1f73985bd58947f43cfe0d153",
+        "files": {
+          "Source/SnakeRefactorUnreal/Snake/SnakeModel.h": "d376adac404d70d0e43f57e1e3859a4b7baee7f40dc6906e341096b72fb24391",
+          "Source/SnakeRefactorUnreal/Snake/SnakeModel.cpp": "9c5dd3bb5460b782e38f39c60285b7b42606aba182b3f967ee3755bf7fa6b2c5"
+        },
+        "result": {
+          "path": "attempts/eb9dfa59-a767-4aee-b058-c97ddd3c3a16.json",
+          "digest": "2782ebb64829d975d2e0210d7f51c3a1d9b42a00b5c249d58b8d050ddcbbd4f4"
+        },
+        "evidence": [
+          {
+            "path": "evidence/r1-snake-model-inspection.json",
+            "digest": "db550681c647a0a8230ede6fdd54d94acd9b72a20c9a67994cc9e6184754d026"
+          }
+        ]
+      },
+      {
+        "id": "769dbcb5-b105-48fa-bcbf-061b66a18ce0",
+        "status": "started",
+        "unit_id": "windows-gameplay",
+        "actor": "gems-ue5-programmer-lead",
+        "plan_revision": "r1",
+        "plan_digest": "91545eaf885f93f2a7e311fcf779e0b47272effc28827f4122053beab356d5d2",
+        "dependencies": {
+          "startup-assets": "1d9018d6-3988-443c-9789-ca27d164d0f1",
+          "snake-model": "eb9dfa59-a767-4aee-b058-c97ddd3c3a16"
+        },
+        "before": {
+          "Source/SnakeRefactorUnreal/Snake/SnakeRun.h": null,
+          "Source/SnakeRefactorUnreal/Snake/SnakeRun.cpp": null,
+          "Source/SnakeRefactorUnreal/Snake/SnakeGameMode.h": null,
+          "Source/SnakeRefactorUnreal/Snake/SnakeGameMode.cpp": null,
+          "Source/SnakeRefactorUnreal/Snake/SnakePlayerController.h": null,
+          "Source/SnakeRefactorUnreal/Snake/SnakePlayerController.cpp": null,
+          "Source/SnakeRefactorUnreal/Snake/SnakeSaveGame.h": null,
+          "Config/DefaultEngine.ini": "a1cc9320ab88b78c02d76491c959e1bec4d0ee366de273cfa7d9ce5c6a98a019",
+          "Config/DefaultInput.ini": "fc9bf4eb5d2727bb6f80f24ffcb846698ddc717dae0dc9455524ebf472eeced0",
+          "Config/DefaultGameUserSettings.ini": null
+        }
+      }
+    ],
+    "approval": {
+      "revision": "r1",
+      "digest": "91545eaf885f93f2a7e311fcf779e0b47272effc28827f4122053beab356d5d2",
+      "actor": "developer",
+      "execution_policy": "separated-roles"
+    },
+    "diagnosis": {
+      "setup": "714fd28f3f72f2c3d87c0078067cea62c1111d32d622d9bc1e2d4fb01e447f4e",
+      "diagnosis": "4b43c2de1ae135f1cc5604f66a1e035a095bc75ff38437d66a5157f07a3cbde6",
+      "source_revision": "6720e2ff7212b5e8e822219afd644211ccf318f5",
+      "validation_profile": "standard"
+    }
+  }
+}

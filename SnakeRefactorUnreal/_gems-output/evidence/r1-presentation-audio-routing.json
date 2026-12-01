@@ -1,0 +1,32 @@
+{
+  "kind": "inspection",
+  "outcome": "passed",
+  "source_revision": "6720e2ff7212b5e8e822219afd644211ccf318f5",
+  "source_file": "autoload/audio_manager.gd",
+  "ordered_runtime_soundwave_paths": [
+    "/Game/Snake/Audio/Sfx/sfx_chomp_a.sfx_chomp_a",
+    "/Game/Snake/Audio/Sfx/sfx_chomp_b.sfx_chomp_b",
+    "/Game/Snake/Audio/Sfx/sfx_chomp_c.sfx_chomp_c",
+    "/Game/Snake/Audio/Sfx/sfx_gasp.sfx_gasp",
+    "/Game/Snake/Audio/Sfx/sfx_bonk.sfx_bonk",
+    "/Game/Snake/Audio/Sfx/sfx_slide_down.sfx_slide_down",
+    "/Game/Snake/Audio/Sfx/sfx_milestone.sfx_milestone",
+    "/Game/Snake/Audio/Sfx/sfx_speed_up.sfx_speed_up",
+    "/Game/Snake/Audio/Sfx/sfx_ui_click.sfx_ui_click",
+    "/Game/Snake/Audio/Sfx/sfx_pop.sfx_pop",
+    "/Game/Snake/Audio/Music/music_garden_loop.music_garden_loop",
+    "/Game/Snake/Audio/Music/jingle_game_over.jingle_game_over",
+    "/Game/Snake/Audio/Music/jingle_new_best.jingle_new_best",
+    "/Game/Snake/Audio/Music/jingle_perfect.jingle_perfect"
+  ],
+  "source_and_target_digests": "evidence/r1-startup-assets-inventory.json",
+  "observations": [
+    "All 14 native SoundWave paths match the approved import mapping, all imported bytes match the accepted fingerprints, and the native lookup directory remains an explicit cook input.",
+    "GameMode attaches the game-instance audio subsystem before Title notification, advances its audio clock before run events, and detaches it at EndPlay. Source WAVs are directly played through nonspatial components, with only garden music looping.",
+    "Music and jingles share music gain and the title/pause 800 Hz low-pass. Effects have an independent SFX gain. Gain calculations preserve -10 dB music, -4 dB SFX and mute at volume <= 0.001; SFX changes preview UiClick.",
+    "The four-voice effect pool allows up to two of the same cue, fills the first idle voice, and replaces only a lower-priority voice when full. Cue gain, pitch variation and three chomp variants are mapped.",
+    "Fruit schedules pop after 0.05 s; death stops music and schedules bonk at 0.30 s and slide at 0.45 s. Sorted cue deadlines are advanced in the production gameplay tick and captured in Development dispatch traces.",
+    "Music restarts on a fresh run and its pitch interpolates over 0.50 s to the speed-mapped 1.00–1.08 range. Clear silences music. Game Over chooses a single perfect, new-best or game-over jingle in that precedence.",
+    "Playback, actual cook membership and rendered desktop sound still require final package checks. The Development trace records cue, chosen asset, expected and dispatch time, voice index and acceptance for automated comparison."
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "kind": "implementation",
+  "attempt_id": "620b9028-dbb5-4f8d-afa0-22379225397d",
+  "plan_revision": "r1",
+  "unit_id": "win64-delivery",
+  "outcome": "passed",
+  "candidate_revision": "sha256:2ad1babfbfd58c7ee4c0f69f3095a064cabf0a08cb0a2a370263e0a14b8997b0",
+  "platform": "Win64",
+  "configuration": "Development",
+  "unreal_engine": "5.8.4",
+  "package_path": "Saved/GEMS/candidate-r1/Windows",
+  "launch_executable": "Saved/GEMS/candidate-r1/Windows/SnakeRefactorUnreal.exe",
+  "game_binary": "Saved/GEMS/candidate-r1/Windows/SnakeRefactorUnreal/Binaries/Win64/SnakeRefactorUnreal.exe",
+  "fixture_checks": 94.0,
+  "rendered_fixture_arguments": [
+    "milestone",
+    "speed",
+    "near-miss",
+    "death",
+    "new-best",
+    "clear",
+    "fruit-apple",
+    "fruit-cherry",
+    "fruit-grapes"
+  ],
+  "remaining_live_checks": [
+    "Launch the same archive with rendering and sound enabled. Verify source and target desktop keyboard, mouse, focus, HUD and settings routing, rendered landscape and portrait appearance and effects, and audible playback.",
+    "Relaunch the same package against the same isolated native profile to verify visible settings persistence. Physical Windows touch is optional under r1 when matching hardware is available.",
+    "To inspect a rare outcome, pass -SnakeMigrationFixture=<name> with an absolute isolated -UserDir. The fixture begins paused and can be resumed with Esc or P."
+  ],
+  "technical_checks": [
+    {
+      "id": "package-win64",
+      "procedure": "GEMS ran the approved RunUAT BuildCookRun check. Both Win64 Development targets compiled and linked, and AutomationTool cooked, staged, packaged and archived the candidate at Saved/GEMS/candidate-r1/Windows. Exit code 0.",
+      "outcome": "passed",
+      "evidence": [
+        "technical-checks/911319cc-de67-4db5-aefb-561d55fbf0ac.log"
+      ]
+    },
+    {
+      "id": "packaged-scenarios",
+      "procedure": "GEMS ran the approved bounded Node runner against that archived game binary. One isolated NullRHI and no-sound process exited 0 after 94 assertions in eight groups. The main map and all fourteen cooked SoundWaves loaded. The bootstrap, game executable, and five content containers matched their recorded SHA-256 digests.",
+      "outcome": "passed",
+      "evidence": [
+        "technical-checks/7ea0f08b-b29e-41fe-a0ae-93d93bb47abb.log",
+        "evidence/r1-packaged-scenarios.json"
+      ]
+    }
+  ]
+}

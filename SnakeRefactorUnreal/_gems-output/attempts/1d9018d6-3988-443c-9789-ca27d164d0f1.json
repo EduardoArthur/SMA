@@ -1,0 +1,27 @@
+{
+  "kind": "implementation",
+  "attempt_id": "1d9018d6-3988-443c-9789-ca27d164d0f1",
+  "plan_revision": "r1",
+  "unit_id": "startup-assets",
+  "outcome": "passed",
+  "candidate_revision": "sha256:9e9f05031360ccd3398661a9eb3bf069302d5d2e459bd1599c5035b841028074",
+  "technical_checks": [
+    {
+      "id": "startup-cook-configuration",
+      "procedure": "Reopened the saved map in Unreal Editor 5.8.4, confirmed its package path, zero user-authored actors, no World Partition and no map-level GameMode override, and read the effective MapsToCook and DirectoriesToAlwaysCook values from Unreal packaging settings.",
+      "outcome": "passed",
+      "evidence": [
+        "evidence/r1-startup-assets-editor.json"
+      ]
+    },
+    {
+      "id": "soundwave-imports",
+      "procedure": "Reopened the 14 native SoundWave packages and compared import filenames, channel counts, sample rates and durations with the corresponding source WAVs. Ran gems evidence assets on the approved mappings to record both SHA-256 digests and confirm imported-file presence.",
+      "outcome": "passed",
+      "evidence": [
+        "evidence/r1-startup-assets-editor.json",
+        "evidence/r1-startup-assets-inventory.json"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "scenario": "Matched rendered Windows comparisons, focused input and settings observations, and per-application audio metering",
+  "plan_revision": "r1",
+  "candidate_revision": "sha256:2ad1babfbfd58c7ee4c0f69f3095a064cabf0a08cb0a2a370263e0a14b8997b0",
+  "files": [
+    {
+      "path": "evidence/r1-live-verification/runtime-observations.json",
+      "digest": "0d856a5a131377fdb8928f1f82733e7f45d282aaa34fa61341c03977726bcac9"
+    },
+    {
+      "path": "evidence/r1-live-verification/godot-death-no-shake-a.jpg",
+      "digest": "8d3016096211c1fdda83a3828e1fc342ac3471dc05e13192c12a1d1d8e7f0893"
+    },
+    {
+      "path": "evidence/r1-live-verification/godot-death-no-shake-b.jpg",
+      "digest": "20e8a4eeb1f378c92bda9c3e724723c6f3c9bc15b75464dd75dc92e712a0de35"
+    },
+    {
+      "path": "evidence/r1-live-verification/godot-death-shake-a.jpg",
+      "digest": "8ba06365c407712695ac814bb1b4ebe6b7b7f69d18c7f34a8f3ce5280bd6a76c"
+    },
+    {
+      "path": "evidence/r1-live-verification/godot-death-shake-b.jpg",
+      "digest": "c530ba77c45b9662617de6115719ba14d2ec1f256c37a05f77c159d51413f66d"
+    },
+    {
+      "path": "evidence/r1-live-verification/godot-equal-best.jpg",
+      "digest": "26a642a0d36ba1a459d47f3da336258e452bb1e5d62d9f0fb38b85430b6a4e4b"
+    },
+    {
+      "path": "evidence/r1-live-verification/godot-focus-paused.jpg",
+      "digest": "6147005cb032a5249e0ef7b02d9013a4a6dd4509d8ea13b5a82409f0a9c79575"
+    },
+    {
+      "path": "evidence/r1-live-verification/godot-fruit-milestone.jpg",
+      "digest": "8f5e663c56d77f7cb9775fbdc3ed3e936e0d6e94d7ea9c2fbf7a2d35c7557872"
+    },
+    {
+      "path": "evidence/r1-live-verification/godot-game-over.jpg",
+      "digest": "671661b86e234c24400cd3e5dc2e433cc8fd623f2a1a740b466102a4392f9f87"
+    },
+    {
+      "path": "evidence/r1-live-verification/godot-mouse-swipe-up.jpg",
+      "digest": "dbc014baa6b761e14721bbe35fe6df6de07f892c10c9c93545af473c9261faf7"
+    },
+    {
+      "path": "evidence/r1-live-verification/godot-near-miss.jpg",
+      "digest": "14cbb727d0e0ec10ea427da57013182e9cd51f0023057bfb0a7bee34ecc812ce"
+    },
+    {
+      "path": "evidence/r1-live-verification/godot-orientation-crossover.jpg",
+      "digest": "71fe42b37ceb11d72ba0cfaa42d9f32f2092430d3cc6104c89ada3a72dfd8e2a"
+    },
+    {
+      "path": "evidence/r1-live-verification/godot-perfect.jpg",
+      "digest": "227d0c7ee85556f5c45b26315c4014954cf36473fa07956b99fce4e7e5d55db0"
+    },
+    {
+      "path": "evidence/r1-live-verification/godot-ready-landscape.jpg",
+      "digest": "7f0fc1a8949586b327e6a9aaa5781fd871436814050a5eb4cfeae9f1817bc834"
+    },
+    {
+      "path": "evidence/r1-live-verification/godot-settings-default.jpg",
+      "digest": "d19f5dbcb5b31bffe55791f177b07d4992b3dffde596268300931bacfa9f36a9"
+    },
+    {
+      "path": "evidence/r1-live-verification/godot-settings-modified.jpg",
+      "digest": "8da12655ba72fc3e7a02c75fb0b3b278e33429f73073e9a6c695166f18040e4c"
+    },
+    {
+      "path": "evidence/r1-live-verification/godot-settings-relaunched.jpg",
+      "digest": "aa13359336650aaf0724ae032b144c6f12ee967a9ec61186fba9d22a5a806e5c"
+    },
+    {
+      "path": "evidence/r1-live-verification/godot-third-fruit.jpg",
+      "digest": "7e2c0b3b3e6e5ca98723b3dde9f73e5dd895d9227aaf20eaf67f6a43f3a66ed9"
+    },
+    {
+      "path": "evidence/r1-live-verification/godot-title-landscape.jpg",
+      "digest": "2679a9fb6353498114a2b50de7989f7727a74ba5a82b4f7bff46eb0c9b24f363"
+    },
+    {
+      "path": "evidence/r1-live-verification/godot-title-portrait.jpg",
+      "digest": "1d83bd60a274338bbdb08fbd4523077798a4def3f1499e2f6d0a4dd45ac635a5"
+    },
+    {
+      "path": "evidence/r1-live-verification/unreal-death-no-shake-a.jpg",
+      "digest": "485af607579a89c4c01c2fb1730671a4a161505286c5e99d4096c3dd5c5fa6e9"
+    },
+    {
+      "path": "evidence/r1-live-verification/unreal-death-no-shake-b.jpg",
+      "digest": "ea686f438dfce18df5271b5c1acd1c33deaa019624f86705042b7b4fc15aace3"
+    },
+    {
+      "path": "evidence/r1-live-verification/unreal-death-shake-a.jpg",
+      "digest": "5629d8d3f818de17d525c219610e03ed5b8a9c56c1e10529c7834fa52c75e694"
+    },
+    {
+      "path": "evidence/r1-live-verification/unreal-death-shake-b.jpg",
+      "digest": "1cb501747234ec39380859189f0a73889a1f85434306a881aa0a7494ae2dd3fd"
+    },
+    {
+      "path": "evidence/r1-live-verification/unreal-equal-best.jpg",
+      "digest": "b4a6db990887048b6ab003d3e95f92b64f54712824fe81b3b9ff92a31ddd6a30"
+    },
+    {
+      "path": "evidence/r1-live-verification/unreal-focus-paused.jpg",
+      "digest": "9680f19b247c2d7dfed4a0b17540c31ecc372575cf11b2727115251c1c5e101a"
+    },
+    {
+      "path": "evidence/r1-live-verification/unreal-fruit-milestone.jpg",
+      "digest": "2f332cb627bb79b3d889af28ffddae3aab820723e46881cb551295eeffb46b52"
+    },
+    {
+      "path": "evidence/r1-live-verification/unreal-game-over.jpg",
+      "digest": "f25668a36ffc41b9bedb1fa3f2e69a4bc05544ab8bf916e8ad442b0da9953032"
+    },
+    {
+      "path": "evidence/r1-live-verification/unreal-mouse-swipe-up.jpg",
+      "digest": "fb26831b87ebdd73ceaf63d6276bddc1456734424c9de78476c4ca88a4db1741"
+    },
+    {
+      "path": "evidence/r1-live-verification/unreal-near-miss.jpg",
+      "digest": "f4273a61ceadabad356dca6dd0d82a29ca69b66db50b95bc8cbdecb72f755a16"
+    },
+    {
+      "path": "evidence/r1-live-verification/unreal-orientation-crossover.jpg",
+      "digest": "6e56a160f3f756aff147c91046c5c9e1c710caba11ee623f017de9f97bf3f751"
+    },
+    {
+      "path": "evidence/r1-live-verification/unreal-perfect.jpg",
+      "digest": "238fa5e3dbc5773d34421581cbb505b52f95602c5a4fa29ac29c55f23453e547"
+    },
+    {
+      "path": "evidence/r1-live-verification/unreal-ready-landscape.jpg",
+      "digest": "d436555ec3c6c07108105156d2b042505fbda7df3cd235de0f876ad51b725f58"
+    },
+    {
+      "path": "evidence/r1-live-verification/unreal-settings-default.jpg",
+      "digest": "05618796c249ea3eb9ab9ca2976df326a1bc155e2406eeb83927b7df9a9e974a"
+    },
+    {
+      "path": "evidence/r1-live-verification/unreal-settings-modified.jpg",
+      "digest": "49129a4249f02bc77e73f5f0a34e8e3860fa9c3f2f3081ea32c4e8f67a37156c"
+    },
+    {
+      "path": "evidence/r1-live-verification/unreal-settings-relaunched.jpg",
+      "digest": "77fe6235dcd5b11deb78279f5cdf75fbd05326c5a0f2f39259f425d1e87ff9a2"
+    },
+    {
+      "path": "evidence/r1-live-verification/unreal-speed-onset.jpg",
+      "digest": "216c7603f6f5136a80ccee4ecbde031168828295f54825cdd65e14bbfc35e28e"
+    },
+    {
+      "path": "evidence/r1-live-verification/unreal-title-landscape.jpg",
+      "digest": "a3cd15c06d715fd0bf1eea75dfce24b2a5e87c885f6fa81c3550b8363763bc6a"
+    },
+    {
+      "path": "evidence/r1-live-verification/unreal-title-portrait.jpg",
+      "digest": "dd2e94915678a2444df859e68f7c9a05fff487a963d8c62f95eb20ef9e71611d"
+    }
+  ]
+}

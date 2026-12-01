@@ -1,0 +1,20 @@
+{
+  "kind": "inspection",
+  "outcome": "passed",
+  "source_revision": "6720e2ff7212b5e8e822219afd644211ccf318f5",
+  "source_files": [
+    "project.godot",
+    "game/input_handler.gd",
+    "game/game.gd",
+    "ui/screens.gd"
+  ],
+  "observations": [
+    "The native Enhanced Input context contains arrows/WASD and the Escape/P and O actions. The controller looks up action identity in the context at raw press time to preserve per-event ordering before frame aggregation. Unmapped fresh keyboard events go to Tap(true), including Space and Enter; IE_Repeat does not produce a press.",
+    "GameAndUI input prioritizes UI consumption and enables visible, unlocked cursor capture only during a press. Mobile virtual joysticks and touch-to-console shortcuts are disabled. O opens settings in Title/Paused, and O/Escape/P close the overlay. Run gates block all gameplay actions while settings are open.",
+    "Unconsumed left press and primary touch start or retry through the same tap rule, or resume Paused as pointer input. Native Windows WM_POINTER touch avoids duplicate mouse generation. The adapter also rejects touch-emulated mouse key events and concurrent mouse/touch starts.",
+    "InputTouch forwards Began/Moved/FirstMove/Ended with the native device and finger. Only Touch1 starts a gesture and its full identity is retained. Held mouse motion samples the game viewport cursor; both movement paths scale the viewport position to the same canvas coordinates.",
+    "At a 30-unit Euclidean displacement, Move chooses the dominant axis, with horizontal priority on ties, and re-anchors even if turn buffering refuses the move. Closing or opening settings and flushing focus clear pointer state.",
+    "Local UE 5.8.4 source shows FSceneViewport OnFocusLost and OnViewportDeactivated ultimately call UGameViewportClient::LostFocus, which flushes the controller. The native override cancels pointer state and pauses only when Playing.",
+    "Physical keyboard, native window focus, real pointer dispatch, and the physical-touch option remain runtime checks. HUD buttons and the settings overlay presentation attach to these interfaces in presentation-audio."
+  ]
+}

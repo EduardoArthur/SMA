@@ -1,0 +1,48 @@
+{
+  "plan_revision": "r1",
+  "plan_digest": "91545eaf885f93f2a7e311fcf779e0b47272effc28827f4122053beab356d5d2",
+  "candidate_attempt": "620b9028-dbb5-4f8d-afa0-22379225397d",
+  "candidate_revision": "sha256:2ad1babfbfd58c7ee4c0f69f3095a064cabf0a08cb0a2a370263e0a14b8997b0",
+  "source_revision": "6720e2ff7212b5e8e822219afd644211ccf318f5",
+  "source_tree": "fe66cec70c587551a305f39356346684114a0471",
+  "source_runtime": "Godot 4.7.2.stable.official.ed1daf0bf, OpenGL Compatibility",
+  "candidate_runtime": "Unreal 5.8.4 packaged Win64 Development, PCD3D_SM6",
+  "environment": "Windows 10 22H2 build 19045, AMD Radeon RX 7600. Source code and package were inspected read-only. Rendered games used the approved archive and a copy of the tracked Godot source. Settings and gameplay used process-specific source and destination profiles. A preliminary reference title render read the preexisting score before the profile override was confirmed. I closed that session before gameplay or settings input and discarded that frame.",
+  "identity_check": "All seven packaged archive fingerprints and both packaged evidence digests match the delivery record. The source subdirectory is clean and has the accepted tree.",
+  "desktop": {
+    "inputs": "Space and indicated Windows keys, left click, held upward mouse drag and switching foreground windows. Game startup and ordinary gameplay used normal entry points.",
+    "observed": "Both displayed Ready with Score 0, played after the ready delay, displayed a frozen wall-death pose followed by Game Over, and retried. Held mouse drags from eligible Game Over entered play and turned upward. A foreground transfer during play opened Paused in both. Settings on both used GUI buttons, with Unreal additionally responding to the injected O key. Unreal accepted the injected P pause and kept its settings overlay open when Space was pressed.",
+    "physical_key_probe": {
+      "method": "A read-only input observer was added to the isolated Godot copy. It logged the logical and physical key values before routing. It did not accept, generate or alter these events.",
+      "inputs": ["Escape", "O", "W", "Up", "P"],
+      "logical_codes": [4194305, 79, 87, 4194320, 80],
+      "physical_codes": [4194313, 4194313, 4194313, 4194313, 4194313],
+      "consequence": "The injected keys did not match Godot's physical InputMap entries. The comparison cannot establish matching physical-key bindings. Verify arrows, WASD, O, P and Esc with an actual keyboard; compare settings closing and overlay consumption in Title and Paused."
+    },
+    "frames": ["godot-ready-landscape.jpg", "unreal-ready-landscape.jpg", "godot-game-over.jpg", "unreal-game-over.jpg", "godot-mouse-swipe-up.jpg", "unreal-mouse-swipe-up.jpg", "godot-focus-paused.jpg", "unreal-focus-paused.jpg"]
+  },
+  "orientation_and_settings": {
+    "viewports": ["1280x720", "720x900"],
+    "observed": "Matched fresh Title frames showed 20x15 with right-facing start and 15x20 with up-facing start. In both games an active portrait run paused when the native maximize button changed the window to landscape, preserving the portrait board. The crossover used an isolated 0.1x simulation-speed option on each game to leave time for window automation. The fixed-step tolerances were verified separately at normal simulation rate. Both games restored two previously altered volume sliders and the disabled shake setting after relaunch. Source save recorded music 0.25, SFX 0.65 and shake false. The Unreal slider positions and switch persisted in the same native save and agree with the packaged settings fixtures. Matching clear fixtures raised Best from 0 to 10 and showed NEW BEST. Matching subsequent 10-point runs left Best at 10 and omitted the NEW BEST banner.",
+    "frames": ["godot-title-landscape.jpg", "unreal-title-landscape.jpg", "godot-title-portrait.jpg", "unreal-title-portrait.jpg", "godot-orientation-crossover.jpg", "unreal-orientation-crossover.jpg", "godot-settings-default.jpg", "unreal-settings-default.jpg", "godot-settings-modified.jpg", "unreal-settings-modified.jpg", "godot-settings-relaunched.jpg", "unreal-settings-relaunched.jpg", "godot-perfect.jpg", "unreal-perfect.jpg", "godot-equal-best.jpg", "unreal-equal-best.jpg"]
+  },
+  "presentation": {
+    "method": "Observed matching Windows clients at both sizes and took before/after frames for the targeted clear, fruit, milestone, near-miss, speed and death scenarios. Reference fixture code changed only the starting state on the isolated source copy. Candidate used its packaged Development fixture switch. Near-miss, speed and death runs used temporary 0.1x simulation speed to help capture the short effects. Captured frames sample the effects and were not used to judge animation timing.",
+    "observed": "Matched boards retained checkerboard, hedge, HUD band and contextual overlays. Apple, cherry and grape artwork was recognizable. Both moved between grid centers, changed expression on a wall near miss and fruit pickup, displayed the fruit score change and milestone confetti, and showed streaks around the third-fruit speed transition. The terminal fixtures gave the wall-death expression or the PERFECT card and matching 10-point best. Candidate font, control sizes, and some rounded artwork and effect trajectories differ within the approved qualitative comparison. Controls, score and contextual text remained readable at both dimensions.",
+    "death_shake": {
+      "method": "Two sampled frames during Dying for each game and setting. For the board edge, scan left across y=500 and down from y=80 through x=500 for the first hedge pixel with green more than 25 above red. Coordinates are screenshot-relative, including the window border. HUD label positions were observed fixed in each same-game pair.",
+      "godot_enabled_edge_xy": [[218, 96], [225, 109]],
+      "godot_disabled_edge_xy": [[222, 102], [222, 102]],
+      "unreal_enabled_edge_xy": [[219, 98], [221, 104]],
+      "unreal_disabled_edge_xy": [[222, 103], [222, 103]]
+    },
+    "frames": ["godot-fruit-milestone.jpg", "unreal-fruit-milestone.jpg", "godot-near-miss.jpg", "unreal-near-miss.jpg", "godot-third-fruit.jpg", "unreal-speed-onset.jpg", "godot-death-shake-a.jpg", "godot-death-shake-b.jpg", "unreal-death-shake-a.jpg", "unreal-death-shake-b.jpg", "godot-death-no-shake-a.jpg", "godot-death-no-shake-b.jpg", "unreal-death-no-shake-a.jpg", "unreal-death-no-shake-b.jpg"]
+  },
+  "audio": {
+    "method": "Sample the peak of each process's WASAPI render session on the local Windows endpoint at 100 ms intervals. Each run started with an eligible Game Over, retried with Space, and let the normal run hit the wall. Meter samples were restricted to the known game process IDs, with no capture of the shared system mix.",
+    "godot": { "pid": 18748, "samples": 75, "nonzero_samples": 45, "maximum_normalized_peak": 0.468811 },
+    "unreal": { "pid": 14472, "samples": 75, "nonzero_samples": 43, "maximum_normalized_peak": 0.172964 },
+    "interpretation": "Both live runs reached the audio endpoint. Meter amplitude differences are not a measured equivalence failure. The packaged trace independently verifies all 14 loaded assets, cue routing, settings and voices, and dispatch at 0.066667, 0.316667 and 0.466667 seconds for the pop, bonk and slide. Per-cue listening and the perceived mixes were not observed. The installed Windows build is below 20348, the documented minimum for the direct per-process loopback API. No process-isolated listenable waveform was available through the used tools."
+  },
+  "physical_touch": "No touch-capable input surface was available for a device-level comparison. Mouse emulation and packaged adapter evidence are recorded independently."
+}

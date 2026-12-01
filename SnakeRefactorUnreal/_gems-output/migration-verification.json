@@ -1,0 +1,60 @@
+{
+  "kind": "verification",
+  "plan_revision": "r1",
+  "plan_digest": "91545eaf885f93f2a7e311fcf779e0b47272effc28827f4122053beab356d5d2",
+  "attempt_id": "620b9028-dbb5-4f8d-afa0-22379225397d",
+  "candidate_revision": "sha256:2ad1babfbfd58c7ee4c0f69f3095a064cabf0a08cb0a2a370263e0a14b8997b0",
+  "source_revision": "6720e2ff7212b5e8e822219afd644211ccf318f5",
+  "source_tree": "fe66cec70c587551a305f39356346684114a0471",
+  "candidate_context": "The existing Unreal Engine 5.8.4 Win64 Development archive at Saved/GEMS/candidate-r1/Windows. All seven package file hashes and both packaged evidence digests match the final attempt. Normal and fixture launches used the same existing package and isolated profiles. The clean Godot 4.7.2 source was rendered from a separate copy.",
+  "results": [
+    {
+      "criterion_id": "grid-rules",
+      "outcome": "passed",
+      "evidence": ["migration-diagnosis.json", "evidence-runs/r1-win64-packaged-scenarios.json"],
+      "notes": "Compared the source model suite and the corresponding 19 packaged grid assertions covering both three-cell defaults, reversal, wall and self collisions, vacating and occupied tails, growth, 10-point scoring, legal fruit selection, and the three cosmetic types. Repeatability was assessed within each engine at fixed seeds, as approved. The exact outcomes match."
+    },
+    {
+      "criterion_id": "progress-and-board-clear",
+      "outcome": "passed",
+      "evidence": ["migration-diagnosis.json", "evidence-runs/r1-win64-packaged-scenarios.json", "evidence-runs/r1-live-windows-comparison.json"],
+      "notes": "Compared the accepted near-miss, cooldown, milestone, speed and terminal references to the 15 packaged progress assertions. A matched live wall-avoidance fixture showed the gasp and successful turn. Matching isolated 3×1 clear fixtures showed PERFECT and NEW BEST at 10 points, with the exact board-clear event and immediate Game Over verified by the fixture trace."
+    },
+    {
+      "criterion_id": "desktop-run-and-timing",
+      "outcome": "passed",
+      "evidence": ["migration-diagnosis.json", "evidence-runs/r1-win64-packaged-scenarios.json", "evidence-runs/r1-live-windows-comparison.json"],
+      "notes": "Matched source state ordering against the packaged deterministic run trace and observed normal launches reach Title, Ready, Playing, Paused, Dying, Game Over and retry. The trace matched directional starts, the two-turn buffer, tick cap and frozen accumulator exactly. Measured Ready at 1.000000 s, Dying-to-Game-Over at 1.200000 s and retry unlock at 0.516667 s. Each is at threshold or within one 1/60 s update late, inside the approved 16.7 ms tolerance."
+    },
+    {
+      "criterion_id": "windows-input-and-gestures",
+      "outcome": "inconclusive",
+      "evidence": ["migration-diagnosis.json", "evidence-runs/r1-win64-packaged-scenarios.json", "evidence-runs/r1-live-windows-comparison.json"],
+      "notes": "Observed matching left click, upward mouse-held turn, focus-loss pause and clickable settings. The packaged adapter passed 13 assertions, including touch deduplication, secondary rejection, short and L-shaped gestures and overlay gating. Unreal accepted injected keys, but the Godot observer showed Escape, O, W, Up and P delivered the same physical keycode despite correct logical values. This prevents an equivalent physical keyboard comparison. On both live games, verify arrows and WASD during play, P and Esc pause and resume, then use O in Title and Paused and O, P or Esc in Settings while checking overlay consumption."
+    },
+    {
+      "criterion_id": "orientation-settings-and-best",
+      "outcome": "passed",
+      "evidence": ["migration-diagnosis.json", "evidence-runs/r1-win64-packaged-scenarios.json", "evidence-runs/r1-live-windows-comparison.json"],
+      "notes": "Matched live 1280×720 and 720×900 windows selected the expected board and starting direction. Both games paused a playing portrait run at native maximize to landscape and kept the portrait grid. This focused resize check used matched 0.1× simulation speed to allow desktop window interaction. Fresh defaults and 0.05 settings steps are covered in the packaged fixtures and source settings code. Both rendered games restored changed Music, Sound Effects and disabled shake after relaunch. A 10-point clear raised a zero best and showed NEW BEST, and a subsequent equal result omitted the banner and preserved 10."
+    },
+    {
+      "criterion_id": "rendered-board-hud-and-feedback",
+      "outcome": "passed",
+      "evidence": ["migration-diagnosis.json", "evidence-runs/r1-win64-packaged-scenarios.json", "evidence-runs/r1-live-windows-comparison.json"],
+      "notes": "At both approved client sizes, live comparisons showed matching checkerboard and hedge placement, context for the score, settings and run states, readable overlays, recognizable fruit and interpolated movement. Matched fixture frames showed fruit feedback, wall avoidance with gasp, third-fruit streaks, milestone confetti, death expression and clear feedback. The hedge moved across same-game death frames with shake enabled and stayed fixed with shake disabled, with HUD positions stable in each pair. Fonts, overlay sizes and particle paths differ within the approved qualitative scope. The effect captures are sampled frames with temporary slowdown for short events, rather than animation timing measurements."
+    },
+    {
+      "criterion_id": "audio-events-and-mix",
+      "outcome": "inconclusive",
+      "evidence": ["migration-diagnosis.json", "evidence-runs/r1-win64-packaged-scenarios.json", "evidence-runs/r1-live-windows-comparison.json"],
+      "notes": "All 14 packaged waves loaded. The trace matches low-pass state and 800 Hz target, gains, pitch, voice limits and priority, cue selection and terminal jingle precedence. Pop, bonk and slide dispatched at 0.066667, 0.316667 and 0.466667 s, within one update late. The live Ready-to-wall-death-and-Game-Over run produced positive WASAPI session readings for both games, confirming output reached the local endpoint. No process-isolated listening capture was available on this Windows build. A local listener must compare the title and pause filter, independent volume/mute, and selected fruit, near-miss, milestone, speed, death and terminal cues against the same outputs."
+    },
+    {
+      "criterion_id": "physical-windows-touch",
+      "outcome": "inconclusive",
+      "evidence": ["evidence-runs/r1-live-windows-comparison.json"],
+      "notes": "No touch-capable input surface was available for the optional device-level test. No hardware compatibility claim is made."
+    }
+  ]
+}

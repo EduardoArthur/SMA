@@ -1,0 +1,336 @@
+{
+  "kind": "plan",
+  "validation_profile": "standard",
+  "revision": "r1",
+  "strategy": "Migrate the Godot 4.7 Snake desktop game from the accepted 4.7.2 source snapshot into the existing Unreal Engine 5.8.4 Win64 project. Port the rules and runtime callbacks to native C++, preserve the source's single-player ownership and event flow, and draw the board and HUD with native Slate. Keep startup, window and input defaults in Unreal configuration or native Enhanced Input bindings. Author the empty startup map and import the source WAVs in the Unreal editor. Validate one Win64 Development package and reuse it for automated fixtures and a rendered desktop comparison under Standard.",
+  "final_validation_unit": "win64-delivery",
+  "units": [
+    {
+      "id": "startup-assets",
+      "description": "Map the project.godot main scene and game/game.tscn startup container to /Game/Snake/Maps/SnakeStartup. Create a non-partitioned empty level via Unreal Editor. Import the 14 WAVs used by autoload/audio_manager.gd as SoundWaves under /Game/Snake/Audio/Music and /Game/Snake/Audio/Sfx. Use Config/DefaultGame.ini to include the startup map and always cook the audio directory for native lookup. Author the shell and imports without requiring custom game classes in editor assets.",
+      "depends_on": [],
+      "paths": [
+        "Content/Snake/Maps/SnakeStartup.umap",
+        "Content/Snake/Audio/Sfx/sfx_chomp_a.uasset",
+        "Content/Snake/Audio/Sfx/sfx_chomp_b.uasset",
+        "Content/Snake/Audio/Sfx/sfx_chomp_c.uasset",
+        "Content/Snake/Audio/Sfx/sfx_bonk.uasset",
+        "Content/Snake/Audio/Sfx/sfx_gasp.uasset",
+        "Content/Snake/Audio/Sfx/sfx_milestone.uasset",
+        "Content/Snake/Audio/Sfx/sfx_pop.uasset",
+        "Content/Snake/Audio/Sfx/sfx_slide_down.uasset",
+        "Content/Snake/Audio/Sfx/sfx_speed_up.uasset",
+        "Content/Snake/Audio/Sfx/sfx_ui_click.uasset",
+        "Content/Snake/Audio/Music/music_garden_loop.uasset",
+        "Content/Snake/Audio/Music/jingle_game_over.uasset",
+        "Content/Snake/Audio/Music/jingle_new_best.uasset",
+        "Content/Snake/Audio/Music/jingle_perfect.uasset",
+        "Config/DefaultGame.ini"
+      ],
+      "technical_checks": [
+        {
+          "id": "startup-cook-configuration",
+          "kind": "inspection",
+          "procedure": "Inspect the saved map in the Unreal editor and compare its package path and empty, non-partitioned ownership with the startup and cook entries. Check that the audio directory is an explicit cook input."
+        },
+        {
+          "id": "soundwave-imports",
+          "kind": "asset-integrity",
+          "procedure": "Use the source, target and mode entries in asset_mapping to run gems evidence assets against the imported files. Record source and target digests and read the native SoundWave import provenance, original clip lengths and sample rates. Import mode establishes presence and provenance. Cooked membership and playable routing are checked using the package."
+        }
+      ]
+    },
+    {
+      "id": "snake-model",
+      "description": "Translate game/snake_model.gd, game/step_result.gd and config/game_config.gd with game_config.tres defaults into the engine-independent FSnakeModel, FSnakeStepResult and rules values in SnakeModel. Preserve integer grid coordinates, body history for interpolation, direction and collision order, fruit placement, score and speed outputs. Expose seeded construction and fixture setup for the final test driver while keeping production runs randomly seeded.",
+      "depends_on": [],
+      "paths": [
+        "Source/SnakeRefactorUnreal/Snake/SnakeModel.h",
+        "Source/SnakeRefactorUnreal/Snake/SnakeModel.cpp"
+      ],
+      "technical_checks": [
+        {
+          "id": "model-mapping",
+          "kind": "inspection",
+          "procedure": "Compare reset and step ordering, departing-tail exception, score, clear, random free cell selection, milestones and capped speed formula to the GDScript and its existing test fixtures. Inspect configuration defaults and state passed to the view."
+        }
+      ]
+    },
+    {
+      "id": "windows-gameplay",
+      "description": "Map game/game.gd and autoload/events.gd to the native SnakeRun state machine and delegates with ASnakeGameMode owning the run, update timing and startup. Map game/input_handler.gd and project.godot actions to ASnakePlayerController's Enhanced Input mappings and unhandled key, pointer and primary touch routing. Carry over focus, orientation and overlay rules. Map autoload/save_data.gd to USnakeSaveGame with the same defaults and explicit save points. Point DefaultEngine.ini to SnakeStartup and SnakeGameMode, set first-launch 1280×720 window defaults, and configure mouse/cursor behavior so title, settings and board input receive their events.",
+      "depends_on": [
+        "startup-assets",
+        "snake-model"
+      ],
+      "paths": [
+        "Source/SnakeRefactorUnreal/Snake/SnakeRun.h",
+        "Source/SnakeRefactorUnreal/Snake/SnakeRun.cpp",
+        "Source/SnakeRefactorUnreal/Snake/SnakeGameMode.h",
+        "Source/SnakeRefactorUnreal/Snake/SnakeGameMode.cpp",
+        "Source/SnakeRefactorUnreal/Snake/SnakePlayerController.h",
+        "Source/SnakeRefactorUnreal/Snake/SnakePlayerController.cpp",
+        "Source/SnakeRefactorUnreal/Snake/SnakeSaveGame.h",
+        "Config/DefaultEngine.ini",
+        "Config/DefaultInput.ini",
+        "Config/DefaultGameUserSettings.ini"
+      ],
+      "technical_checks": [
+        {
+          "id": "native-lifecycle-and-save",
+          "kind": "inspection",
+          "procedure": "Trace the normal startup path, state/tick event ordering, 2-tick cap, pause and focus behavior, orientation changes, and save default/read/write timing against the source."
+        },
+        {
+          "id": "windows-input-bindings",
+          "kind": "inspection",
+          "procedure": "Trace source physical directions, Esc/P, O, generic fresh key, left click and primary gesture paths through native listeners and unhandled fallback. Inspect overlay consumption, single tap routing, re-anchoring and the 30 canvas-unit threshold."
+        }
+      ]
+    },
+    {
+      "id": "presentation-audio",
+      "description": "Map config/palette.gd, view/board_view.gd, view/snake_view.gd, view/fruit_view.gd, view/juice scripts and ui/screens.gd to native Slate board and HUD rendering owned by ASnakeHUD. Keep board layout, animated snake and fruit, event-specific effects, camera-equivalent board offsets and settings UI. Map ui/fonts.gd to the available engine fallback. Implement autoload/audio_manager.gd as a game-instance audio subsystem that consumes the same game events, binds the 14 SoundWaves and applies music, effects, settings and priority rules. Wire the named HUD and audio owner in SnakeGameMode.",
+      "depends_on": [
+        "windows-gameplay"
+      ],
+      "paths": [
+        "Source/SnakeRefactorUnreal/Snake/SnakeHUD.h",
+        "Source/SnakeRefactorUnreal/Snake/SnakeHUD.cpp",
+        "Source/SnakeRefactorUnreal/Snake/SSnakeBoard.h",
+        "Source/SnakeRefactorUnreal/Snake/SSnakeBoard.cpp",
+        "Source/SnakeRefactorUnreal/Snake/SSnakeScreens.h",
+        "Source/SnakeRefactorUnreal/Snake/SSnakeScreens.cpp",
+        "Source/SnakeRefactorUnreal/Snake/SnakeAudioSubsystem.h",
+        "Source/SnakeRefactorUnreal/Snake/SnakeAudioSubsystem.cpp",
+        "Source/SnakeRefactorUnreal/Snake/SnakeGameMode.cpp",
+        "Source/SnakeRefactorUnreal/SnakeRefactorUnreal.Build.cs"
+      ],
+      "technical_checks": [
+        {
+          "id": "view-and-settings-mapping",
+          "kind": "inspection",
+          "procedure": "Check the source palette, board fitting and centering, interpolation, fruit reaction, timed feedback, score and screen roles and settings controls against the native draw and event paths. Verify the view does not own rule state and screen shake moves only the board view."
+        },
+        {
+          "id": "audio-routing-and-cook-inputs",
+          "kind": "inspection",
+          "procedure": "Review all 14 SoundWave references and compare event mappings, effect priority/concurrency, volume conversions, directions of filtering and pitch changes, timer offsets and jingle selection to AudioManager. Check the music loop and one-shot settings and the explicit audio cooking directory."
+        }
+      ]
+    },
+    {
+      "id": "win64-delivery",
+      "description": "Add a Development-only packaged test entry and a bounded Node runner. The test entry drives production model, state, input adapter, save and audio routing code with deterministic fixture inputs, verifies the loaded startup map and all 14 cooked SoundWaves, writes a fresh compact report, and exits with status. Allow the same fixture inputs to be selected in a rendered Development session for milestone, clear and other difficult-to-stage outcomes. Build, cook, stage and archive one Development package. Keep the normal launch available for desktop startup and the settings relaunch.",
+      "depends_on": [
+        "presentation-audio"
+      ],
+      "paths": [
+        "Source/SnakeRefactorUnreal/Snake/SnakeMigrationTests.h",
+        "Source/SnakeRefactorUnreal/Snake/SnakeMigrationTests.cpp",
+        "Source/SnakeRefactorUnreal/Snake/SnakeGameMode.cpp",
+        "Tools/TestSnakeCandidate.cjs"
+      ],
+      "technical_checks": [
+        {
+          "id": "package-win64",
+          "kind": "build",
+          "command": [
+            "C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe",
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            "& 'C:/Program Files/Epic Games/UE_5.8/Engine/Build/BatchFiles/RunUAT.bat' BuildCookRun '-project=C:/Users/Edu/IdeaProjects/SMA/SnakeRefactorUnreal/SnakeRefactorUnreal.uproject' -target=SnakeRefactorUnreal -platform=Win64 -clientconfig=Development -build -cook -stage -pak -package -archive '-archivedirectory=C:/Users/Edu/IdeaProjects/SMA/SnakeRefactorUnreal/Saved/GEMS/candidate-r1' -unattended -nop4\nexit $LASTEXITCODE"
+          ],
+          "procedure": "Run the local UE 5.8.4 RunUAT BuildCookRun wrapper under PowerShell for SnakeRefactorUnreal Win64 Development. Archive to the current attempt's empty output location at Saved/GEMS/candidate-r1. Preserve any prior archive separately before a retry. Require success and the Windows archive with the executable and cooked content. Keep the GEMS build log."
+        },
+        {
+          "id": "packaged-scenarios",
+          "kind": "test",
+          "command": [
+            "C:/Program Files/nodejs/node.exe",
+            "Tools/TestSnakeCandidate.cjs",
+            "Saved/GEMS/candidate-r1/Windows",
+            "_gems-output/evidence/r1-packaged-scenarios.json"
+          ],
+          "procedure": "Resolve the actual archived Game target binary from Windows/SnakeRefactorUnreal/Binaries/Win64 to capture its status. Launch it once with -SnakeMigrationTests, a unique absolute -SnakeMigrationReport and isolated -UserDir, using -unattended -nullrhi -nosound for deterministic cases. Inherit the GEMS log handles and read the separate report file. Require exit zero, an explicit pass for each planned fixture group and a fresh report within a bounded timeout. Check archive bootstrap presence, hash the archived game executable and cooked container files, and write one compact result. Include core rules, run transitions, input adapter, save behavior, viewport/layout logic, cue dispatch and map/SoundWave loads. Real Windows input, visible presentation and audible cues are reviewed on the same package with rendering and sound enabled."
+        }
+      ]
+    }
+  ],
+  "criteria": [
+    {
+      "id": "grid-rules",
+      "phase": "verification",
+      "scenario": "Diagnosis S01 and S04. Port the fixture inputs from tests/test_snake_model.gd, including both default board shapes, reversal, wall hit, departing tail, synthetic growth into the tail and fruit at (6,5) from head (5,5). See SnakeModel.reset, step and spawn_fruit.",
+      "method": "Compare the existing Godot fixture results to the packaged fixture report. Use known fruit cells for collision/growth and equal seeds within each engine for repeatability.",
+      "expected": "Start with three body cells at landscape (10,7) headed right and portrait (7,10) headed up. Reversal has no effect. Wall and self death report the correct cause and leave the body fixed. A vacating tail is safe and a growing tail is occupied. Eating holds the tail, adds one segment and 10 points, and respawns only on an unoccupied in-bounds cell with one of three cosmetic types. The same seed reproduces each engine's own fruit sequence.",
+      "required": true,
+      "tolerance": null
+    },
+    {
+      "id": "progress-and-board-clear",
+      "phase": "verification",
+      "scenario": "Diagnosis S05. Run the near-miss, speed, milestone and 3×1 terminal fixtures from tests/test_snake_model.gd, and observe downstream events from Game._emit_events and Game._finish_run.",
+      "method": "Compare model and packaged run event/state records under matching injected steps, including repeat near-miss events around the cooldown boundary. Use the rendered Development fixture and an isolated source fixture to observe the terminal card.",
+      "expected": "Avoiding a wall/body by turning produces a near miss except when that tick eats. The controller rate-limits the cue for 1.5 s. Speed is 7 at 0–2 fruit, 7.5 at 3 and 8 at 6, adding 0.5 every 3 fruit to a cap of 15 at 48. Milestones occur at lengths 10, 25, 50 and 100. The last fruit clears the 3×1 fixture, sets no fruit, emits the terminal event, and enters Game Over immediately with PERFECT!.",
+      "required": true,
+      "tolerance": null
+    },
+    {
+      "id": "desktop-run-and-timing",
+      "phase": "verification",
+      "scenario": "Diagnosis S02, S03 and S06. From Title start Ready, allow automatic start and separately use a direction. Inject Up, Left and Down inside the first playing interval with known fruit position, pause/resume, advance through a fatal wall step, and try retry before and at its gate. See Game._process, request_turn, _run_ticks and on_tap.",
+      "method": "Compare deterministic packaged state, head, queue and accumulator traces to source event order. Use explicit before/after threshold probes and simulated update steps no larger than 1/60 s. Check the same screen transitions from the normal packaged launch.",
+      "expected": "Title leads to a fresh Ready with score 0. Direction input starts play immediately; the automatic Ready delay is 1.00 s. The two-turn queue accepts Up then Left, rejects the excess Down and a reversal, and processes at most two ticks per update with excess lag clamped. Pause preserves grid state and the accumulator. Fatal tick enters DYING and the Game Over transition is at 1.20 s. Retry stays locked for 0.50 s and then enters Ready.",
+      "required": true,
+      "tolerance": "One simulated update (≤16.7 ms) after the 1.00 s, 1.20 s and 0.50 s thresholds. Early transition fails. State, event order and tick counts compare exactly."
+    },
+    {
+      "id": "windows-input-and-gestures",
+      "phase": "verification",
+      "scenario": "Diagnosis S02, S03, S07 and S09. Use source project.godot bindings, InputHandler._unhandled_input and _on_drag, and Screens._unhandled_input. Check physical desktop input and adapter-level gestures.",
+      "method": "Exercise arrow keys, WASD on the test Windows keyboard, an ordinary fresh key, Esc/P, O, left button and focus transfer on both visible applications. Use packaged adapter fixtures for primary tap deduplication, short and long L-shaped movement, secondary touch and overlay consumption. Observe mouse-held drag on the source and candidate with the source mouse-to-touch setting enabled.",
+      "expected": "Arrows and WASD turn under the same state rules. A fresh key or left press starts/retries in eligible states. Esc/P, the pause button, pause overlay clicks and focus loss follow the source gates. O opens settings in Title/Paused, and O/Esc/P/Back closes settings without affecting the underlying run. The settings overlay blocks gameplay input. A primary drag requests a turn on its dominant axis once the displacement reaches 30 canvas units and re-anchors at that point even if the controller rejects the turn. Secondary touch is ignored and a tap counts once.",
+      "required": true,
+      "tolerance": null
+    },
+    {
+      "id": "orientation-settings-and-best",
+      "phase": "verification",
+      "scenario": "Diagnosis S06–S07. Resize through landscape and portrait at Title and while Playing. Change both volume controls and shake in Settings, finish a higher and equal scoring run, and relaunch with the same isolated profile. See Game._on_viewport_resized, Game._finish_run, Screens._build_settings and SaveData.",
+      "method": "Use the same two viewport shapes on the rendered source and package and compare grid/orientation and freeze. Read the packaged trace for save defaults and records, then compare visible state before and after relaunch without rebuilding.",
+      "expected": "Title and a new Ready pick 20×15 right or 15×20 up as appropriate. A Playing flip pauses with the current board retained. Fresh settings are 0 best, 0.8 music, 0.8 SFX and shake on. Settings apply immediately, use 0.05 volume steps and survive closing and restarting. A strictly higher score is saved and shows NEW BEST!; an equal or lower score leaves it unchanged.",
+      "required": true,
+      "tolerance": null
+    },
+    {
+      "id": "rendered-board-hud-and-feedback",
+      "phase": "verification",
+      "scenario": "Diagnosis S02, S07 and S08. Render matched landscape and portrait windows and observe start, movement, near miss, fruit, milestone, death, pause, clear and Settings. See BoardView.layout, SnakeView._path_points, FruitView._draw, Juice, CameraShake, Screens and Palette.",
+      "method": "Capture matching frames and a short rendered clip using the isolated source and the packaged target. Use 1280×720 and a matching portrait client area on both engines. Drive rare outcomes with identical fixture states on an isolated Godot copy and in the packaged Development fixture mode. Use the runtime trace to relate transient effects to the triggering events.",
+      "expected": "The grid fits below a reserved HUD band at both tested sizes and visibly reads as the source checkerboard and hedge. Score/best and the contextual controls and overlays stay legible, with state-appropriate visibility and source palette roles. The snake interpolates across ticks and shows contextual reactions. The three fruit types and their approach reaction are recognizable. Fruit, near miss, milestone, speed, death and clear feedback follow their source triggers. Board shake follows the source effects and remains zero when disabled; HUD stays stable.",
+      "required": true,
+      "tolerance": null
+    },
+    {
+      "id": "audio-events-and-mix",
+      "phase": "verification",
+      "scenario": "Diagnosis S08. Compare AudioManager event handlers, volume rules and the 14 mapped WAVs while entering Title, play and pause, eating, triggering speed/milestones, dying, clearing, and setting a new best.",
+      "method": "Use packaged trace to confirm all cooked SoundWaves load, verify scheduled dispatch and mix/priority state with controlled fixtures, and listen to both rendered sessions using the same audio output. Reuse the same rendered event run as the visual comparison.",
+      "expected": "The source music loop plays and is low-passed at 800 Hz in Title/Paused. Music and SFX volume work independently including mute. Movement speed drives the music pitch up to 1.08. Chomp variants, pop, gasp, milestones, speed, UI, bonk and slide follow the corresponding events. Pop is scheduled at 0.05 s; bonk at 0.30 s and slide at 0.45 s after death. Up to four SFX voices and two same-sound instances obey source priority. A single terminal jingle follows perfect > new best > game over precedence.",
+      "required": true,
+      "tolerance": "One simulated update (≤16.7 ms) after the three scheduled cue times. Cue identity, ordering, mix intent and voice limits compare exactly. Listening checks are qualitative and do not measure device latency."
+    },
+    {
+      "id": "physical-windows-touch",
+      "phase": "verification",
+      "scenario": "Diagnosis S09. On a touch-capable Windows device, compare a primary tap, a first-finger L-shaped swipe, a secondary-finger swipe, and a tap inside the Settings overlay.",
+      "method": "If the device is available, repeat the actions on the same rendered source and packaged target and record the input routing and resulting states. Record device access with the outcome.",
+      "expected": "Primary tap is handled once, valid first-finger gestures take turns, secondary touches do not steer, and Settings consumes its touches.",
+      "required": false,
+      "tolerance": null
+    }
+  ],
+  "reference": {
+    "source_revision": "6720e2ff7212b5e8e822219afd644211ccf318f5",
+    "source_tree": "fe66cec70c587551a305f39356346684114a0471",
+    "godot": "Project declares 4.7. The accepted source diagnosis ran 4.7.2.stable.official.ed1daf0bf with 49 passing model assertions, then a headless main-scene smoke.",
+    "unreal": "Unreal Engine 5.8.4 installed at C:/Program Files/Epic Games/UE_5.8. Destination target is SnakeRefactorUnreal Win64 Development. See the accepted migration-diagnosis.json for S01–S09 and the source script citations."
+  },
+  "decisions": [
+    "The startup map is an editor-authored native asset. The runtime, HUD, settings and event-backed audio behavior have native owners in the existing module. Native input bindings reuse the Unreal Enhanced Input defaults already configured.",
+    "The 14 source WAVs are imported with original basenames. Packaging lists the startup map and audio cook directory; the test mode loads them via the same paths as normal play.",
+    "Standard validation uses one package and a compact fixture report. Group the visible input, appearance and audio checks in shared rendered runs. Use focused fixture launches or a settings relaunch on the same package where the scenario needs them. The isolated source reference and target profiles protect existing saves."
+  ],
+  "limitations": [
+    "Existing Godot user://save.cfg import is excluded in r1. Save behavior is reproduced from a fresh Unreal slot using the same user-visible defaults and write conditions. Existing players start with a new score and settings in the Unreal build.",
+    "Identical Godot and Unreal random sequences are excluded. Both use randomly seeded production runs, with free-cell selection, the three cosmetic types and same-seed repeatability within each engine. Match exact fruit cells through fixtures when comparing other behavior.",
+    "Physical Windows touch is an optional device check because equipment is unconfirmed. The port includes primary tap and swipe behavior, with mandatory packaged adapter fixtures and normal Windows keyboard and mouse checks. Record a device-level observation before making a device compatibility claim.",
+    "The source snapshot contains no Fredoka font file. Use an Unreal fallback font. Require source layout, palette roles, animation and effect intent in the two rendered viewports. Per-pixel glyphs, engine antialiasing and random particle paths may differ. The application icon, branding of the launcher, and Web export are outside the gameplay package scope.",
+    "The source diagnosis is static plus headless. Observe both live applications for Windows focus, pointer routing, appearance and audible behavior. Cue timings are verified at runtime dispatch with a known update size; exact device-output latency and bit-identical mixer output are outside scope. This checks event scheduling and audible correspondence on the test device.",
+    "Development is the single approved validation configuration. Shipping performance, installer behavior and other platforms would require separate validation."
+  ],
+  "technical_review": [
+    "The GEMS engine coordinator verified the local UE 5.8.4 editor, RunUAT and Windows bootstrap inputs, Visual Studio 2022 MSVC 14.44 and Windows SDK 10.0.22621. The local engine supports the non-partitioned map, native GameMode binding and explicit map/audio cook settings. A benign Node-to-PowerShell invocation with inherited output verified argument quoting and propagation of a nonzero child exit status.",
+    "All 14 source WAV headers were checked as PCM16 mono (22,050 Hz for music/jingles and 44,100 Hz for SFX). UE 5.8.4 SoundFactory declares WAV import. User-facing playback and actual cooked availability remain final checks.",
+    "The baseline contains no authored Unreal map, Blueprint or gameplay. No new destination compilation, asset import, cook or package was run during planning. The designated Engine Specialist owns editor asset creation and final checks."
+  ],
+  "evidence_plan": [
+    "Use GEMS asset evidence for the import mapping and keep compact inspection results for the prerequisite attempts.",
+    "Retain the GEMS build/test logs, archived binary and container identity, and a single packaged fixture summary with scenario evidence and explicit exit status. Point verification to the same candidate and bundle compatible shared observations.",
+    "Keep the minimum matching frame/audio evidence and input observations required for the qualitative criteria. Independently review or perform a focused rerun on the same candidate when a result is missing or needs clarification."
+  ],
+  "asset_mapping": [
+    {
+      "source": "assets/audio/sfx/sfx_chomp_a.wav",
+      "target": "Content/Snake/Audio/Sfx/sfx_chomp_a.uasset",
+      "mode": "import"
+    },
+    {
+      "source": "assets/audio/sfx/sfx_chomp_b.wav",
+      "target": "Content/Snake/Audio/Sfx/sfx_chomp_b.uasset",
+      "mode": "import"
+    },
+    {
+      "source": "assets/audio/sfx/sfx_chomp_c.wav",
+      "target": "Content/Snake/Audio/Sfx/sfx_chomp_c.uasset",
+      "mode": "import"
+    },
+    {
+      "source": "assets/audio/sfx/sfx_bonk.wav",
+      "target": "Content/Snake/Audio/Sfx/sfx_bonk.uasset",
+      "mode": "import"
+    },
+    {
+      "source": "assets/audio/sfx/sfx_gasp.wav",
+      "target": "Content/Snake/Audio/Sfx/sfx_gasp.uasset",
+      "mode": "import"
+    },
+    {
+      "source": "assets/audio/sfx/sfx_milestone.wav",
+      "target": "Content/Snake/Audio/Sfx/sfx_milestone.uasset",
+      "mode": "import"
+    },
+    {
+      "source": "assets/audio/sfx/sfx_pop.wav",
+      "target": "Content/Snake/Audio/Sfx/sfx_pop.uasset",
+      "mode": "import"
+    },
+    {
+      "source": "assets/audio/sfx/sfx_slide_down.wav",
+      "target": "Content/Snake/Audio/Sfx/sfx_slide_down.uasset",
+      "mode": "import"
+    },
+    {
+      "source": "assets/audio/sfx/sfx_speed_up.wav",
+      "target": "Content/Snake/Audio/Sfx/sfx_speed_up.uasset",
+      "mode": "import"
+    },
+    {
+      "source": "assets/audio/sfx/sfx_ui_click.wav",
+      "target": "Content/Snake/Audio/Sfx/sfx_ui_click.uasset",
+      "mode": "import"
+    },
+    {
+      "source": "assets/audio/music/music_garden_loop.wav",
+      "target": "Content/Snake/Audio/Music/music_garden_loop.uasset",
+      "mode": "import"
+    },
+    {
+      "source": "assets/audio/music/jingle_game_over.wav",
+      "target": "Content/Snake/Audio/Music/jingle_game_over.uasset",
+      "mode": "import"
+    },
+    {
+      "source": "assets/audio/music/jingle_new_best.wav",
+      "target": "Content/Snake/Audio/Music/jingle_new_best.uasset",
+      "mode": "import"
+    },
+    {
+      "source": "assets/audio/music/jingle_perfect.wav",
+      "target": "Content/Snake/Audio/Music/jingle_perfect.uasset",
+      "mode": "import"
+    }
+  ]
+}

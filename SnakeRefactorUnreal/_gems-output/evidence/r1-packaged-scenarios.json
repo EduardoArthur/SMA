@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "passed": true,
+  "archive": "Saved/GEMS/candidate-r1/Windows",
+  "build": "Win64 Development",
+  "candidate_revision": "sha256:2ad1babfbfd58c7ee4c0f69f3095a064cabf0a08cb0a2a370263e0a14b8997b0",
+  "binary": "SnakeRefactorUnreal/Binaries/Win64/SnakeRefactorUnreal.exe",
+  "fingerprints": [
+    {
+      "path": "SnakeRefactorUnreal.exe",
+      "sha256": "27fad5f3e5855a145d3785a9c94f4415559010bf32fd0a3185bb1d249eef416c"
+    },
+    {
+      "path": "SnakeRefactorUnreal/Binaries/Win64/SnakeRefactorUnreal.exe",
+      "sha256": "056c7f079415fef086c40f12b0172e0a9d8ad6407bebe1382dcb9d1b231705a8"
+    },
+    {
+      "path": "SnakeRefactorUnreal/Content/Paks/SnakeRefactorUnreal-Windows.pak",
+      "sha256": "74af4942f116df6eb9d3e26a2fc65ae87a061c7741250c9285de890fb762b52a"
+    },
+    {
+      "path": "SnakeRefactorUnreal/Content/Paks/SnakeRefactorUnreal-Windows.ucas",
+      "sha256": "9086d6627b87e0f42de803bab0cc8d28cdbb087cb23fdefd93731a99ebc1da0c"
+    },
+    {
+      "path": "SnakeRefactorUnreal/Content/Paks/SnakeRefactorUnreal-Windows.utoc",
+      "sha256": "82d0f0bdac0e51a601bf5123a5367619c2b2efaf77742b02914aaf8c3ee220ef"
+    },
+    {
+      "path": "SnakeRefactorUnreal/Content/Paks/global.ucas",
+      "sha256": "1e66e40ebe0eb101cf84ec4d92643319eb2a176ac125fa1486c465c3c9415354"
+    },
+    {
+      "path": "SnakeRefactorUnreal/Content/Paks/global.utoc",
+      "sha256": "cd476047e240b095acfbb83b58f09426f61039bb7e5d2e556f332a1c278959d9"
+    }
+  ],
+  "exit_code": 0,
+  "execution": "One packaged game process with NullRHI, no sound, and an isolated native save directory",
+  "fixture_results": [
+    {
+      "id": "startup-assets",
+      "checks": 4,
+      "passed": true,
+      "failures": [],
+      "observations": [
+        "/Game/Snake/Maps/SnakeStartup"
+      ]
+    },
+    {
+      "id": "grid-rules",
+      "checks": 19,
+      "passed": true,
+      "failures": [],
+      "observations": []
+    },
+    {
+      "id": "progress-and-board-clear",
+      "checks": 15,
+      "passed": true,
+      "failures": [],
+      "observations": []
+    },
+    {
+      "id": "desktop-run-and-timing",
+      "checks": 11,
+      "passed": true,
+      "failures": [],
+      "observations": [
+        "Simulated seconds at transition: Ready 1.000000, Dying 1.200000, retry 0.516667"
+      ]
+    },
+    {
+      "id": "windows-input-and-gestures",
+      "checks": 13,
+      "passed": true,
+      "failures": [],
+      "observations": []
+    },
+    {
+      "id": "orientation-settings-and-best",
+      "checks": 9,
+      "passed": true,
+      "failures": [],
+      "observations": []
+    },
+    {
+      "id": "board-layout",
+      "checks": 4,
+      "passed": true,
+      "failures": [],
+      "observations": [
+        "Measured source-derived geometry in the packaged binary. Rendered art and HUD input are live review items."
+      ]
+    },
+    {
+      "id": "audio-events-and-mix",
+      "checks": 19,
+      "passed": true,
+      "failures": [],
+      "observations": [
+        "sfx_pop scheduled 0.050000 s, dispatched 0.066667 s",
+        "sfx_bonk scheduled 0.300000 s, dispatched 0.316667 s",
+        "sfx_slide_down scheduled 0.450000 s, dispatched 0.466667 s",
+        "Recorded scheduling, routing, gains and active-voice policy with audio output disabled."
+      ]
+    }
+  ]
+}

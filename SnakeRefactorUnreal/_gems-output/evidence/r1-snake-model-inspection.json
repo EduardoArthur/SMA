@@ -1,0 +1,51 @@
+{
+  "kind": "inspection",
+  "outcome": "passed",
+  "source_revision": "6720e2ff7212b5e8e822219afd644211ccf318f5",
+  "source_files": [
+    "game/snake_model.gd",
+    "game/step_result.gd",
+    "config/game_config.gd",
+    "config/game_config.tres",
+    "tests/test_snake_model.gd"
+  ],
+  "matching_defaults": {
+    "start_length": "3",
+    "start_delay": "1.0",
+    "speed_start": "7.0",
+    "speed_step": "0.5",
+    "fruits_per_step": "3",
+    "speed_cap": "15.0",
+    "input_buffer_size": "2",
+    "points_per_fruit": "10",
+    "near_miss_cooldown": "1.5",
+    "fruit_panic_range": "3",
+    "swipe_threshold": "30.0",
+    "gameover_input_lock": "0.5",
+    "death_freeze": "0.3",
+    "death_sequence": "1.2",
+    "grid_landscape": [
+      20,
+      15
+    ],
+    "grid_portrait": [
+      15,
+      20
+    ],
+    "milestones": [
+      10,
+      25,
+      50,
+      100
+    ]
+  },
+  "findings": [
+    "Reset uses integer center, horizontal orientation on a square grid, and three trailing segments. Both interpolation snapshots begin equal before spawning; score and fruit count reset.",
+    "Step accepts only a nonzero different nonreverse turn, then checks wall and body in that order. A fatal step keeps current and previous body cells fixed; it retains an applied direction, as in the source.",
+    "The departing tail does not block an ordinary step and does block growth. Near misses consider the abandoned heading, ignore the departing tail, and are suppressed on eating.",
+    "On a legal step, snapshot the body before inserting the new head. On growth, keep the tail, award 10 points, detect strict speed increases and milestones, then respawn. Otherwise remove the departing tail.",
+    "The speed function uses floor(fruits / 3) and caps at 15. A full board clears the fruit to (-1, -1), with no new random draw.",
+    "Fruit selection enumerates free cells by row and draws both position and cosmetic index from one FRandomStream. An explicit seed gives repeatability in Unreal; production uses a fresh engine seed and retains the stream across resets.",
+    "The model exposes const state for views and a fixture snapshot loader for synthetic positions, including the source growth-on-tail case. Unreal runtime compilation and packaged fixture execution are scheduled for win64-delivery."
+  ]
+}
