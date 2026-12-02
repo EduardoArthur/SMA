@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "sequence": 21,
+  "timestamp": "2026-12-01T05:58:19.026Z",
+  "phase": "implementation",
+  "type": "attempt-finished",
+  "actor": "gems-ue5-programmer-lead",
+  "attempt": {
+    "id": "13beb4ba-35c8-4350-a0bd-ae1ab15f9bce",
+    "status": "passed",
+    "unit_id": "validation-fixtures",
+    "actor": "gems-ue5-programmer-lead",
+    "plan_revision": "r2",
+    "plan_digest": "d1991f858b04f9939db8686720205a244544f82a12779295cb89f0b79c1b71f3",
+    "dependencies": {
+      "gameplay-scene": "e303e9a1-bfec-48a5-8deb-8f79cdbfbabd"
+    },
+    "before": {
+      "Source/TetrisUnrealMigrate/TetrisPlayerController.h": "c6463b9d260a1aa1b1765b19f1b2d265952f3e588b54902682ad6f719752ab99",
+      "Source/TetrisUnrealMigrate/TetrisPlayerController.cpp": "b48a89641c46bf9543e8f62924b30f0290631a5488c7523cee807689d43ff397",
+      "Source/TetrisUnrealMigrate/TetrisValidation.h": "623c1d7bdd2d7b82bf3ffd14c3e652582101eb163dbf1d2ca6d9f459f9b350ee",
+      "Source/TetrisUnrealMigrate/TetrisValidation.cpp": "dbd4da30a9f5ecedfb8f5f9f433a1a1ce2ba2e0e5da4305c0923603fa4fea25b",
+      "Scripts/Invoke-TetrisMigrationValidation.ps1": "f5abc10bdf184da1f975966402b90c3e9ff6dd317a7e03a33a15d8ca34661971"
+    },
+    "candidate_revision": "validation-fixtures-r2-30717b3ee5b6",
+    "files": {
+      "Source/TetrisUnrealMigrate/TetrisPlayerController.h": "c6463b9d260a1aa1b1765b19f1b2d265952f3e588b54902682ad6f719752ab99",
+      "Source/TetrisUnrealMigrate/TetrisPlayerController.cpp": "b48a89641c46bf9543e8f62924b30f0290631a5488c7523cee807689d43ff397",
+      "Source/TetrisUnrealMigrate/TetrisValidation.h": "623c1d7bdd2d7b82bf3ffd14c3e652582101eb163dbf1d2ca6d9f459f9b350ee",
+      "Source/TetrisUnrealMigrate/TetrisValidation.cpp": "dbd4da30a9f5ecedfb8f5f9f433a1a1ce2ba2e0e5da4305c0923603fa4fea25b",
+      "Scripts/Invoke-TetrisMigrationValidation.ps1": "30717b3ee5b6a0786e76e90279719acacb0bd0271fe185404b74ae6ee96fa2e0"
+    },
+    "result": {
+      "path": "attempts/13beb4ba-35c8-4350-a0bd-ae1ab15f9bce.json",
+      "digest": "e994df436dbdc8ea54af4c3601c53a5894c4d8ad3d05b78f951a8238f93ecbdf"
+    },
+    "evidence": []
+  },
+  "state": {
+    "phase": "implementation",
+    "attempts": [
+      {
+        "id": "3f4cad50-663e-4656-bd69-be985b62e4cf",
+        "status": "passed",
+        "unit_id": "board-rules",
+        "actor": "gems-ue5-programmer-lead",
+        "plan_revision": "r2",
+        "plan_digest": "d1991f858b04f9939db8686720205a244544f82a12779295cb89f0b79c1b71f3",
+        "dependencies": {},
+        "before": {
+          "Source/TetrisUnrealMigrate/TetrisBoardState.h": null,
+          "Source/TetrisUnrealMigrate/TetrisBoardState.cpp": null
+        },
+        "candidate_revision": "board-rules-r2-47021ac545a0-d6698e203486",
+        "files": {
+          "Source/TetrisUnrealMigrate/TetrisBoardState.h": "47021ac545a09a7f2d15d02bbde8d831d2c57aa1d3ff4470683dabf2174e422e",
+          "Source/TetrisUnrealMigrate/TetrisBoardState.cpp": "d6698e2034860e0d00e1655e75da32a024fd9e6d29895e0edf5a72325f0a09fd"
+        },
+        "result": {
+          "path": "attempts/3f4cad50-663e-4656-bd69-be985b62e4cf.json",
+          "digest": "13595824a18f93ce7e28fa8383b3d77f0441b908a57b32687d54be736c7960a5"
+        },
+        "evidence": []
+      },
+      {
+        "id": "f7d970c5-d56c-406a-94a0-75e5d711479d",
+        "status": "passed",
+        "unit_id": "match-state",
+        "actor": "gems-ue5-programmer-lead",
+        "plan_revision": "r2",
+        "plan_digest": "d1991f858b04f9939db8686720205a244544f82a12779295cb89f0b79c1b71f3",
+        "dependencies": {
+          "board-rules": "3f4cad50-663e-4656-bd69-be985b62e4cf"
+        },
+        "before": {
+          "Source/TetrisUnrealMigrate/TetrisMatch.h": null,
+          "Source/TetrisUnrealMigrate/TetrisMatch.cpp": null,
+          "Source/TetrisUnrealMigrate/TetrisHighScoreSave.h": null
+        },
+        "candidate_revision": "match-state-r2-fcd3b8c7b574-e5c352220e6b-9a7fd35d27c1",
+        "files": {
+          "Source/TetrisUnrealMigrate/TetrisMatch.h": "fcd3b8c7b5748a8203addf8b9dcd1e9eb0d2b2c9343c6cdf07a90c208273da5c",
+          "Source/TetrisUnrealMigrate/TetrisMatch.cpp": "e5c352220e6ba30f46f36a42a108bd2530afa73432d26123f697e076464b946a",
+          "Source/TetrisUnrealMigrate/TetrisHighScoreSave.h": "9a7fd35d27c1bbad0aa8e1d0b05353f0eab16e50fe3503311983d93cfd648260"
+        },
+        "result": {
+          "path": "attempts/f7d970c5-d56c-406a-94a0-75e5d711479d.json",
+          "digest": "63c9975025a0a3b33a592ff2e02d8611f5fdce012339ba30a35b8aee60f794d9"
+        },
+        "evidence": []
+      },
+      {
+        "id": "9199bbd2-f9e8-4307-9e69-507dcf6bb123",
+        "status": "passed",
+        "unit_id": "media",
+        "actor": "gems-ue5-programmer-lead",
+        "plan_revision": "r2",
+        "plan_digest": "d1991f858b04f9939db8686720205a244544f82a12779295cb89f0b79c1b71f3",
+        "dependencies": {},
+        "before": {
+          "SourceAssets/synthwave_horizon.svg": null,
+          "SourceAssets/main-theme.wav": null,
+          "SourceAssets/tetris-launcher-icon.png": null,
+          "Content/Tetris/Media/T_Horizon.uasset": null,
+          "Content/Tetris/Media/SW_MainTheme.uasset": null,
+          "Build/Windows/Application.ico": null
+        },
+        "candidate_revision": "media-r2-9428719c0372-8d223a9e05ca-b9f58d095ea2",
+        "files": {
+          "SourceAssets/synthwave_horizon.svg": "cecbb95a1cceabda03e06e0abdf599c9ceeb593d3f5aa9476570bc8e6645ea8f",
+          "SourceAssets/main-theme.wav": "b75946959e0adf70c404b4f8cf0f9b3c65818b8073bb829fc3ec4b16612ca943",
+          "SourceAssets/tetris-launcher-icon.png": "15dc4c40d18dbabb67d18350d49f932b5c2ab6dc5bd890798e8134cd270270c7",
+          "Content/Tetris/Media/T_Horizon.uasset": "9428719c03727c4feb423c8f91f3c4d33cf126e1d12e032fea285d20f6904b56",
+          "Content/Tetris/Media/SW_MainTheme.uasset": "b9f58d095ea2a427586c6986fdc6f449181e33f077655d4517a1bdc9daf7e6ae",
+          "Build/Windows/Application.ico": "8d223a9e05ca1870c0c0da283279d5c2203fdc3288adc89a87da286d17f4d59c"
+        },
+        "result": {
+          "path": "attempts/9199bbd2-f9e8-4307-9e69-507dcf6bb123.json",
+          "digest": "ddf76488bf40f704312c1de8f9b46c99c20a163a406a16c3c317599fc18d8256"
+        },
+        "evidence": [
+          {
+            "path": "evidence/media-9199bbd2-mapping.json",
+            "digest": "3f829886d82101c34e79f9a7ff64afb8de23876e80bf3cdd722380c9733466b0"
+          },
+          {
+            "path": "evidence/media-9199bbd2-visual-integrity.json",
+            "digest": "996ac9cb9c06c576494188b1f0d1b1ae98bb355fd99164b65c001d204c25cdbe"
+          }
+        ]
+      },
+      {
+        "id": "e303e9a1-bfec-48a5-8deb-8f79cdbfbabd",
+        "status": "passed",
+        "unit_id": "gameplay-scene",
+        "actor": "gems-ue5-programmer-lead",
+        "plan_revision": "r2",
+        "plan_digest": "d1991f858b04f9939db8686720205a244544f82a12779295cb89f0b79c1b71f3",
+        "dependencies": {
+          "match-state": "f7d970c5-d56c-406a-94a0-75e5d711479d",
+          "media": "9199bbd2-f9e8-4307-9e69-507dcf6bb123"
+        },
+        "before": {
+          "Config/DefaultEngine.ini": "6b4ba6762117ee764b6e6ac713ab04f41441f7f4850c6b1e290ba443a0ac2225",
+          "Config/DefaultGameUserSettings.ini": null,
+          "Source/TetrisUnrealMigrate/TetrisUnrealMigrate.Build.cs": "2128be96602e50871f2202ee1e5d45e04dd76291850e2c3c19bbe7f4a16c41cb",
+          "Source/TetrisUnrealMigrate/TetrisGameMode.h": null,
+          "Source/TetrisUnrealMigrate/TetrisGameMode.cpp": null,
+          "Source/TetrisUnrealMigrate/TetrisPlayerController.h": null,
+          "Source/TetrisUnrealMigrate/TetrisPlayerController.cpp": null,
+          "Source/TetrisUnrealMigrate/TetrisGameView.h": null,
+          "Source/TetrisUnrealMigrate/TetrisGameView.cpp": null,
+          "Source/TetrisUnrealMigrate/TetrisAudio.h": null,
+          "Source/TetrisUnrealMigrate/TetrisAudio.cpp": null,
+          "Content/Tetris/Maps/TetrisGame.umap": null
+        },
+        "candidate_revision": "gameplay-scene-r2-60baba7b82ea-0d158cbe0b5f-63fea67d4cd8",
+        "files": {
+          "Config/DefaultEngine.ini": "424b37a9c8a73e77a8728d89b3e13aaa050f3ca3d171800340ca2eb70f74fa2e",
+          "Config/DefaultGameUserSettings.ini": "96d399f29b39d1870936aff44d160a76b1056a7b03751a82d8d20108d1cbfdc8",
+          "Source/TetrisUnrealMigrate/TetrisUnrealMigrate.Build.cs": "c545188704d5d0c125d1e1e65e2630b53aa27ba7a458f166ef865474c47320d0",
+          "Source/TetrisUnrealMigrate/TetrisGameMode.h": "1877892dc935bd687920c5244ca24788f3138f4fb1710fd1092681027421868d",
+          "Source/TetrisUnrealMigrate/TetrisGameMode.cpp": "bf0207fa0b041d7822b68d02d93e3beef7372a875669a746452ccc70b3a13293",
+          "Source/TetrisUnrealMigrate/TetrisPlayerController.h": "130588a7cd265c471b9122700459cfca7534e2728f110359a42fe688f7f1aafb",
+          "Source/TetrisUnrealMigrate/TetrisPlayerController.cpp": "60baba7b82ea0ab945cd2c409fc156498a55212244279de9ad09058bfd0574b2",
+          "Source/TetrisUnrealMigrate/TetrisGameView.h": "e42c14c60f7a5b92b3385f6e5a046177cbe05c6eb42b0454a314359ea31a3f57",
+          "Source/TetrisUnrealMigrate/TetrisGameView.cpp": "0d158cbe0b5ff607fa9d61634f42cf7f0b14e3c232a12519e5450b2f107570ad",
+          "Source/TetrisUnrealMigrate/TetrisAudio.h": "541ae4cc7e6b845d22dbd9abbfff789f34614ebbb875f80c714e1e2ab9bac005",
+          "Source/TetrisUnrealMigrate/TetrisAudio.cpp": "f9a0150aa03c795cbf05d4b9f52ec9ed51a3c08df0b8e12cb65d1e4aaf8efc79",
+          "Content/Tetris/Maps/TetrisGame.umap": "63fea67d4cd8c461e3aa60a768f8d8c6ad9dd4847b34b39a9a73504e4c4cd3dc"
+        },
+        "result": {
+          "path": "attempts/e303e9a1-bfec-48a5-8deb-8f79cdbfbabd.json",
+          "digest": "ceb3fde64c625993132ff92d17cab9f7ed00dbaef66e5358287fb4136a3d5da2"
+        },
+        "evidence": []
+      },
+      {
+        "id": "ba9092cc-23f0-4cac-870a-1b877d17302c",
+        "status": "passed",
+        "unit_id": "validation-fixtures",
+        "actor": "gems-ue5-programmer-lead",
+        "plan_revision": "r2",
+        "plan_digest": "d1991f858b04f9939db8686720205a244544f82a12779295cb89f0b79c1b71f3",
+        "dependencies": {
+          "gameplay-scene": "e303e9a1-bfec-48a5-8deb-8f79cdbfbabd"
+        },
+        "before": {
+          "Source/TetrisUnrealMigrate/TetrisPlayerController.h": "130588a7cd265c471b9122700459cfca7534e2728f110359a42fe688f7f1aafb",
+          "Source/TetrisUnrealMigrate/TetrisPlayerController.cpp": "60baba7b82ea0ab945cd2c409fc156498a55212244279de9ad09058bfd0574b2",
+          "Source/TetrisUnrealMigrate/TetrisValidation.h": null,
+          "Source/TetrisUnrealMigrate/TetrisValidation.cpp": null,
+          "Scripts/Invoke-TetrisMigrationValidation.ps1": null
+        },
+        "candidate_revision": "validation-fixtures-r2-b48a89641c46-dbd4da30a9f5-f5abc10bdf18",
+        "files": {
+          "Source/TetrisUnrealMigrate/TetrisPlayerController.h": "c6463b9d260a1aa1b1765b19f1b2d265952f3e588b54902682ad6f719752ab99",
+          "Source/TetrisUnrealMigrate/TetrisPlayerController.cpp": "b48a89641c46bf9543e8f62924b30f0290631a5488c7523cee807689d43ff397",
+          "Source/TetrisUnrealMigrate/TetrisValidation.h": "623c1d7bdd2d7b82bf3ffd14c3e652582101eb163dbf1d2ca6d9f459f9b350ee",
+          "Source/TetrisUnrealMigrate/TetrisValidation.cpp": "dbd4da30a9f5ecedfb8f5f9f433a1a1ce2ba2e0e5da4305c0923603fa4fea25b",
+          "Scripts/Invoke-TetrisMigrationValidation.ps1": "f5abc10bdf184da1f975966402b90c3e9ff6dd317a7e03a33a15d8ca34661971"
+        },
+        "result": {
+          "path": "attempts/ba9092cc-23f0-4cac-870a-1b877d17302c.json",
+          "digest": "b274b14db258736df40a2947dc4d0240ee68ed9d1a6dab2aba58a992edf123b6"
+        },
+        "evidence": []
+      },
+      {
+        "id": "19905b27-4335-4529-8c30-a5f341ed0712",
+        "status": "failed",
+        "unit_id": "delivery",
+        "actor": "gems-ue5-programmer-lead",
+        "plan_revision": "r2",
+        "plan_digest": "d1991f858b04f9939db8686720205a244544f82a12779295cb89f0b79c1b71f3",
+        "dependencies": {
+          "validation-fixtures": "ba9092cc-23f0-4cac-870a-1b877d17302c"
+        },
+        "before": {},
+        "validation_approval": {
+          "attempt_id": "19905b27-4335-4529-8c30-a5f341ed0712",
+          "plan_revision": "r2",
+          "digest": "87fce58d526ffb4b09eeee46b4e6a964de9ae1e53fc44469c7afd1df5a45114b",
+          "actor": "developer"
+        },
+        "check_runs": [
+          {
+            "id": "a5fc9c01-e969-4ca6-b1d4-062592d5f7f1",
+            "check_id": "windows-development-package",
+            "actor": "gems-ue5-programmer-lead",
+            "outcome": "failed",
+            "exit_code": 1,
+            "signal": null,
+            "evidence": {
+              "path": "technical-checks/a5fc9c01-e969-4ca6-b1d4-062592d5f7f1.log",
+              "digest": "776284c0db18851a2ef5af58a864b6a2304936bdf1e8be69e654c5d694025db6"
+            }
+          }
+        ],
+        "validation_inputs": {
+          "Build/Windows/Application.ico": "8d223a9e05ca1870c0c0da283279d5c2203fdc3288adc89a87da286d17f4d59c",
+          "Config/DefaultEngine.ini": "424b37a9c8a73e77a8728d89b3e13aaa050f3ca3d171800340ca2eb70f74fa2e",
+          "Config/DefaultGameUserSettings.ini": "96d399f29b39d1870936aff44d160a76b1056a7b03751a82d8d20108d1cbfdc8",
+          "Content/Tetris/Maps/TetrisGame.umap": "63fea67d4cd8c461e3aa60a768f8d8c6ad9dd4847b34b39a9a73504e4c4cd3dc",
+          "Content/Tetris/Media/SW_MainTheme.uasset": "b9f58d095ea2a427586c6986fdc6f449181e33f077655d4517a1bdc9daf7e6ae",
+          "Content/Tetris/Media/T_Horizon.uasset": "9428719c03727c4feb423c8f91f3c4d33cf126e1d12e032fea285d20f6904b56",
+          "Scripts/Invoke-TetrisMigrationValidation.ps1": "f5abc10bdf184da1f975966402b90c3e9ff6dd317a7e03a33a15d8ca34661971",
+          "Source/TetrisUnrealMigrate/TetrisAudio.cpp": "f9a0150aa03c795cbf05d4b9f52ec9ed51a3c08df0b8e12cb65d1e4aaf8efc79",
+          "Source/TetrisUnrealMigrate/TetrisAudio.h": "541ae4cc7e6b845d22dbd9abbfff789f34614ebbb875f80c714e1e2ab9bac005",
+          "Source/TetrisUnrealMigrate/TetrisBoardState.cpp": "d6698e2034860e0d00e1655e75da32a024fd9e6d29895e0edf5a72325f0a09fd",
+          "Source/TetrisUnrealMigrate/TetrisBoardState.h": "47021ac545a09a7f2d15d02bbde8d831d2c57aa1d3ff4470683dabf2174e422e",
+          "Source/TetrisUnrealMigrate/TetrisGameMode.cpp": "bf0207fa0b041d7822b68d02d93e3beef7372a875669a746452ccc70b3a13293",
+          "Source/TetrisUnrealMigrate/TetrisGameMode.h": "1877892dc935bd687920c5244ca24788f3138f4fb1710fd1092681027421868d",
+          "Source/TetrisUnrealMigrate/TetrisGameView.cpp": "0d158cbe0b5ff607fa9d61634f42cf7f0b14e3c232a12519e5450b2f107570ad",
+          "Source/TetrisUnrealMigrate/TetrisGameView.h": "e42c14c60f7a5b92b3385f6e5a046177cbe05c6eb42b0454a314359ea31a3f57",
+          "Source/TetrisUnrealMigrate/TetrisHighScoreSave.h": "9a7fd35d27c1bbad0aa8e1d0b05353f0eab16e50fe3503311983d93cfd648260",
+          "Source/TetrisUnrealMigrate/TetrisMatch.cpp": "e5c352220e6ba30f46f36a42a108bd2530afa73432d26123f697e076464b946a",
+          "Source/TetrisUnrealMigrate/TetrisMatch.h": "fcd3b8c7b5748a8203addf8b9dcd1e9eb0d2b2c9343c6cdf07a90c208273da5c",
+          "Source/TetrisUnrealMigrate/TetrisPlayerController.cpp": "b48a89641c46bf9543e8f62924b30f0290631a5488c7523cee807689d43ff397",
+          "Source/TetrisUnrealMigrate/TetrisPlayerController.h": "c6463b9d260a1aa1b1765b19f1b2d265952f3e588b54902682ad6f719752ab99",
+          "Source/TetrisUnrealMigrate/TetrisUnrealMigrate.Build.cs": "c545188704d5d0c125d1e1e65e2630b53aa27ba7a458f166ef865474c47320d0",
+          "Source/TetrisUnrealMigrate/TetrisValidation.cpp": "dbd4da30a9f5ecedfb8f5f9f433a1a1ce2ba2e0e5da4305c0923603fa4fea25b",
+          "Source/TetrisUnrealMigrate/TetrisValidation.h": "623c1d7bdd2d7b82bf3ffd14c3e652582101eb163dbf1d2ca6d9f459f9b350ee",
+          "SourceAssets/main-theme.wav": "b75946959e0adf70c404b4f8cf0f9b3c65818b8073bb829fc3ec4b16612ca943",
+          "SourceAssets/synthwave_horizon.svg": "cecbb95a1cceabda03e06e0abdf599c9ceeb593d3f5aa9476570bc8e6645ea8f",
+          "SourceAssets/tetris-launcher-icon.png": "15dc4c40d18dbabb67d18350d49f932b5c2ab6dc5bd890798e8134cd270270c7"
+        },
+        "files": {},
+        "result": {
+          "path": "attempts/19905b27-4335-4529-8c30-a5f341ed0712.json",
+          "digest": "562e49e3b252d5aba80ce1e222cc316a83eecec244d5f1cc7a2feea0e0f5381f"
+        },
+        "evidence": [
+          {
+            "path": "technical-checks/a5fc9c01-e969-4ca6-b1d4-062592d5f7f1.log",
+            "digest": "776284c0db18851a2ef5af58a864b6a2304936bdf1e8be69e654c5d694025db6"
+          }
+        ],
+        "failure": {
+          "action": "autofix",
+          "reason": "The approved validation runner loses the launched process exit code under Windows PowerShell 5.1. A local fix in the validation-fixtures script must retain the process handle or use a managed process with a reliable exit code, then prepare a fresh delivery attempt for approval."
+        }
+      },
+      {
+        "id": "13beb4ba-35c8-4350-a0bd-ae1ab15f9bce",
+        "status": "passed",
+        "unit_id": "validation-fixtures",
+        "actor": "gems-ue5-programmer-lead",
+        "plan_revision": "r2",
+        "plan_digest": "d1991f858b04f9939db8686720205a244544f82a12779295cb89f0b79c1b71f3",
+        "dependencies": {
+          "gameplay-scene": "e303e9a1-bfec-48a5-8deb-8f79cdbfbabd"
+        },
+        "before": {
+          "Source/TetrisUnrealMigrate/TetrisPlayerController.h": "c6463b9d260a1aa1b1765b19f1b2d265952f3e588b54902682ad6f719752ab99",
+          "Source/TetrisUnrealMigrate/TetrisPlayerController.cpp": "b48a89641c46bf9543e8f62924b30f0290631a5488c7523cee807689d43ff397",
+          "Source/TetrisUnrealMigrate/TetrisValidation.h": "623c1d7bdd2d7b82bf3ffd14c3e652582101eb163dbf1d2ca6d9f459f9b350ee",
+          "Source/TetrisUnrealMigrate/TetrisValidation.cpp": "dbd4da30a9f5ecedfb8f5f9f433a1a1ce2ba2e0e5da4305c0923603fa4fea25b",
+          "Scripts/Invoke-TetrisMigrationValidation.ps1": "f5abc10bdf184da1f975966402b90c3e9ff6dd317a7e03a33a15d8ca34661971"
+        },
+        "candidate_revision": "validation-fixtures-r2-30717b3ee5b6",
+        "files": {
+          "Source/TetrisUnrealMigrate/TetrisPlayerController.h": "c6463b9d260a1aa1b1765b19f1b2d265952f3e588b54902682ad6f719752ab99",
+          "Source/TetrisUnrealMigrate/TetrisPlayerController.cpp": "b48a89641c46bf9543e8f62924b30f0290631a5488c7523cee807689d43ff397",
+          "Source/TetrisUnrealMigrate/TetrisValidation.h": "623c1d7bdd2d7b82bf3ffd14c3e652582101eb163dbf1d2ca6d9f459f9b350ee",
+          "Source/TetrisUnrealMigrate/TetrisValidation.cpp": "dbd4da30a9f5ecedfb8f5f9f433a1a1ce2ba2e0e5da4305c0923603fa4fea25b",
+          "Scripts/Invoke-TetrisMigrationValidation.ps1": "30717b3ee5b6a0786e76e90279719acacb0bd0271fe185404b74ae6ee96fa2e0"
+        },
+        "result": {
+          "path": "attempts/13beb4ba-35c8-4350-a0bd-ae1ab15f9bce.json",
+          "digest": "e994df436dbdc8ea54af4c3601c53a5894c4d8ad3d05b78f951a8238f93ecbdf"
+        },
+        "evidence": []
+      }
+    ],
+    "approval": {
+      "revision": "r2",
+      "digest": "d1991f858b04f9939db8686720205a244544f82a12779295cb89f0b79c1b71f3",
+      "actor": "developer",
+      "execution_policy": "separated-roles"
+    },
+    "diagnosis": {
+      "setup": "f58d304a56dbee3596ddf02ce3038d10a6d389dde8a94a158615e19a5bd2ed7f",
+      "diagnosis": "6d0af00b7e48bc4bb58de94209faf2caefb5fc6fc93e72f27de4f54d494dff20",
+      "source_revision": "5c9229552c5d385f2c08f1e79e12874f5ca894a0",
+      "validation_profile": "standard"
+    }
+  }
+}

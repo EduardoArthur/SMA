@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "sequence": 4,
+  "timestamp": "2026-12-01T05:11:59.411Z",
+  "phase": "planning",
+  "type": "phase-advanced",
+  "actor": "gems-orchestrator",
+  "next": "implementation",
+  "state": {
+    "phase": "implementation",
+    "attempts": [],
+    "approval": {
+      "revision": "r2",
+      "digest": "d1991f858b04f9939db8686720205a244544f82a12779295cb89f0b79c1b71f3",
+      "actor": "developer",
+      "execution_policy": "separated-roles"
+    },
+    "diagnosis": {
+      "setup": "f58d304a56dbee3596ddf02ce3038d10a6d389dde8a94a158615e19a5bd2ed7f",
+      "diagnosis": "6d0af00b7e48bc4bb58de94209faf2caefb5fc6fc93e72f27de4f54d494dff20",
+      "source_revision": "5c9229552c5d385f2c08f1e79e12874f5ca894a0",
+      "validation_profile": "standard"
+    }
+  }
+}

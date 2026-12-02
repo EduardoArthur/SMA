@@ -1,0 +1,16 @@
+{
+  "kind": "implementation",
+  "attempt_id": "13beb4ba-35c8-4350-a0bd-ae1ab15f9bce",
+  "plan_revision": "r2",
+  "unit_id": "validation-fixtures",
+  "outcome": "passed",
+  "candidate_revision": "validation-fixtures-r2-30717b3ee5b6",
+  "technical_checks": [
+    {
+      "id": "fixture-and-command-review",
+      "procedure": "Reviewed the local exit-code fix for the failed delivery. The runner starts a managed Process with its own process handle, copies separate output streams concurrently, waits for the deadline, reads the typed exit code before disposal, and preserves nonzero propagation and compact evidence. Windows PowerShell 5.1 parsed the runner and reflected the Int32 exit-code and bounded Task.WaitAll APIs. GEMS showed the runner as the sole changed path. The approved plan digest and Build and Test command arrays are unchanged. Neither final check nor an engine launch was executed.",
+      "outcome": "passed",
+      "evidence": []
+    }
+  ]
+}

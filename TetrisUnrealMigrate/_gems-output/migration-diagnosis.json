@@ -1,0 +1,49 @@
+{
+  "kind": "diagnosis",
+  "source_revision": "5c9229552c5d385f2c08f1e79e12874f5ca894a0",
+  "scope": "Read-only inspection of the confirmed Godot 4.7 project and Unreal 5.8.4 Windows desktop destination under the Standard validation profile. Scope covers the configured playable scene, board and match state, controls and timing, UI and overlays, scene-bound audio, and local high score.",
+  "inventory": [
+    "Source project.godot selects scenes/Game.tscn, 1280×720 canvas-items stretch and GL Compatibility. It declares neither autoloads nor a custom InputMap. Gameplay and pause consume key events in scripts.",
+    "Source scripts/board_state.gd (BoardState) owns placement, fixed and active cells, bounds and collision, clockwise rotation offsets, landing distance, completed rows, compaction and failed-spawn state.",
+    "Source scripts/game.gd (TetrisGame) owns scene lifecycle, key input, fall and lock timing, seven-piece bag and spawn templates, hold, scoring, high score and game over. It connects the FallTimer, Board, HUD and game-over flow at runtime in _ready.",
+    "Source scenes/Game.tscn authors the root Control, board and flash timer, HUD, fall timer, background and labels, Music, LineClearSound, GameOver, PauseShade and an always-processing PauseButton. scripts/board_view.gd draws fixed and active cells, ghost and flash. scripts/hud.gd draws previews and updates labels. scripts/pause_button.gd handles button and Escape.",
+    "Source scripts/line_clear_sound.gd generates its stream on ready. Music uses assets/main-theme.mp3 and autoplays in the scene. scripts/synthwave_music.gd exists but the configured scene does not reference it.",
+    "Destination TetrisUnrealMigrate.uproject declares a runtime module and the editor-only ModelingToolsEditorMode allowlist. Source/TetrisUnrealMigrate/TetrisUnrealMigrate.cpp contains the primary module registration. Game and editor targets are present. Content has no project asset files. Config/DefaultEngine.ini points GameDefaultMap to the engine OpenWorld template. Config/DefaultInput.ini sets Enhanced Input classes and the module rules include EnhancedInput."
+  ],
+  "portable_files": [
+    "assets/synthwave_horizon.svg is referenced by the background node in scenes/Game.tscn.",
+    "assets/main-theme.mp3 is referenced by the Music node in scenes/Game.tscn.",
+    "assets/tetris-launcher-icon.png is referenced by project.godot as the application icon. assets/tetris-thumbnail.png and the root icon.svg exist but are not referenced by the configured startup scene or icon setting."
+  ],
+  "dependencies": [
+    "Godot Control, CanvasItem drawing, SceneTree pause, Timer, InputEventKey, RandomNumberGenerator, ConfigFile and AudioStreamPlayer. No custom autoload, external addon, or network dependency is declared in the inspected project configuration and startup scene.",
+    "High-score storage uses user://scores.cfg with section scores and key high_score in scripts/game.gd (_ready and _add_score_for). A clean profile defaults to zero.",
+    "The row-clear transition depends on Board's ClearFlashTimer and its clear_flash_finished signal before TetrisGame clears rows, plays the cue, scores and spawns."
+  ],
+  "reference_scenarios": [
+    "Startup and input, manual. Launch the configured Game scene in an isolated source copy with a fresh local profile at 1280×720. Expect an empty 10×20 fixed grid with a falling piece and landing ghost, next preview, empty hold slot, and zero score and high score. Tap Left or Right with free space for one cell of movement, press Up on a non-square piece for clockwise rotation where it fits, hold Down for accelerated descent, and press Space to fix the piece at the ghost position and promote Next if no row completes. Evidence: project.godot, scenes/Game.tscn, game.gd _ready/_unhandled_key_input and board_view.gd _draw.",
+    "Board rules, deterministic fixture. In an isolated harness, instantiate BoardState and reset. Spawn the horizontal I shape at its normal spawn cells on an empty grid. Expect a drop distance of 18, then hard-drop and lock to fix its four cells on row 19 with no completed rows. Separately put a fixed occupied cell in a spawn location and attempt that spawn; expect false and is_game_over() true. For rotation, set a non-square piece beside a wall with a valid displaced candidate and compare the result against the first legal offset in ROTATION_OFFSETS. Evidence: board_state.gd and game.gd _get_spawn_cells.",
+    "Hold and selection, manual. At start note active A and next B. Press C once to hold A and activate B, then press C again before lock and expect no change. Lock B with Space in a position that completes no line. Note the now-active and next pieces, then press C and expect the held A to return, the active piece to move into Hold, and Next to stay unchanged. For bag coverage in an isolated harness, record 14 fresh draws from _draw_piece_id and check each consecutive group of seven contains all seven IDs once. Evidence: game.gd _try_hold_piece/_lock_active_piece/_draw_piece_id.",
+    "Timing, input state and pause, manual plus event timestamps. On a clear board, hold movement toward free cells and observe an immediate move, then the configured 0.18 s repeat lead-in and 0.08 s repeat interval where space remains. Check 1.0 s initial gravity, 0.05 s while Down is held, and nominal 0.9 s gravity after 30 active seconds in an isolated fixture that keeps the match running. A grounded piece locks after 0.45 s without adjustment; successful grounded adjustments can reset that timer up to five times. Press Escape while holding movement or Down, release during pause, then resume by the button or Escape and verify no stale held input and no board motion while paused. Evidence: game.gd _process/_notification/_update_fall_timer_interval/_on_piece_adjusted, pause_button.gd _toggle_pause, scenes/Game.tscn PauseButton.",
+    "Clear and persistence, deterministic scene fixture. With an isolated fresh profile, fill bottom row except columns 3 through 6, leave cells above open, and spawn the horizontal I at its normal cells. Press Space. Expect the completed row to remain while it flashes for nominally 0.22 s with no next spawn or score change. After the timer signal, expect the row to clear, the cue to fire, score and high score to become 100, and the next piece to appear. Reload the scene and expect score 0 and high score 100. In separate fixtures check 2, 3 and 4 rows award 300, 500 and 800 respectively. Evidence: game.gd _lock_active_piece/confirm_clear_animation/_add_score_for, board_state.gd clear_rows, board_view.gd play_clear_flash, line_clear_sound.gd _ready.",
+    "Game over, deterministic scene fixture. Prevent the next piece from spawning with a fixed occupied cell on its selected spawn template and finish the current piece without completing a row. Expect the fall timer to stop, game-over overlay to appear, Pause to hide, and gameplay keys to have no effect. Reload the scene for another match as instructed by the overlay. Evidence: game.gd _spawn_piece/_finish_match/_on_game_over/_unhandled_key_input and scenes/Game.tscn GameOver."
+  ],
+  "coverage": [
+    { "item": "Board geometry, placement, rotation, drop, row compaction and top-out", "status": "supported", "notes": "Rules and testable state transitions are explicit in BoardState. Static inspection supports defining deterministic fixtures." },
+    { "item": "Bag, hold, input cadence and match timing", "status": "supported", "notes": "game.gd defines piece generation, input dispatch, timer updates and lock sequencing. The destination already depends on Enhanced Input. Exact runtime scheduling remains unmeasured." },
+    { "item": "Board/HUD presentation, pause, overlays and clear acknowledgment", "status": "supported", "notes": "The startup scene and runtime signal connections expose inputs and outputs that can be checked. Actual rendered layout and timer behavior require a runtime reference." },
+    { "item": "Score and local high score", "status": "supported", "notes": "The scoring table, save key, load behavior and record update trigger are explicit in game.gd." },
+    { "item": "Audio configuration and source assets", "status": "supported", "notes": "Music autoplay, asset reference and sound event are statically traceable. The music import loop setting and observed pause/resume audio behavior remain unverified." },
+    { "item": "Runtime timing, presentation and imported audio defaults", "status": "unknown", "notes": "No Godot run was performed. Exact Windows engine patch, frame-level input/timer behavior, appearance, and imported track behavior require an isolated reference run." },
+    { "item": "Destination implementation and runtime baseline", "status": "unknown", "notes": "Project files expose a starter runtime module, engine default map and default input classes. No editor run or build was performed during diagnosis." }
+  ],
+  "evidence": [
+    "The source and destination are separate sibling directories with no directory link detected. A path-scoped git status of the source project was clean at the recorded HEAD.",
+    "Observed evidence consists of source text, startup scene declarations, file inventory, and destination configuration. Reference scenario outcomes are inferred from those files. No runtime measurements, media copying, editor writes, or destination gameplay changes were performed."
+  ],
+  "open_questions": [
+    "Which exact Godot 4.7 build produces the reference? Capture its version and a clean startup screenshot at 1280×720 from an isolated source copy.",
+    "Measure input and pause timing and confirm whether music loops or pauses during a representative run. Preserve the effective import setting needed to reproduce the result."
+  ],
+  "blockers": []
+}

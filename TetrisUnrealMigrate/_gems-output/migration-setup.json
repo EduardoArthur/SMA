@@ -1,0 +1,10 @@
+{
+  "kind": "setup",
+  "source_path": "../tetris-godot",
+  "source_engine": "godot-4",
+  "source_version": "4.7",
+  "target_engine": "unreal-5",
+  "target_version": "5.8.4",
+  "platform": "Windows desktop",
+  "validation_profile": "standard"
+}

@@ -1,0 +1,16 @@
+{
+  "kind": "implementation",
+  "attempt_id": "48db83cc-56a3-4865-b89c-1d0b43f40148",
+  "plan_revision": "r2",
+  "unit_id": "validation-fixtures",
+  "outcome": "passed",
+  "candidate_revision": "validation-fixtures-r2-238b6a538073",
+  "technical_checks": [
+    {
+      "id": "fixture-and-command-review",
+      "procedure": "Statically reviewed the only authored change. Both approved runner modes fingerprint their candidate files with streamed .NET SHA-256 and emit lowercase hex of the same shape as the original manifest. The installed Windows PowerShell 5.1 parser accepted the script. Reflection confirmed the stream hash, file open and hex conversion signatures, and Get-Command located the JSON cmdlets and other runner cmdlets. Read-only inspection of the previous archive found one expected inner Win64 executable and five cooked payload files in Content/Paks. The plan digest and command arrays are unchanged. No runner function, build, smoke check or Unreal executable was launched.",
+      "outcome": "passed",
+      "evidence": []
+    }
+  ]
+}

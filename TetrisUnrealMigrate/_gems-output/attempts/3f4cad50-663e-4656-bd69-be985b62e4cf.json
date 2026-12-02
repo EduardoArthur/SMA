@@ -1,0 +1,16 @@
+{
+  "kind": "implementation",
+  "attempt_id": "3f4cad50-663e-4656-bd69-be985b62e4cf",
+  "plan_revision": "r2",
+  "unit_id": "board-rules",
+  "outcome": "passed",
+  "candidate_revision": "board-rules-r2-47021ac545a0-d6698e203486",
+  "technical_checks": [
+    {
+      "id": "board-source-review",
+      "procedure": "Traced board_state.gd against TetrisBoardState.h and TetrisBoardState.cpp and checked the installed Unreal container interfaces. The 10-column, 20-row grid uses Y then X indexing and rejects out-of-bounds or fixed cells before placement. The ordered offsets and clockwise transform match the source. HardDrop and the ghost query share GetDropDistance. Lock scans completed rows in ascending order and ClearRows compacts retained rows bottom-up. Spawn failure changes the game-over flag before replacing active state, and success clears it. This was a static comparison.",
+      "outcome": "passed",
+      "evidence": []
+    }
+  ]
+}

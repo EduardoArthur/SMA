@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "sequence": 9,
+  "timestamp": "2026-12-01T05:23:19.510Z",
+  "phase": "implementation",
+  "type": "attempt-started",
+  "actor": "gems-ue5-programmer-lead",
+  "attempt": {
+    "id": "9199bbd2-f9e8-4307-9e69-507dcf6bb123",
+    "status": "started",
+    "unit_id": "media",
+    "actor": "gems-ue5-programmer-lead",
+    "plan_revision": "r2",
+    "plan_digest": "d1991f858b04f9939db8686720205a244544f82a12779295cb89f0b79c1b71f3",
+    "dependencies": {},
+    "before": {
+      "SourceAssets/synthwave_horizon.svg": null,
+      "SourceAssets/main-theme.wav": null,
+      "SourceAssets/tetris-launcher-icon.png": null,
+      "Content/Tetris/Media/T_Horizon.uasset": null,
+      "Content/Tetris/Media/SW_MainTheme.uasset": null,
+      "Build/Windows/Application.ico": null
+    }
+  },
+  "state": {
+    "phase": "implementation",
+    "attempts": [
+      {
+        "id": "3f4cad50-663e-4656-bd69-be985b62e4cf",
+        "status": "passed",
+        "unit_id": "board-rules",
+        "actor": "gems-ue5-programmer-lead",
+        "plan_revision": "r2",
+        "plan_digest": "d1991f858b04f9939db8686720205a244544f82a12779295cb89f0b79c1b71f3",
+        "dependencies": {},
+        "before": {
+          "Source/TetrisUnrealMigrate/TetrisBoardState.h": null,
+          "Source/TetrisUnrealMigrate/TetrisBoardState.cpp": null
+        },
+        "candidate_revision": "board-rules-r2-47021ac545a0-d6698e203486",
+        "files": {
+          "Source/TetrisUnrealMigrate/TetrisBoardState.h": "47021ac545a09a7f2d15d02bbde8d831d2c57aa1d3ff4470683dabf2174e422e",
+          "Source/TetrisUnrealMigrate/TetrisBoardState.cpp": "d6698e2034860e0d00e1655e75da32a024fd9e6d29895e0edf5a72325f0a09fd"
+        },
+        "result": {
+          "path": "attempts/3f4cad50-663e-4656-bd69-be985b62e4cf.json",
+          "digest": "13595824a18f93ce7e28fa8383b3d77f0441b908a57b32687d54be736c7960a5"
+        },
+        "evidence": []
+      },
+      {
+        "id": "f7d970c5-d56c-406a-94a0-75e5d711479d",
+        "status": "passed",
+        "unit_id": "match-state",
+        "actor": "gems-ue5-programmer-lead",
+        "plan_revision": "r2",
+        "plan_digest": "d1991f858b04f9939db8686720205a244544f82a12779295cb89f0b79c1b71f3",
+        "dependencies": {
+          "board-rules": "3f4cad50-663e-4656-bd69-be985b62e4cf"
+        },
+        "before": {
+          "Source/TetrisUnrealMigrate/TetrisMatch.h": null,
+          "Source/TetrisUnrealMigrate/TetrisMatch.cpp": null,
+          "Source/TetrisUnrealMigrate/TetrisHighScoreSave.h": null
+        },
+        "candidate_revision": "match-state-r2-fcd3b8c7b574-e5c352220e6b-9a7fd35d27c1",
+        "files": {
+          "Source/TetrisUnrealMigrate/TetrisMatch.h": "fcd3b8c7b5748a8203addf8b9dcd1e9eb0d2b2c9343c6cdf07a90c208273da5c",
+          "Source/TetrisUnrealMigrate/TetrisMatch.cpp": "e5c352220e6ba30f46f36a42a108bd2530afa73432d26123f697e076464b946a",
+          "Source/TetrisUnrealMigrate/TetrisHighScoreSave.h": "9a7fd35d27c1bbad0aa8e1d0b05353f0eab16e50fe3503311983d93cfd648260"
+        },
+        "result": {
+          "path": "attempts/f7d970c5-d56c-406a-94a0-75e5d711479d.json",
+          "digest": "63c9975025a0a3b33a592ff2e02d8611f5fdce012339ba30a35b8aee60f794d9"
+        },
+        "evidence": []
+      },
+      {
+        "id": "9199bbd2-f9e8-4307-9e69-507dcf6bb123",
+        "status": "started",
+        "unit_id": "media",
+        "actor": "gems-ue5-programmer-lead",
+        "plan_revision": "r2",
+        "plan_digest": "d1991f858b04f9939db8686720205a244544f82a12779295cb89f0b79c1b71f3",
+        "dependencies": {},
+        "before": {
+          "SourceAssets/synthwave_horizon.svg": null,
+          "SourceAssets/main-theme.wav": null,
+          "SourceAssets/tetris-launcher-icon.png": null,
+          "Content/Tetris/Media/T_Horizon.uasset": null,
+          "Content/Tetris/Media/SW_MainTheme.uasset": null,
+          "Build/Windows/Application.ico": null
+        }
+      }
+    ],
+    "approval": {
+      "revision": "r2",
+      "digest": "d1991f858b04f9939db8686720205a244544f82a12779295cb89f0b79c1b71f3",
+      "actor": "developer",
+      "execution_policy": "separated-roles"
+    },
+    "diagnosis": {
+      "setup": "f58d304a56dbee3596ddf02ce3038d10a6d389dde8a94a158615e19a5bd2ed7f",
+      "diagnosis": "6d0af00b7e48bc4bb58de94209faf2caefb5fc6fc93e72f27de4f54d494dff20",
+      "source_revision": "5c9229552c5d385f2c08f1e79e12874f5ca894a0",
+      "validation_profile": "standard"
+    }
+  }
+}

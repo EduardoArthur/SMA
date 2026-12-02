@@ -1,0 +1,181 @@
+{
+  "kind": "plan",
+  "revision": "r2",
+  "validation_profile": "standard",
+  "strategy": "Adapt the accepted Godot source project into the existing Unreal 5.8.4 runtime module as a native C++ Windows desktop game. Keep board rules independent of the engine. Use one match owner with explicit events for presentation, input, and audio. Build one Win64 Development package for final validation and reuse it for packaged smoke checks and independent equivalence review.",
+  "reference": [
+    "Accepted source revision 5c9229552c5d385f2c08f1e79e12874f5ca894a0 and the six scenarios in migration-diagnosis.json.",
+    "Capture a clean startup and representative visible states from an isolated checkout using the original 4.7.x patch if known. Use the official Windows Godot 4.7.2 standard build as the proposed fallback and record the exact executable version. https://godotengine.org/download/archive/4.7.2-stable/",
+    "The installed Unreal 5.8.4 RunUAT.bat and editor, Visual Studio 2022 Community MSVC 14.44, and the Windows SDK 10.0.22621.0 were located. No build, cook, import, or runtime scenario was executed during planning."
+  ],
+  "decisions": [
+    "Keep gameplay and input ownership in C++. Use native Slate presentation and native Unreal assets for the map, texture, and music. The destination baseline has no gameplay Blueprint or reusable UI asset.",
+    "Preserve source screen regions, labels, and behavior at a 1280 × 720 reference size. Use regular Unreal DPI and renderer adaptation outside that reference, with the board and controls remaining readable.",
+    "Use the existing Enhanced Input infrastructure with a native local-player context because the Godot key bindings live in scripts. Keep repeat and held-key state in the match and handle the pause action during pause. Store the local high score in a per-user Unreal SaveGame slot.",
+    "Keep the original horizon SVG and launcher PNG byte-identical in the destination and record their hashes. Import cooked native assets as required and derive the Windows icon from the source PNG. Use PCM WAV for the Unreal music import."
+  ],
+  "final_validation_unit": "delivery",
+  "units": [
+    {
+      "id": "board-rules",
+      "description": "Map scripts/board_state.gd to native TetrisBoardState value types for the cell grid, active piece, collision and movement, ordered rotation candidates, ghost distance, locking, row compaction, and failed-spawn status.",
+      "depends_on": [],
+      "paths": [
+        "Source/TetrisUnrealMigrate/TetrisBoardState.h",
+        "Source/TetrisUnrealMigrate/TetrisBoardState.cpp"
+      ],
+      "technical_checks": [
+        { "id": "board-source-review", "kind": "inspection", "procedure": "Trace source geometry, coordinate conventions, rotation candidate order, bounds, collision, ghost and hard-drop agreement, row compaction, and failed-spawn state against the destination rules." }
+      ]
+    },
+    {
+      "id": "match-state",
+      "description": "Map scripts/game.gd to TetrisMatch as the sole gameplay coordinator. Preserve startup, piece templates and bag, hold, input-driven motion, fall/repeat/lock cadence, clear acknowledgement, scoring and top-out. Put high-score persistence behind TetrisHighScoreSave using the native per-user save slot. Return board and match snapshots and events to the integration layer.",
+      "depends_on": ["board-rules"],
+      "paths": [
+        "Source/TetrisUnrealMigrate/TetrisMatch.h",
+        "Source/TetrisUnrealMigrate/TetrisMatch.cpp",
+        "Source/TetrisUnrealMigrate/TetrisHighScoreSave.h"
+      ],
+      "technical_checks": [
+        { "id": "match-source-review", "kind": "inspection", "procedure": "Compare bag/refill and hold transitions, gravity and lock conditions, the pause and game-over gates, clear event order, points, load defaults and save trigger to game.gd." }
+      ]
+    },
+    {
+      "id": "media",
+      "description": "Preserve the referenced horizon SVG and launcher PNG. Rasterize the SVG at source scale through Godot Image in scratch and import the result as a native texture. Derive the Windows application icon from the source PNG. Import the music as a SoundWave from a PCM WAV. The accepted Godot scene references assets/main-theme.mp3, so decode that file to PCM WAV when a supplied WAV is unavailable.",
+      "depends_on": [],
+      "paths": [
+        "SourceAssets/synthwave_horizon.svg",
+        "SourceAssets/main-theme.wav",
+        "SourceAssets/tetris-launcher-icon.png",
+        "Content/Tetris/Media/T_Horizon.uasset",
+        "Content/Tetris/Media/SW_MainTheme.uasset",
+        "Build/Windows/Application.ico"
+      ],
+      "technical_checks": [
+        { "id": "media-integrity", "kind": "asset-integrity", "procedure": "Use one gems evidence assets mapping for the two visual source copy hashes and their texture and ICO derivatives. Record the input hashes and conversion settings for those visual assets and inspect the texture and icon references." }
+      ]
+    },
+    {
+      "id": "gameplay-scene",
+      "description": "Map the startup and 1280 × 720 settings from project.godot and scenes/Game.tscn to a dedicated native startup map, game mode and player controller. The controller owns one TetrisMatch, local Enhanced Input context, ticking, focus and pause. Adapt board_view.gd, hud.gd and pause_button.gd into a native Slate game view that draws snapshots and signals clear-flash completion and pause. Adapt line_clear_sound.gd into procedural cue generation in TetrisAudio and configure the imported music for startup playback. Keep active/ghost/fixed cells, previews, score, controls, pause, and game over in the same screen roles. Configure the launcher viewport and user setting defaults without overwriting the user's saved preferences.",
+      "depends_on": ["match-state", "media"],
+      "paths": [
+        "Config/DefaultEngine.ini",
+        "Config/DefaultGameUserSettings.ini",
+        "Source/TetrisUnrealMigrate/TetrisUnrealMigrate.Build.cs",
+        "Source/TetrisUnrealMigrate/TetrisGameMode.h",
+        "Source/TetrisUnrealMigrate/TetrisGameMode.cpp",
+        "Source/TetrisUnrealMigrate/TetrisPlayerController.h",
+        "Source/TetrisUnrealMigrate/TetrisPlayerController.cpp",
+        "Source/TetrisUnrealMigrate/TetrisGameView.h",
+        "Source/TetrisUnrealMigrate/TetrisGameView.cpp",
+        "Source/TetrisUnrealMigrate/TetrisAudio.h",
+        "Source/TetrisUnrealMigrate/TetrisAudio.cpp",
+        "Content/Tetris/Maps/TetrisGame.umap"
+      ],
+      "technical_checks": [
+        { "id": "scene-and-input-review", "kind": "inspection", "procedure": "Trace default map and mode, the cooked background texture reference, viewport geometry, focus and Enhanced Input keys, pause bound to button and Escape, game-over input gating, and the clear-flash completion callback." }
+      ]
+    },
+    {
+      "id": "validation-fixtures",
+      "description": "Prepare a Development-only packaged smoke switch and a PowerShell validation entry point before final checks. Use fixtures against production board, match and scene integration entry points. Keep the fixture available for focused visible clear and top-out observations on the same package. Capture assertion results and exit status and isolate saved data for the test. Normal launches use the production startup flow.",
+      "depends_on": ["gameplay-scene"],
+      "paths": [
+        "Source/TetrisUnrealMigrate/TetrisPlayerController.h",
+        "Source/TetrisUnrealMigrate/TetrisPlayerController.cpp",
+        "Source/TetrisUnrealMigrate/TetrisValidation.h",
+        "Source/TetrisUnrealMigrate/TetrisValidation.cpp",
+        "Scripts/Invoke-TetrisMigrationValidation.ps1"
+      ],
+      "technical_checks": [
+        { "id": "fixture-and-command-review", "kind": "inspection", "procedure": "Review scenario assertions, input bypass boundaries, fresh save isolation, timeouts, run failure propagation, build and staged executable resolution, and compact result format. Unit does not execute the build or tests." }
+      ]
+    },
+    {
+      "id": "delivery",
+      "description": "Separately approve and run one Windows x64 Development build, cook and package. Run deterministic and boot smoke checks on that package, retain its identity and concise evidence, and give the same package to the verifier for focused keyboard and presentation checks.",
+      "depends_on": ["validation-fixtures"],
+      "paths": [],
+      "technical_checks": [
+        {
+          "id": "windows-development-package",
+          "kind": "build",
+          "procedure": "Invoke the installed UE_5.8 RunUAT.bat BuildCookRun with -project pointing to TetrisUnrealMigrate.uproject, -target=TetrisUnrealMigrate, -platform=Win64, -clientconfig=Development, -unattended, -build, -cook, -stage, -package, -pak, and -archive to a fresh candidate subdirectory under Saved/GEMS/r2. Record the actual command, exit status, package path and executable/cooked payload digests. Propagate UAT or missing-artifact failure.",
+          "command": ["C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", "Scripts/Invoke-TetrisMigrationValidation.ps1", "-Mode", "Build"]
+        },
+        {
+          "id": "packaged-smoke",
+          "kind": "test",
+          "procedure": "Resolve and verify the archived candidate from the build manifest, launch its packaged executable in Development smoke mode at 1280 × 720 against a fresh test save, and collect deterministic assertions for boot and loaded gameplay and presentation bindings, placement, bag/hold, timing logic, scoring/persistence, and top-out. Fail on timeout, wrong candidate, nonzero process exit, or missing/failed assertions. Reuse this exact archive for focused keyboard and presentation verification.",
+          "command": ["C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", "Scripts/Invoke-TetrisMigrationValidation.ps1", "-Mode", "Test"]
+        }
+      ]
+    }
+  ],
+  "criteria": [
+    {
+      "id": "board-rules-match",
+      "phase": "verification",
+      "scenario": "Replicate the deterministic drop, wall rotation, obstructed spawn, and fixed-row compaction cases from board_state.gd and game.gd _get_spawn_cells.",
+      "method": "Use exact cell and status assertions on the packaged fixture and the source rules. Use an isolated Godot fixture if a static match is ambiguous.",
+      "expected": "The 10 × 20 board, valid versus rejected movement, ordered first legal rotation offset, 18-cell empty-board I drop to row 19, stable compaction, and obstructed-spawn result agree exactly.",
+      "required": true,
+      "tolerance": null
+    },
+    {
+      "id": "bag-and-hold",
+      "phase": "verification",
+      "scenario": "Use game.gd _draw_piece_id, _try_hold_piece and _lock_active_piece with an empty hold slot, first hold, ignored second hold before lock, and swap after lock.",
+      "method": "Record two full deterministic bag groups plus visible Active, Hold and Next transitions from the packaged candidate. Compare bag membership and state transitions.",
+      "expected": "Each consecutive bag of seven contains all seven exactly once. First hold advances Next, repeated hold before lock has no effect, and a swap after lock retrieves the held piece without advancing Next.",
+      "required": true,
+      "tolerance": null
+    },
+    {
+      "id": "keys-and-pause",
+      "phase": "verification",
+      "scenario": "Run the packaged startup scene with the physical keys from game.gd _unhandled_key_input and pause_button.gd _input and _toggle_pause.",
+      "method": "Use one clean visible package session. Observe taps, holds, Escape, the pause button and release while paused. Record the screen and state observations together.",
+      "expected": "Left and Right tap move a cell where space permits, Up rotates the active non-square piece when legal, Down accelerates the fall, Space locks at the ghost, and C holds. Escape and the button pause and resume, the board stops during pause, and a release during pause leaves no stale move or soft drop.",
+      "required": true,
+      "tolerance": null
+    },
+    {
+      "id": "match-clock",
+      "phase": "verification",
+      "scenario": "Exercise game.gd _process, _process_horizontal_repeat, _update_fall_timer_interval and _on_piece_adjusted using known state and controlled elapsed time.",
+      "method": "Use the packaged fixture to assert transition order and configured timer thresholds on simulated time. Check order and acceleration on the normal packaged UI.",
+      "expected": "Immediate horizontal movement precedes the 0.18 s repeat lead-in and 0.08 s repeat interval. Fall begins at 1.0 s, uses 0.05 s while Down is held, steps by 0.1 s after each 30 active seconds to a 0.2 s minimum, and uses a 0.45 s grounded lock with up to five eligible resets. Pause suspends elapsed gameplay time.",
+      "required": true,
+      "tolerance": null
+    },
+    {
+      "id": "clear-score-save-and-top-out",
+      "phase": "verification",
+      "scenario": "Exercise the nearly-full bottom row, 2/3/4-row clears and blocked next spawn from game.gd _lock_active_piece, confirm_clear_animation, _add_score_for and _on_game_over, plus board_view.gd play_clear_flash.",
+      "method": "Use packaged fixtures with a fresh test save and check event order, exact score and loaded record after restart, and post-top-out output. Observe the corresponding flash and overlays in the rendered candidate.",
+      "expected": "Rows and score wait for nominal 0.22 s flash completion before clearing, score update and next spawn. Clear points are 100/300/500/800, score restarts at zero and the saved record reloads. A blocked spawn stops play, shows Game Over and hides Pause.",
+      "required": true,
+      "tolerance": null
+    },
+    {
+      "id": "presentation",
+      "phase": "verification",
+      "scenario": "Use project.godot and the configured Game.tscn startup, pause, clear, and game-over states at 1280 × 720.",
+      "method": "Compare representative startup, pause, clear, and game-over screenshots from the isolated Godot reference and the same packaged candidate.",
+      "expected": "The reference-size startup shows fixed/active/ghost cells, Next, Hold, score, high score, controls, horizon and pause in their source screen roles. The applicable overlays, labels and clear flash are visible.",
+      "required": true,
+      "tolerance": null
+    }
+  ],
+  "limitations": [
+    "Only Godot 4.6.2 was found locally during planning. A Windows Godot 4.7.x executable must be available before collecting the runtime reference and rasterizing the SVG. The official 4.7.2 build is the proposed reference when the exact original patch is unknown. Use a clean isolated copy and keep presentation inconclusive until the matching runtime evidence exists.",
+    "Outer-frame and font rasterization can vary between engines. The intended comparison is reference-size layout, visible states and behavior, with no pixel identity requirement.",
+    "Frame-level input latency is outside the proposed Standard scope. Acceptance uses exact configured thresholds in controlled elapsed time and the observed sequence and acceleration in live play.",
+    "Audio equivalence is outside the validation scope by developer direction. WAV import and audio wiring remain implementation tasks.",
+    "The Unreal save slot starts independently, with no conversion of existing Godot scores.cfg. The launcher PNG is converted to a Windows icon. Unused Godot assets and synthwave_music.gd are outside the startup scene scope."
+  ]
+}

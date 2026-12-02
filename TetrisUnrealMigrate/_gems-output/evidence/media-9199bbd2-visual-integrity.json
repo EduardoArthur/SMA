@@ -1,0 +1,69 @@
+{
+  "inventory": {
+    "passed": true,
+    "assets": [
+      {
+        "source": "assets/synthwave_horizon.svg",
+        "target": "SourceAssets/synthwave_horizon.svg",
+        "mode": "copy",
+        "source_digest": "cecbb95a1cceabda03e06e0abdf599c9ceeb593d3f5aa9476570bc8e6645ea8f",
+        "target_digest": "cecbb95a1cceabda03e06e0abdf599c9ceeb593d3f5aa9476570bc8e6645ea8f",
+        "result": "identical"
+      },
+      {
+        "source": "assets/tetris-launcher-icon.png",
+        "target": "SourceAssets/tetris-launcher-icon.png",
+        "mode": "copy",
+        "source_digest": "15dc4c40d18dbabb67d18350d49f932b5c2ab6dc5bd890798e8134cd270270c7",
+        "target_digest": "15dc4c40d18dbabb67d18350d49f932b5c2ab6dc5bd890798e8134cd270270c7",
+        "result": "identical"
+      },
+      {
+        "source": "assets/synthwave_horizon.svg",
+        "target": "Content/Tetris/Media/T_Horizon.uasset",
+        "mode": "import",
+        "source_digest": "cecbb95a1cceabda03e06e0abdf599c9ceeb593d3f5aa9476570bc8e6645ea8f",
+        "target_digest": "9428719c03727c4feb423c8f91f3c4d33cf126e1d12e032fea285d20f6904b56",
+        "result": "present"
+      },
+      {
+        "source": "assets/tetris-launcher-icon.png",
+        "target": "Build/Windows/Application.ico",
+        "mode": "import",
+        "source_digest": "15dc4c40d18dbabb67d18350d49f932b5c2ab6dc5bd890798e8134cd270270c7",
+        "target_digest": "8d223a9e05ca1870c0c0da283279d5c2203fdc3288adc89a87da286d17f4d59c",
+        "result": "present"
+      }
+    ]
+  },
+  "texture": {
+    "object_path": "/Game/Tetris/Media/T_Horizon.T_Horizon",
+    "class": "Texture2D",
+    "width": 1280,
+    "height": 720,
+    "rasterizer": "Godot 4.7.2.stable.official.ed1daf0bf Image.load_svg_from_buffer scale 1.0",
+    "importer": "Unreal Editor 5.8.4 AssetImportTask",
+    "settings": [
+      "UI texture group",
+      "uncompressed RGBA8",
+      "sRGB",
+      "no mipmaps",
+      "never stream"
+    ]
+  },
+  "icon": {
+    "path": "Build/Windows/Application.ico",
+    "source_dimensions": "1254x1254",
+    "resampling": "Godot Image INTERPOLATE_LANCZOS to RGBA8",
+    "encoding": "PNG-compressed ICO frames",
+    "windows_decoder_frames": [
+      "16x16",
+      "24x24",
+      "32x32",
+      "48x48",
+      "64x64",
+      "128x128",
+      "256x256"
+    ]
+  }
+}

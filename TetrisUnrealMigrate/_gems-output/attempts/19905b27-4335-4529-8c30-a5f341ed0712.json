@@ -1,0 +1,27 @@
+{
+  "kind": "implementation",
+  "attempt_id": "19905b27-4335-4529-8c30-a5f341ed0712",
+  "plan_revision": "r2",
+  "unit_id": "delivery",
+  "outcome": "failed",
+  "technical_checks": [
+    {
+      "id": "windows-development-package",
+      "procedure": "Ran the approved Win64 Development check through GEMS. Unreal AutomationTool compiled both targets, cooked, staged, packaged and archived, then logged exit code 0 and BUILD SUCCESSFUL. Windows PowerShell 5.1 observed a missing ExitCode on the Start-Process object after waiting and threw at runner line 46. The approved GEMS check exited 1 before writing a candidate manifest. Archive: Saved/GEMS/r2/build-23a2cfb1b1ef478bb26e7e48dde6e662/Archive/Windows.",
+      "outcome": "failed",
+      "evidence": [
+        "technical-checks/a5fc9c01-e969-4ca6-b1d4-062592d5f7f1.log"
+      ]
+    },
+    {
+      "id": "packaged-smoke",
+      "procedure": "Pending a passing, approved build check and its candidate manifest.",
+      "outcome": "inconclusive",
+      "evidence": []
+    }
+  ],
+  "failure": {
+    "action": "autofix",
+    "reason": "The approved validation runner loses the launched process exit code under Windows PowerShell 5.1. A local fix in the validation-fixtures script must retain the process handle or use a managed process with a reliable exit code, then prepare a fresh delivery attempt for approval."
+  }
+}

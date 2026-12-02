@@ -1,0 +1,16 @@
+{
+  "kind": "implementation",
+  "attempt_id": "f7d970c5-d56c-406a-94a0-75e5d711479d",
+  "plan_revision": "r2",
+  "unit_id": "match-state",
+  "outcome": "passed",
+  "candidate_revision": "match-state-r2-fcd3b8c7b574-e5c352220e6b-9a7fd35d27c1",
+  "technical_checks": [
+    {
+      "id": "match-source-review",
+      "procedure": "Statically compared game.gd _ready, _process, _unhandled_key_input, confirm_clear_animation, spawn/hold/lock, _add_score_for, and _draw_piece_id with the three destination files. Seven ordered source templates and Fisher-Yates refill are preserved. First hold advances Next, a swap does not, and locking re-enables hold. Checked the source initial/stepped/soft gravity, repeat cadence, grounded lock and five successful grounded resets, plus pause, pending-clear release handling and top-out gates. Clear acknowledgement emits RowsCleared, updates score and record, and only then spawns Next. Scoring uses 100/300/500/800 and only a new record writes the native local slot. Inspected the installed SaveGame, GameplayStatics, Array, Math and delegate declarations. Unreal frame time replaces Godot Timer scheduling and awaits final runtime checks.",
+      "outcome": "passed",
+      "evidence": []
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "source": "assets/synthwave_horizon.svg",
+    "target": "SourceAssets/synthwave_horizon.svg",
+    "mode": "copy"
+  },
+  {
+    "source": "assets/tetris-launcher-icon.png",
+    "target": "SourceAssets/tetris-launcher-icon.png",
+    "mode": "copy"
+  },
+  {
+    "source": "assets/synthwave_horizon.svg",
+    "target": "Content/Tetris/Media/T_Horizon.uasset",
+    "mode": "import"
+  },
+  {
+    "source": "assets/tetris-launcher-icon.png",
+    "target": "Build/Windows/Application.ico",
+    "mode": "import"
+  }
+]

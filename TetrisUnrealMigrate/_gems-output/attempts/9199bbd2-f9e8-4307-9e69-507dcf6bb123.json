@@ -1,0 +1,19 @@
+{
+  "kind": "implementation",
+  "attempt_id": "9199bbd2-f9e8-4307-9e69-507dcf6bb123",
+  "plan_revision": "r2",
+  "unit_id": "media",
+  "outcome": "passed",
+  "candidate_revision": "media-r2-9428719c0372-8d223a9e05ca-b9f58d095ea2",
+  "technical_checks": [
+    {
+      "id": "media-integrity",
+      "procedure": "Ran one GEMS inventory against the two original visual files and their native derivatives. The horizon SVG and launcher PNG were byte-identical copies. In a scratch Godot 4.7.2 run, rasterized the SVG at scale 1 and resampled the launcher image with Lanczos. Used the Unreal 5.8.4 editor importer in a scratch project and saved the horizon as the assigned 1280x720 sRGB Texture2D with UI group, uncompressed RGBA8, no mipmaps and streaming disabled. Opened the ICO with the Windows bitmap decoder and confirmed its seven square resource frames. Audio import is an implementation output only.",
+      "outcome": "passed",
+      "evidence": [
+        "evidence/media-9199bbd2-mapping.json",
+        "evidence/media-9199bbd2-visual-integrity.json"
+      ]
+    }
+  ]
+}

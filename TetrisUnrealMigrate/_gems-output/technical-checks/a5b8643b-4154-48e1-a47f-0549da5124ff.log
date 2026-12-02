@@ -1,0 +1,11 @@
+{"id":"a5b8643b-4154-48e1-a47f-0549da5124ff","check_id":"windows-development-package","actor":"gems-ue5-programmer-lead","outcome":"running","command":["C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe","-NoProfile","-NonInteractive","-ExecutionPolicy","Bypass","-File","Scripts/Invoke-TetrisMigrationValidation.ps1","-Mode","Build"]}
+Build command: "C:\Program Files\Epic Games\UE_5.8\Engine\Build\BatchFiles\RunUAT.bat" "BuildCookRun" "-project=C:\Users\Edu\IdeaProjects\SMA\TetrisUnrealMigrate\TetrisUnrealMigrate.uproject" "-target=TetrisUnrealMigrate" "-platform=Win64" "-clientconfig=Development" "-unattended" "-utf8output" "-nop4" "-map=/Game/Tetris/Maps/TetrisGame" "-build" "-cook" "-stage" "-package" "-pak" "-archive" "-archivedirectory=C:\Users\Edu\IdeaProjects\SMA\TetrisUnrealMigrate\Saved\GEMS\r2\build-27be72677ef245f8866ad70cefda2861\Archive"
+C:\Users\Edu\IdeaProjects\SMA\TetrisUnrealMigrate\Scripts\Invoke-TetrisMigrationValidation.ps1 : O termo 
+'Get-FileHash' não é reconhecido como nome de cmdlet, função, arquivo de script ou programa operável. Verifique a 
+grafia do nome ou, se um caminho tiver sido incluído, veja se o caminho está correto e tente novamente.
+    + CategoryInfo          : ObjectNotFound: (Get-FileHash:String) [Invoke-TetrisMigrationValidation.ps1], CommandNot 
+   FoundException
+    + FullyQualifiedErrorId : CommandNotFoundException,Invoke-TetrisMigrationValidation.ps1
+ 
+
+{"exit_code":1,"signal":null}

@@ -1,0 +1,61 @@
+{"id":"a5fc9c01-e969-4ca6-b1d4-062592d5f7f1","check_id":"windows-development-package","actor":"gems-ue5-programmer-lead","outcome":"running","command":["C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe","-NoProfile","-NonInteractive","-ExecutionPolicy","Bypass","-File","Scripts/Invoke-TetrisMigrationValidation.ps1","-Mode","Build"]}
+Build command: "C:\Program Files\Epic Games\UE_5.8\Engine\Build\BatchFiles\RunUAT.bat" "BuildCookRun" "-project=C:\Users\Edu\IdeaProjects\SMA\TetrisUnrealMigrate\TetrisUnrealMigrate.uproject" "-target=TetrisUnrealMigrate" "-platform=Win64" "-clientconfig=Development" "-unattended" "-utf8output" "-nop4" "-map=/Game/Tetris/Maps/TetrisGame" "-build" "-cook" "-stage" "-package" "-pak" "-archive" "-archivedirectory=C:\Users\Edu\IdeaProjects\SMA\TetrisUnrealMigrate\Saved\GEMS\r2\build-23a2cfb1b1ef478bb26e7e48dde6e662\Archive"
+LogIoStore: Display: PackageStore
+LogIoStore: Display: =============
+LogIoStore: Display:
+LogIoStore: Display:                      Container      Size (KiB)      Packages #     Localized #
+LogIoStore: Display: ------------------------------------------------------------------------------
+LogIoStore: Display:    TetrisUnrealMigrate-Windows              13             496               0
+LogIoStore: Display: ------------------------------------------------------------------------------
+LogIoStore: Display:                          Total              13             496               0
+LogIoStore: Display:
+LogIoStore: Display:
+LogIoStore: Display: Input:       496 Packages
+LogIoStore: Display: Input:         0   B UExp
+LogIoStore: Display: Input:    153.27 MiB UAsset
+LogIoStore: Display: Input:     19.37 MiB UBulk
+LogIoStore: Display: Input:    102.27 MiB for 1116 Global shaders
+LogIoStore: Display: Input:      1.45 MiB for 163 Shared shaders
+LogIoStore: Display: Input:         0   B for 0 Unique shaders
+LogIoStore: Display: Input:     12.02 MiB for 197 Inline shaders
+LogIoStore: Display:
+LogIoStore: Display: Output:      501 Imported package entries
+LogIoStore: Display: Output:      314 Packages without imports
+LogIoStore: Display: Output:        0 Public runtime script objects
+LogIoStore: Display: Output:     3.06 MiB InitialLoadData
+LogIoStore: Display:
+LogIoStore: Display: Success
+LogPakFile: Display: UnrealPak executed in 3.854167 seconds
+Took 4,17s to run UnrealPak.exe, ExitCode=0
+DumpManifest: C:\Users\Edu\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\FinalCopyWin64_UFSFiles.txt, NumItems: 2361
+DumpManifest: C:\Users\Edu\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\FinalCopyWin64_NonUFSFiles.txt, NumItems: 34
+DumpManifest: C:\Users\Edu\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\FinalCopyWin64_NonUFSFilesDebug.txt, NumItems: 6
+Copying NonUFSFiles to staging directory: C:\Users\Edu\IdeaProjects\SMA\TetrisUnrealMigrate\Saved\StagedBuilds\Windows
+Copying DebugFiles to staging directory: C:\Users\Edu\IdeaProjects\SMA\TetrisUnrealMigrate\Saved\StagedBuilds\Windows
+Stage command time: 39.91 s
+********** STAGE COMMAND COMPLETED **********
+********** PACKAGE COMMAND STARTED **********
+Package command time: 0.00 s
+********** PACKAGE COMMAND COMPLETED **********
+********** ARCHIVE COMMAND STARTED **********
+Archiving to C:\Users\Edu\IdeaProjects\SMA\TetrisUnrealMigrate\Saved\GEMS\r2\build-23a2cfb1b1ef478bb26e7e48dde6e662\Archive
+Archive command time: 2.23 s
+********** ARCHIVE COMMAND COMPLETED **********
+BuildCookRun time: 351.44 s
+BUILD SUCCESSFUL
+AutomationTool executed for 0h 5m 53s
+AutomationTool exiting with ExitCode=0 (Success)
+Process exited with code . Logs: 
+C:\Users\Edu\IdeaProjects\SMA\TetrisUnrealMigrate\Saved\GEMS\r2\build-23a2cfb1b1ef478bb26e7e48dde6e662\uat.stdout.log 
+and 
+C:\Users\Edu\IdeaProjects\SMA\TetrisUnrealMigrate\Saved\GEMS\r2\build-23a2cfb1b1ef478bb26e7e48dde6e662\uat.stderr.log
+No C:\Users\Edu\IdeaProjects\SMA\TetrisUnrealMigrate\Scripts\Invoke-TetrisMigrationValidation.ps1:46 caractere:13
++             throw "Process exited with code $($process.ExitCode). Log ...
++             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Process exited ...\uat.stderr.log:String) [], RuntimeException
+    + FullyQualifiedErrorId : Process exited with code . Logs: C:\Users\Edu\IdeaProjects\SMA\TetrisUnrealMigrate\Saved 
+   \GEMS\r2\build-23a2cfb1b1ef478bb26e7e48dde6e662\uat.stdout.log and C:\Users\Edu\IdeaProjects\SMA\TetrisUnrealMigra  
+  te\Saved\GEMS\r2\build-23a2cfb1b1ef478bb26e7e48dde6e662\uat.stderr.log
+ 
+
+{"exit_code":1,"signal":null}

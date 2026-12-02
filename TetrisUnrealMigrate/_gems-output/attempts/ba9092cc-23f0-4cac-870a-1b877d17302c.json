@@ -1,0 +1,16 @@
+{
+  "kind": "implementation",
+  "attempt_id": "ba9092cc-23f0-4cac-870a-1b877d17302c",
+  "plan_revision": "r2",
+  "unit_id": "validation-fixtures",
+  "outcome": "passed",
+  "candidate_revision": "validation-fixtures-r2-b48a89641c46-dbd4da30a9f5-f5abc10bdf18",
+  "technical_checks": [
+    {
+      "id": "fixture-and-command-review",
+      "procedure": "Parsed the runner with the Windows PowerShell 5.1 AST without invoking either mode. Checked that both exact approved command arrays resolve the runner and select the expected modes. Compared all 17 mandatory runner assertion names with the C++ reporters. Traced production board and match inputs, scene bindings and flash acknowledgement, Development-only mock state setup, and per-launch GUID save isolation. Checked the selected packaged game executable path, SHA-256 manifest and cooked payload verification, build and smoke deadlines, process exit propagation, and missing/duplicate assertion handling. Visible Clear and TopOut modes accept actual Space input on the same package. Build and runtime assertions remain pending final approval.",
+      "outcome": "passed",
+      "evidence": []
+    }
+  ]
+}
